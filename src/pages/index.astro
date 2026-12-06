@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import { settings } from "../lib/settings";
+import { waitlistUrl } from "../lib/waitlist";
+---
+
+<Base description="For hands-on actuaries who want to build and measure an Analytics agent on their own data.">
+  <h1>{settings.brandName}</h1>
+  <p>For hands-on actuaries: build an Analytics agent on your own data, and measure whether it is right.</p>
+  <p><a href={waitlistUrl("site")}>Join the Waitlist</a></p>
+</Base>

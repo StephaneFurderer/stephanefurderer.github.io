@@ -1,0 +1,48 @@
+---
+import { settings } from "../lib/settings";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = "" } = Astro.props;
+const pageTitle = title ? `${title} | ${settings.brandName}` : settings.brandName;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, settings.siteUrl)} />
+  </head>
+  <body>
+    <header>
+      <a href="/">{settings.brandName}</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>
+        {settings.authorName}. Views are my own.
+        <a href={settings.linkedinUrl}>LinkedIn</a>
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    color: #1a1a1a;
+    background: #fff;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+</style>
