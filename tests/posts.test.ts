@@ -45,3 +45,24 @@ describe("/posts", () => {
     }
   });
 });
+
+describe("drafts", () => {
+  it("exist in the content, so the checks below prove something", () => {
+    expect(drafts.length).toBeGreaterThan(0);
+  });
+
+  it("are not built and not listed on /posts", () => {
+    const index = read("posts/index.html");
+    for (const draft of drafts) {
+      expect(pages.filter((p) => p.startsWith(`posts/${draft.slug}/`))).toEqual([]);
+      expect(links(index)).not.toContain(`/posts/${draft.slug}/`);
+      expect(index).not.toContain(draft.title);
+    }
+  });
+});
+
+describe.each(published)("post page: $slug", (post) => {
+  it("is built", () => {
+    expect(pages).toContain(`posts/${post.slug}/index.html`);
+  });
+});
