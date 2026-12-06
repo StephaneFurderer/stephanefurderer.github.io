@@ -2,6 +2,7 @@
 // The homepage. Words: docs/design/homepage-copy.md, unchanged. Look: docs/design/brief.md through the taste skill.
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
+import WaitlistClose from "../components/WaitlistClose.astro";
 import { settings } from "../lib/settings";
 import { waitlistUrl } from "../lib/waitlist";
 import heroPicture from "../assets/hero-agent-drift.png";
@@ -211,9 +212,7 @@ const accuracy = [
 
   <!-- 8. The close (footer.closing row 1): the Waitlist button again -->
   <div class="closing__cta close--type" slot="close">
-    <h2>Founding cohort waitlist</h2>
-    <p class="t-lead measure">Leave your email. You get the start date and the founding price before anyone else, and a personal reply from me.</p>
-    <a class="btn btn--primary btn--xl" href={waitlist}>Join the waitlist</a>
+    <WaitlistClose size="xl" />
   </div>
 </Base>
 

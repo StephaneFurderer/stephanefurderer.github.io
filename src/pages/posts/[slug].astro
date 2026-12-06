@@ -2,8 +2,9 @@
 // One page per visible post. Each ends with the Waitlist link (ref=site).
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { formatDate, visiblePosts, type Post } from "../../lib/posts";
-import { waitlistUrl } from "../../lib/waitlist";
+import PostDate from "../../components/PostDate.astro";
+import WaitlistClose from "../../components/WaitlistClose.astro";
+import { visiblePosts, type Post } from "../../lib/posts";
 import "../../styles/reading.css";
 
 export async function getStaticPaths() {
@@ -24,14 +25,12 @@ const hasCode = /<code\b/.test(post.rendered?.html ?? "");
   <article class="page post wrap">
     <a class="post__back" href="/posts/">All posts</a>
     <h1>{post.data.title}</h1>
-    <time class="page__date" datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+    <PostDate date={post.data.date} />
     <div class="prose">
       <Content />
     </div>
     <aside class="post__end" aria-labelledby="waitlist-h">
-      <h2 id="waitlist-h">Founding cohort waitlist</h2>
-      <p>Leave your email. You get the start date and the founding price before anyone else, and a personal reply from me.</p>
-      <a class="btn btn--primary" href={waitlistUrl("site")}>Join the waitlist</a>
+      <WaitlistClose headingId="waitlist-h" />
     </aside>
   </article>
 </Base>
