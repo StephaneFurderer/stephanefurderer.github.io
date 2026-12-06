@@ -10,7 +10,6 @@ import reasoning from "../assets/agent-reasoning.png";
 import headshot from "../assets/source/headshot.jpg";
 
 const waitlist = waitlistUrl("site");
-const cheatSheets = "https://stephanefurderer.github.io/analytics-agent-crash-demo/";
 
 // Accuracy on the Working set by Chapter (brief: analytics-agent-crash-demo/benchmark-results/accuracy_matrix.md)
 const accuracy = [
@@ -146,7 +145,7 @@ const accuracy = [
         <div class="span-5 stack-text">
           <h2>The talk at the Actuarial Technology Summit</h2>
           <p class="t-lead">On December 15, 2026, I show the whole demo in 45 minutes: a fictional insurer moves from a Legacy dashboard to an Analytics agent, one Chapter at a time. Every command is on the cheat sheets.</p>
-          <p><a class="link" href={cheatSheets}>See the cheat sheets</a></p>
+          <p><a class="link" href={settings.cheatSheetsUrl}>See the cheat sheets</a></p>
         </div>
         <div class="frame frame--photo frame--split frame--video span-6 start-7">
           <Image
@@ -196,7 +195,7 @@ const accuracy = [
     <div class="wrap">
       <div class="grid split">
         <div class="span-6 stack-text letter">
-          <h2>About Stéphane Furderer</h2>
+          <h2>About {settings.authorName}</h2>
           <p class="t-lead">I'm a qualified actuary in San Francisco. I lead actuarial analytics modernization and train actuaries in applied AI.</p>
           <p>Again and again I saw the same thing: the expert knew exactly what to ask, and the dashboard had no answer, because the product or the customer journey was newer than the reporting. So I built an Analytics agent on a Context layer, then learned to measure it. "It looked right" is not something an actuary signs off on.</p>
           <p>This cohort teaches that path, on your own data.</p>
@@ -204,7 +203,7 @@ const accuracy = [
           <p><a class="link" href={settings.linkedinUrl}>See my LinkedIn profile</a></p>
         </div>
         <div class="span-6 start-7 about__photo">
-          <Image src={headshot} alt="Stéphane Furderer" width={200} height={200} densities={[1, 2]} />
+          <Image src={headshot} alt={settings.authorName} width={200} height={200} densities={[1, 2]} />
         </div>
       </div>
     </div>

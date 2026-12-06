@@ -6,4 +6,6 @@ export const settings = {
   waitlistUrl: "https://tally.so/r/GedyJ2",
   linkedinUrl: "https://www.linkedin.com/in/stephanefurderer/",
   siteUrl: "https://stephanefurderer.github.io",
+  /** The demo's cheat sheets: a separate project site on the same host (never build a page under its path). */
+  cheatSheetsUrl: "https://stephanefurderer.github.io/analytics-agent-crash-demo/",
 } as const;

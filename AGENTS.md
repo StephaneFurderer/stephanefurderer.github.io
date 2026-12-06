@@ -14,7 +14,7 @@ Use the terms in `GLOSSARY.md`; prose says "the user".
 ## Where things live
 
 - `src/lib/settings.ts`: the one settings object (brand name, author name, Waitlist URL, LinkedIn URL,
-  site URL). The brand name is a placeholder: renaming the site is a one-line change there.
+  site URL, cheat-sheet URL; `astro.config.mjs` reads its `site` from there). The brand name is a placeholder: renaming the site is a one-line change there.
 - `src/lib/waitlist.ts`: `waitlistUrl(source)`, the only way to link to the Waitlist. The Waitlist is a Tally
   form; each link carries a `ref` source tag (`site`, `linkedin` or `cheatsheet`) so signups can be counted by
   channel. Site pages use `waitlistUrl("site")`.
