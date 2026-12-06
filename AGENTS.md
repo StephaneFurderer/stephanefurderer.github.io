@@ -20,6 +20,8 @@ Use the terms in `GLOSSARY.md`; prose says "the user".
   channel. Site pages use `waitlistUrl("site")`.
 - `src/content/posts/`: the weekly posts, one Markdown file each (see below). `src/content.config.ts` holds their
   frontmatter schema; `src/pages/posts/` builds the list and one page per post; `src/styles/reading.css` styles them.
+- `public/assets/`: the taste skill's kit, copied unchanged from `.claude/skills/design-taste-frontend/assets/`.
+  Never edit or add files there: the site's own icons go in `public/icons/` (credits in `icons-credits.json`).
 - `src/layouts/Base.astro`: the shared layout every page uses, with the header and the footer.
 - `tests/`: Vitest tests that read the built HTML in `dist/` the way a visitor would. Test only
   there, never components or internal functions.
@@ -66,4 +68,5 @@ site at `/analytics-agent-crash-demo/`: never build a page under that path.
 | No client-side JavaScript | `tests/site.test.ts` |
 | Nothing is built under `/analytics-agent-crash-demo/` | `tests/site.test.ts` |
 | `/posts/` lists every published post newest first, no draft is built, each post ends with "Join the waitlist" (`ref=site`) | `tests/posts.test.ts` |
+| `public/assets/` holds only the taste skill's kit files, byte for byte | `tests/kit.test.ts` |
 | A failing test blocks the deploy | `.github/workflows/site.yml` (`deploy` needs `test`) |
