@@ -39,6 +39,10 @@ describe.each(pages)("every built page: %s", (page) => {
     expect(title + header).toContain(settings.brandName);
   });
 
+  it("ships no client-side JavaScript", () => {
+    expect(html).not.toMatch(/<script\b(?![^>]*type="application\/ld\+json")/i);
+  });
+
   it("shows no price", () => {
     expect(html.match(CURRENCY_AMOUNT)?.[0]).toBeUndefined();
   });
@@ -47,6 +51,12 @@ describe.each(pages)("every built page: %s", (page) => {
     for (const word of FORBIDDEN_WORDS) {
       expect(html, word).not.toMatch(new RegExp(`\\b${word}\\b`, "i"));
     }
+  });
+});
+
+describe("the whole site", () => {
+  it("leaves /analytics-agent-crash-demo/ to the demo's cheat sheets", () => {
+    expect(pages.filter((p) => p.startsWith("analytics-agent-crash-demo/"))).toEqual([]);
   });
 });
 
