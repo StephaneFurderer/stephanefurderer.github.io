@@ -30,7 +30,7 @@
 .prose a:hover { text-decoration-color: currentColor; }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li + li { margin-top: .4em; }
-.prose blockquote { padding-left: var(--s-5); border-left: 3px solid #6acdc1; color: var(--muted); }
+.prose blockquote { padding-left: var(--s-5); border-left: 3px solid var(--p-teal); color: var(--muted); }
 .prose img { max-width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); }
 .prose hr { border: 0; border-top: 1px solid var(--line-strong); margin-block: 2em; }
 .prose code { font-family: "Fira Code", var(--font-mono); font-size: .86em; font-variant-ligatures: none; }
@@ -38,13 +38,13 @@
 
 /* code blocks: Shiki's css-variables theme on the deck's slate, as the homepage's dark band */
 .prose pre {
-  --astro-code-foreground: #f4f4f1; --astro-code-background: #23282e;
-  --astro-code-color-text: #f4f4f1; --astro-code-color-background: #23282e;
-  --astro-code-token-keyword: #ddaa57; --astro-code-token-string: #6acdc1; --astro-code-token-string-expression: #6acdc1;
-  --astro-code-token-constant: #f0c98a; --astro-code-token-function: #f4f4f1; --astro-code-token-parameter: #f4f4f1;
-  --astro-code-token-comment: #9da0a1; --astro-code-token-punctuation: #c9ccce; --astro-code-token-link: #6acdc1;
+  --astro-code-foreground: var(--p-inv-ink); --astro-code-background: var(--p-inv-bg);
+  --astro-code-color-text: var(--p-inv-ink); --astro-code-color-background: var(--p-inv-bg);
+  --astro-code-token-keyword: var(--p-inv-accent); --astro-code-token-string: var(--p-teal); --astro-code-token-string-expression: var(--p-teal);
+  --astro-code-token-constant: var(--p-code-constant); --astro-code-token-function: var(--p-inv-ink); --astro-code-token-parameter: var(--p-inv-ink);
+  --astro-code-token-comment: var(--p-inv-muted); --astro-code-token-punctuation: var(--p-code-punctuation); --astro-code-token-link: var(--p-teal);
   padding: var(--s-5); border-radius: var(--r-md); overflow-x: auto; font-size: 15px; line-height: 1.6;
-  background: #23282e; color: #f4f4f1;
+  background: var(--p-inv-bg); color: var(--p-inv-ink);
 }
 .prose pre code { font-size: inherit; padding: 0; background: none; }
 

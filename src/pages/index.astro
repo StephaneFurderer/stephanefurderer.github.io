@@ -225,7 +225,7 @@ const accuracy = [
   .hero__fact + .btn-row { margin-top: var(--s-6); }
 
   /* the agent's answer: a screen on white, shown whole (never cover-cropped through the table) */
-  .hero__media--screen { background: #fff; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: var(--s-5); }
+  .hero__media--screen { background: var(--p-paper); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: var(--s-5); }
   .hero__media--screen :global(img) { position: static; width: 100%; height: auto; max-height: 100%; object-fit: contain; }
 
   .frame--split { --ratio: 80%; border-radius: var(--r-lg); }
@@ -247,9 +247,9 @@ const accuracy = [
   .step-panel { --p-h: 280px; margin-top: var(--s-6); background: var(--p-bg); }
   .files, .runs { position: absolute; inset: 0; display: grid; place-content: center; }
   .files { grid-template-columns: repeat(2, 96px); gap: var(--s-4); }
-  .files__tile { display: grid; place-items: center; height: 96px; border-radius: var(--r-md); background: var(--card, #fff); border: 1px solid var(--line); }
+  .files__tile { display: grid; place-items: center; height: 96px; border-radius: var(--r-md); background: var(--card); border: 1px solid var(--line); }
   .runs { grid-template-columns: repeat(3, 40px); gap: var(--s-4) var(--s-5); }
-  .runs__dot { width: 40px; height: 40px; border-radius: 999px; background: #6acdc1; }
+  .runs__dot { width: 40px; height: 40px; border-radius: 999px; background: var(--p-teal); }
   .step-panel__img { object-position: 0 0; }
 
   .frame--video :global(img) { object-position: 30% 0; }

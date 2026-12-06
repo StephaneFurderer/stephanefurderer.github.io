@@ -23,6 +23,8 @@ Use the terms in `GLOSSARY.md`; prose says "the user".
 - `public/assets/`: the taste skill's kit, copied unchanged from `.claude/skills/design-taste-frontend/assets/`.
   Never edit or add files there: the site's own icons go in `public/icons/` (credits in `icons-credits.json`).
 - `src/layouts/Base.astro`: the shared layout every page uses, with the header and the footer.
+- Colours: the tokens in `Base.astro`'s `:root` (the user's deck colours, `--p-teal` among them). Pages,
+  components and `reading.css` use only those tokens, never a raw hex value.
 - `src/components/`: `WaitlistClose.astro` (the "Founding cohort waitlist" block that ends the homepage and every
   post) and `PostDate.astro` (a post's date).
 - `tests/`: Vitest tests that read the built HTML in `dist/` the way a visitor would. Test only
