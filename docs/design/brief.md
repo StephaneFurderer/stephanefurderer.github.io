@@ -22,6 +22,9 @@ design session (#6). The approved words are in `homepage-copy.md`: build them un
 - **Colours: the user's own,** from the course deck in `analytics-agent-nao-demo-teach`. Pass them to the skill
   with `start.mjs brand`, never a dealt palette.
   - Ground: light. Background ink `#f4f4f1`, text slate `#23282e`, muted `#a7adb4`, rules `#3a4048`.
+  - The site's muted grey is `#62676e`, not the deck's `#a7adb4`: on the light `#f4f4f1` ground `#a7adb4` fails
+    text contrast (about 2:1, under WCAG AA's 4.5:1). The deck uses it on its dark slides, where it reads. The taste
+    skill's `start.mjs brand` command darkened it to `#62676e` (about 5.2:1) and the site keeps that value.
   - Action colour: amber `#ddaa57` (Waitlist buttons, with slate text).
   - Accent: teal `#6acdc1` for small details. Coral `#db7662` only for warnings.
   - One dark band: the talk section uses the deck's slate `#23282e` ground with ink text, so it looks like the
