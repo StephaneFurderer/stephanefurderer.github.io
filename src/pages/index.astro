@@ -12,10 +12,10 @@ import headshot from "../assets/source/headshot.jpg";
 
 const waitlist = waitlistUrl("site");
 
-// The talk still on a phone: the frame is square there, so the phone gets a square crop of the still (its left
-// part, where the table and the answer start) and its sizes stays the screen's width.
+// The talk still on a phone: the frame is square there, so the phone gets a square crop of the still (its middle,
+// the table and the answer) and its sizes stays the screen's width.
 const talkSquare = await Promise.all(
-  [480, 1020].map((width) => getImage({ src: talkStill, width, height: width, fit: "cover", position: "left top" })),
+  [480, 1020].map((width) => getImage({ src: talkStill, width, height: width, fit: "cover", position: "top" })),
 );
 const talkSquareSrcset = talkSquare.map((img) => `${img.src} ${img.attributes.width}w`).join(", ");
 
