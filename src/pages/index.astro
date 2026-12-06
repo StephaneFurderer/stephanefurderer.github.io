@@ -6,6 +6,7 @@ import { settings } from "../lib/settings";
 import { waitlistUrl } from "../lib/waitlist";
 import heroPicture from "../assets/hero-agent-drift.png";
 import talkStill from "../assets/talk-still.png";
+import reasoning from "../assets/agent-reasoning.png";
 import headshot from "../assets/source/headshot.jpg";
 
 const waitlist = waitlistUrl("site");
@@ -27,7 +28,7 @@ const accuracy = [
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text grid hero__grid">
-        <div class="hero__text span-5">
+        <div class="hero__text span-6">
           <h1 id="hero-h">Analytics agent cohort for hands-on actuaries</h1>
           <p class="hero__lead">Build an agent that writes SQL against your own data to answer business questions, then measure how often it gets them right.</p>
           <p class="hero__fact">6 weeks, one 45-minute live call a week, a small founding cohort.</p>
@@ -58,9 +59,9 @@ const accuracy = [
         </div>
         <div class="frame frame--split frame--tools span-6 start-7" role="img" aria-label="Today's tools: an Excel export, a Power BI page and a ticket to IT">
           <div class="tools">
-            <span class="tools__tile"><img src="/assets/icons/xlsx.svg" alt="" width="72" height="72" /></span>
-            <span class="tools__tile"><img src="/assets/icons/power-bi.svg" alt="" width="54" height="72" /></span>
-            <span class="tools__tile tools__tile--line"><img src="/assets/icons/ui-ticket.svg" alt="" width="64" height="64" /></span>
+            <span class="tools__tile"><img src="/assets/icons/xlsx.svg" alt="" loading="lazy" decoding="async" width="72" height="72" /></span>
+            <span class="tools__tile"><img src="/assets/icons/power-bi.svg" alt="" loading="lazy" decoding="async" width="54" height="72" /></span>
+            <span class="tools__tile tools__tile--line"><img src="/assets/icons/ui-ticket.svg" alt="" loading="lazy" decoding="async" width="64" height="64" /></span>
           </div>
         </div>
       </div>
@@ -85,8 +86,10 @@ const accuracy = [
           <div class="chart" aria-hidden="true">
             {accuracy.map(({ chapter, share }) => (
               <div class="chart__col">
-                <span class="chart__value">{share}%</span>
-                <span class="chart__bar" style={`--share: ${share}%`} />
+                <div class="chart__plot">
+                  <span class="chart__value">{share}%</span>
+                  <span class="chart__bar" style={`--share: ${share}%`} />
+                </div>
                 <span class="chart__label">Chapter {chapter}</span>
               </div>
             ))}
@@ -105,16 +108,32 @@ const accuracy = [
           <span class="step-num" aria-hidden="true">1</span>
           <h3>Build the context.</h3>
           <p>Rules the agent follows on every question, a Business glossary with your definitions, your Expert judgment written down, and a Metric layer so a loss ratio is computed one way.</p>
+          <div class="panel step-panel" role="img" aria-label="Context files: Markdown and YAML">
+            <div class="files" aria-hidden="true">
+              <span class="files__tile"><img src="/assets/icons/md.svg" alt="" loading="lazy" decoding="async" width="56" height="56" /></span>
+              <span class="files__tile"><img src="/assets/icons/md.svg" alt="" loading="lazy" decoding="async" width="56" height="56" /></span>
+              <span class="files__tile"><img src="/assets/icons/md.svg" alt="" loading="lazy" decoding="async" width="56" height="56" /></span>
+              <span class="files__tile"><img src="/assets/icons/yaml.svg" alt="" loading="lazy" decoding="async" width="72" height="20" /></span>
+            </div>
+          </div>
         </li>
         <li class="card card--row span-4">
           <span class="step-num" aria-hidden="true">2</span>
           <h3>Measure Accuracy on your own questions.</h3>
           <p>Lookups, questions that depend on an agreed definition, and questions that need judgment, each with a known answer.</p>
+          <div class="panel step-panel" role="img" aria-label="4 questions, each run 3 times, all correct at Chapter 5">
+            <div class="runs" aria-hidden="true">
+              {Array.from({ length: 12 }, () => <span class="runs__dot" />)}
+            </div>
+          </div>
         </li>
         <li class="card card--row span-4">
           <span class="step-num" aria-hidden="true">3</span>
           <h3>Take the time to review it.</h3>
           <p>Read the agent's SQL and its reasoning the way you would review an analyst's first draft.</p>
+          <div class="panel step-panel">
+            <Image class="frame__img step-panel__img" src={reasoning} alt="" widths={[678]} sizes="678px" />
+          </div>
         </li>
       </ol>
     </div>
@@ -127,43 +146,45 @@ const accuracy = [
         <div class="span-5 stack-text">
           <h2>The talk at the Actuarial Technology Summit</h2>
           <p class="t-lead">On December 15, 2026, I show the whole demo in 45 minutes: a fictional insurer moves from a Legacy dashboard to an Analytics agent, one Chapter at a time. Every command is on the cheat sheets.</p>
-          <div class="btn-row"><a class="btn btn--secondary" href={cheatSheets}>See the cheat sheets</a></div>
+          <p><a class="link" href={cheatSheets}>See the cheat sheets</a></p>
         </div>
-        <div class="frame frame--photo frame--video span-6 start-7">
+        <div class="frame frame--photo frame--split frame--video span-6 start-7">
           <Image
             class="frame__img"
             src={talkStill}
             alt=""
-            widths={[640, 1280]}
-            sizes="(min-width: 1024px) 628px, 100vw"
+            widths={[960, 1872]}
+            sizes="(min-width: 1024px) 960px, 480vw"
           />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. The cohort: the format, the founding price, and the limits said once -->
+  <!-- 6. The cohort: the format, the founding price, the limits said once; the tools you will use beside them -->
   <section class="section" id="cohort">
     <div class="wrap">
       <div class="grid split">
-        <div class="span-5 stack-text">
+        <div class="span-6 stack-text">
           <h2>The founding cohort</h2>
           <p class="t-lead">Six weeks, one 45-minute live call a week, with a small group of actuaries working on their own data. You build between calls; on the call, we go through what you built and the questions it raised.</p>
           <p>The founding price goes to the waitlist first.</p>
+          <div class="before">
+            <h3>Before you join</h3>
+            <ul class="before__list">
+              <li>Not a course in SQL or actuarial basics.</li>
+              <li>Not a vendor comparison: the agent runs on nao, an open-source tool.</li>
+              <li>The demo uses a fictional insurer. You bring your own data and questions.</li>
+              <li>You will work in a terminal, VS Code and Claude Code. You don't need to be a programmer, but you need to be willing to learn the tools.</li>
+            </ul>
+          </div>
           <div class="btn-row"><a class="btn btn--primary" href={waitlist}>Join the waitlist</a></div>
         </div>
-        <div class="span-6 start-7 before">
-          <h3>Before you join</h3>
-          <ul class="rows before__list">
-            <li>Not a course in SQL or actuarial basics.</li>
-            <li>Not a vendor comparison: the agent runs on nao, an open-source tool.</li>
-            <li>The demo uses a fictional insurer. You bring your own data and questions.</li>
-            <li>You will work in a terminal, VS Code and Claude Code. You don't need to be a programmer, but you need to be willing to learn the tools.</li>
-          </ul>
-          <div class="before__tools" role="img" aria-label="The tools: a terminal, VS Code and Claude Code">
-            <img src="/assets/icons/terminal.svg" alt="" width="40" height="33" />
-            <img src="/assets/icons/visual-studio-code.svg" alt="" width="40" height="40" />
-            <img src="/assets/icons/claude-code.svg" alt="" width="40" height="25" />
+        <div class="frame frame--split frame--tools frame--fill span-6 start-7" role="img" aria-label="The tools: a terminal, VS Code and Claude Code">
+          <div class="tools" aria-hidden="true">
+            <span class="tools__tile"><img src="/assets/icons/terminal.svg" alt="" loading="lazy" decoding="async" width="72" height="60" /></span>
+            <span class="tools__tile"><img src="/assets/icons/visual-studio-code.svg" alt="" loading="lazy" decoding="async" width="72" height="72" /></span>
+            <span class="tools__tile"><img src="/assets/icons/claude-code.svg" alt="" loading="lazy" decoding="async" width="80" height="50" /></span>
           </div>
         </div>
       </div>
@@ -174,15 +195,15 @@ const accuracy = [
   <section class="section ground-surface" id="about">
     <div class="wrap">
       <div class="grid split">
-        <div class="span-6 stack-text">
+        <div class="span-6 stack-text letter">
           <h2>About Stéphane Furderer</h2>
           <p class="t-lead">I'm a qualified actuary in San Francisco. I lead actuarial analytics modernization and train actuaries in applied AI.</p>
           <p>Again and again I saw the same thing: the expert knew exactly what to ask, and the dashboard had no answer, because the product or the customer journey was newer than the reporting. So I built an Analytics agent on a Context layer, then learned to measure it. "It looked right" is not something an actuary signs off on.</p>
           <p>This cohort teaches that path, on your own data.</p>
           <p class="signature">Stéphane</p>
-          <div class="btn-row"><a class="btn btn--secondary" href={settings.linkedinUrl}>See my LinkedIn profile</a></div>
+          <p><a class="link" href={settings.linkedinUrl}>See my LinkedIn profile</a></p>
         </div>
-        <div class="span-3 start-8 about__photo">
+        <div class="span-6 start-7 about__photo">
           <Image src={headshot} alt="Stéphane Furderer" width={200} height={200} densities={[1, 2]} />
         </div>
       </div>
@@ -202,7 +223,7 @@ const accuracy = [
   .stack-text { display: grid; gap: var(--s-5); align-content: start; }
   .stack-text > * { margin: 0; }
   .stack-text p { max-width: 62ch; }
-  .hero__fact { margin: var(--s-5) 0 0; color: var(--muted); font-size: var(--t-body); }
+  .hero__fact { margin: var(--s-5) 0 0; color: var(--ink); font-size: var(--t-body); font-weight: 600; }
   .hero__fact + .btn-row { margin-top: var(--s-6); }
 
   /* the agent's answer: a screen on white, shown whole (never cover-cropped through the table) */
@@ -216,38 +237,59 @@ const accuracy = [
   .tools__tile { display: grid; place-items: center; width: 136px; height: 136px; border-radius: var(--r-md); background: var(--p-bg); }
   .tools__tile--line img { opacity: .8; }
 
-  .chart { position: absolute; inset: var(--s-7) var(--s-7) var(--s-6); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); align-items: end; }
-  .chart__col { display: grid; grid-template-rows: auto 1fr auto; height: 100%; gap: var(--s-3); justify-items: stretch; }
-  .chart__value { font: 700 var(--t-h3)/1 var(--font-display); color: var(--ink); align-self: end; }
-  .chart__bar { align-self: end; height: var(--share); min-height: 8px; border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--p-accent); }
-  .chart__label { font-size: var(--t-small); color: var(--muted); padding-top: var(--s-2); border-top: 1px solid var(--line-strong); }
-  .chart__col { grid-template-rows: 1fr auto; }
-  .chart__col { position: relative; }
-  .chart__value { position: absolute; left: 0; bottom: calc(var(--s-3) + 30px); }
-  .chart__bar { position: relative; }
+  .chart { position: absolute; inset: var(--s-7) var(--s-7) var(--s-6); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
+  .chart__col { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+  .chart__plot { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-3); min-height: 0; }
+  .chart__value { font: 700 var(--t-h3)/1 var(--font-display); color: var(--ink); }
+  .chart__bar { height: calc(var(--share) * 0.82); border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--p-accent); }
+  .chart__label { font-size: var(--t-small); color: var(--muted); padding-top: var(--s-3); border-top: 1px solid var(--line-strong); }
 
   .steps { list-style: none; padding: 0; margin: 0; }
   .steps .card > h3 { margin-top: var(--s-5); }
+  .step-panel { --p-h: 280px; margin-top: var(--s-6); background: var(--p-bg); }
+  .files, .runs { position: absolute; inset: 0; display: grid; place-content: center; }
+  .files { grid-template-columns: repeat(2, 96px); gap: var(--s-4); }
+  .files__tile { display: grid; place-items: center; height: 96px; border-radius: var(--r-md); background: var(--card, #fff); border: 1px solid var(--line); }
+  .runs { grid-template-columns: repeat(3, 40px); gap: var(--s-4) var(--s-5); }
+  .runs__dot { width: 40px; height: 40px; border-radius: 999px; background: #6acdc1; }
+  .step-panel__img { object-position: 0 0; }
 
-  .frame--video { --ratio: 56.25%; border-radius: var(--r-lg); overflow: hidden; }
-  .frame--video :global(img) { object-position: 50% 0; }
+  .frame--video :global(img) { object-position: 30% 0; }
 
-  .before > h3 { margin: 0 0 var(--s-4); font-size: var(--t-lead); }
+  .before { display: grid; gap: var(--s-3); }
+  .before > h3 { margin: 0; font-size: var(--t-lead); }
   .before__list { list-style: none; padding: 0; margin: 0; }
-  .before__list > li { padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
-  .before__tools { display: flex; gap: var(--s-5); align-items: center; margin-top: var(--s-6); }
+  .before__list > li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
 
+  .letter p { font-size: var(--t-lead); line-height: 1.6; }
   .signature { font: 700 var(--t-lead)/1.3 var(--font-display); }
-  .about__photo :global(img) { width: 200px; height: 200px; border-radius: var(--r-lg); object-fit: cover; }
+  .about__photo :global(img) { display: block; width: 200px; height: 200px; border-radius: var(--r-lg); object-fit: cover; }
 
   @media (max-width: 1023px) {
     .split { row-gap: var(--s-7); }
     .split > [class*="span-"] { grid-column: 1 / -1; }
+  }
+  /* the tablet and small laptop (layout-v4.md section 2): the steps take two screens; the frames shorten so a split stays one */
+  @media (min-width: 640px) and (max-width: 1279px) { #method { --h: 2; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .frame--split { --ratio: 100%; } }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .frame--split { --ratio: 50%; }
+    #cohort .frame--split { --ratio: 32%; }
   }
   @media (max-width: 639px) {
     .tools__tile { width: 88px; height: 88px; }
     .tools__tile img { width: 44px; height: auto; }
     .chart { inset: var(--s-5); gap: var(--s-4); }
     .about__photo :global(img) { width: 160px; height: 160px; }
+    .frame--video { --ratio: 100%; }
+    #method { --hm: 2; }
+    .step-panel { --p-h: 200px; }
+    .files { grid-template-columns: repeat(4, 64px); gap: var(--s-2); }
+    .files__tile { height: 64px; }
+    .files__tile img { width: 36px; height: auto; }
+    .runs { grid-template-columns: repeat(6, 24px); gap: var(--s-3); }
+    .runs__dot { width: 24px; height: 24px; }
+    .tools { gap: var(--s-3); }
+    .hero__media--screen { padding: var(--s-3); }
   }
 </style>
