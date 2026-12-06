@@ -1,0 +1,6 @@
+[
+  { "check": "hero-enter", "target": "section.hero.hero--split", "reason": "The spec forbids client-side JavaScript (tests/site.test.ts fails on any script), so the kit's m-enter head script cannot ship; the hero enters once on load with a CSS keyframe instead." },
+  { "check": "moment-none", "target": "(the page)", "reason": "The dealt moment (photo-chapters) runs on a script and the spec ships no client-side JavaScript; the spec wins over the skill here." },
+  { "check": "copy-headings", "target": "The dashboard nobody built", "reason": "The headings are the user's approved copy (docs/design/homepage-copy.md), built word for word; the copy is reworked with the user in #8." },
+  { "check": "no-visual", "target": "section#about", "reason": "The brief limits the user's real headshot to 200 px or less and allows no stock photography; there is no other real picture of the teacher." }
+]
