@@ -4,6 +4,7 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { formatDate, visiblePosts, type Post } from "../../lib/posts";
 import { waitlistUrl } from "../../lib/waitlist";
+import "../../styles/reading.css";
 
 export async function getStaticPaths() {
   const posts = await visiblePosts();
@@ -12,15 +13,25 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props as { post: Post };
 const { Content } = await render(post);
+// Fira Code is loaded only on a post that has code in it.
+const hasCode = /<code\b/.test(post.rendered?.html ?? "");
 ---
 
 <Base title={post.data.title} description={post.data.description}>
-  <article class="page wrap">
+  {hasCode && (
+    <link slot="head" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  )}
+  <article class="page post wrap">
+    <a class="post__back" href="/posts/">All posts</a>
     <h1>{post.data.title}</h1>
-    <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+    <time class="page__date" datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
     <div class="prose">
       <Content />
     </div>
-    <a class="btn btn--primary" href={waitlistUrl("site")}>Join the waitlist</a>
+    <aside class="post__end" aria-labelledby="waitlist-h">
+      <h2 id="waitlist-h">Founding cohort waitlist</h2>
+      <p>Leave your email. You get the start date and the founding price before anyone else, and a personal reply from me.</p>
+      <a class="btn btn--primary" href={waitlistUrl("site")}>Join the waitlist</a>
+    </aside>
   </article>
 </Base>

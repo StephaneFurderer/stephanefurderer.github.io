@@ -2,20 +2,21 @@
 // The weekly posts, newest first. Drafts are left out of production builds (src/lib/posts.ts).
 import Base from "../../layouts/Base.astro";
 import { formatDate, visiblePosts } from "../../lib/posts";
+import "../../styles/reading.css";
 
 const posts = await visiblePosts();
 ---
 
 <Base title="Posts" description="Weekly posts for hands-on actuaries building an Analytics agent on their own data.">
   <div class="page wrap">
-    <header class="page__head">
+    <div class="page__head">
       <h1>Posts</h1>
       <p class="t-lead">One post a week for hands-on actuaries: how to build an Analytics agent on your own data and measure its Accuracy.</p>
-    </header>
+    </div>
     <ol class="post-list">
       {posts.map((post) => (
         <li class="post-list__item">
-          <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+          <time class="page__date" datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
           <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
           <p>{post.data.description}</p>
         </li>

@@ -1,7 +1,7 @@
 # Personal site
 
 The user's personal site at https://stephanefurderer.github.io/: a homepage that leads to the
-**Waitlist**, built with Astro and TypeScript as a static site with no client-side JavaScript.
+**Waitlist** and weekly posts at `/posts/`, built with Astro and TypeScript as a static site with no client-side JavaScript.
 Use the terms in `GLOSSARY.md`; prose says "the user".
 
 ## Setup and commands
@@ -17,11 +17,34 @@ Use the terms in `GLOSSARY.md`; prose says "the user".
   site URL). The brand name is a placeholder: renaming the site is a one-line change there.
 - `src/lib/waitlist.ts`: `waitlistUrl(source)`, the only way to link to the Waitlist. Site pages use
   `waitlistUrl("site")`.
+- `src/content/posts/`: the weekly posts, one Markdown file each (see below). `src/content.config.ts` holds their
+  frontmatter schema; `src/pages/posts/` builds the list and one page per post; `src/styles/reading.css` styles them.
 - `src/layouts/Base.astro`: the shared layout every page uses, with the header and the footer.
 - `tests/`: Vitest tests that read the built HTML in `dist/` the way a visitor would. Test only
   there, never components or internal functions.
 - `.claude/skills/design-taste-frontend/`: the taste skill. Follow it when designing or building pages;
   where it conflicts with the spec (content, sections, no price, no JavaScript by default), the spec wins.
+
+## Add a weekly post
+
+1. Create `src/content/posts/<slug>.md`. The file name is the URL: `/posts/<slug>/`. Use lowercase words and hyphens.
+2. Start it with this frontmatter (all four fields):
+
+   ```markdown
+   ---
+   title: What context engineering means for actuaries
+   date: 2026-12-15
+   description: One or two sentences for the /posts list and the share card.
+   draft: true
+   ---
+   ```
+
+3. Write the post in Markdown below it, in the terms of `GLOSSARY.md`. Do not add a Waitlist link: every post page
+   ends with one (`ref=site`). Code blocks get Fira Code and the deck's colours; the font loads only on posts with code.
+4. Check it with `npm run dev` (drafts show there), then set `draft: false`, run `npm run check` and commit.
+   `/posts/` lists published posts newest first by `date`. A post with `draft: true` is never built in production.
+5. When the placeholder `src/content/posts/first-post-coming.md` is no longer needed, delete it. Keep
+   `src/content/posts/draft-example.md`: the tests use it to prove that drafts stay out of the build.
 
 ## Deploy
 
@@ -41,4 +64,5 @@ site at `/analytics-agent-crash-demo/`: never build a page under that path.
 | The brand name from the settings is in every page's title or header | `tests/site.test.ts` |
 | No client-side JavaScript | `tests/site.test.ts` |
 | Nothing is built under `/analytics-agent-crash-demo/` | `tests/site.test.ts` |
+| `/posts/` lists every published post newest first, no draft is built, each post ends with "Join the waitlist" (`ref=site`) | `tests/posts.test.ts` |
 | A failing test blocks the deploy | `.github/workflows/site.yml` (`deploy` needs `test`) |
