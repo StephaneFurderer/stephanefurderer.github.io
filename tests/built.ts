@@ -16,3 +16,8 @@ export function builtPages(): string[] {
 export function read(page: string): string {
   return readFileSync(join(DIST, page), "utf8");
 }
+
+/** Every href on a page, with HTML entities in it decoded. */
+export function links(html: string): string[] {
+  return [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/gi)].map((m) => m[1].replaceAll("&amp;", "&"));
+}
