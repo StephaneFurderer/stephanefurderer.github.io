@@ -71,6 +71,23 @@ describe("homepage", () => {
     expect(links(html)).toContain(`${TALLY}?ref=site`);
   });
 
+  it("has at least two Waitlist links, every one tagged ref=site", () => {
+    const waitlist = links(html).filter((h) => h.startsWith(TALLY));
+    expect(waitlist.length).toBeGreaterThanOrEqual(2);
+    for (const href of waitlist) expect(href).toBe(`${TALLY}?ref=site`);
+  });
+
+  it("has an About section with the headshot and the LinkedIn link", () => {
+    const about = html.match(/<section\b[^>]*id="about"[\s\S]*?<\/section>/i)?.[0] ?? "";
+    expect(about).toMatch(/<img\b[^>]*alt="Stéphane Furderer"/);
+    expect(links(about)).toContain(LINKEDIN);
+  });
+
+  it("states the cohort format", () => {
+    const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect(text).toContain("Six weeks, one 45-minute live call a week, with a small group of actuaries");
+  });
+
   it("shows the sections in the spec's order: hero, problem, method, talk, cohort, About, Waitlist", () => {
     const headings = [...html.matchAll(/<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/gi)].map((m) =>
       m[1].replace(/<[^>]+>/g, "").trim(),
