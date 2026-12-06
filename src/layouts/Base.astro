@@ -1,0 +1,139 @@
+---
+// The shared layout: the fixed nav, the page, and footer.closing (the page's last screen).
+// Built on the taste skill's kit: public/assets/ holds only the kit's files, copied byte for byte from
+// .claude/skills/design-taste-frontend/assets (tests/kit.test.ts), and the page loads its CSS only. The site's
+// own icons are in public/icons/. The kit's scripts are left out, since
+// the site ships no client-side JavaScript; the page CSS below gives what they would have done.
+// Nunito, served from the site itself (@fontsource-variable/nunito): no page asks a third-party font host.
+import "@fontsource-variable/nunito";
+import { settings } from "../lib/settings";
+import { waitlistUrl } from "../lib/waitlist";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = "" } = Astro.props;
+const pageTitle = title ? `${title} | ${settings.brandName}` : settings.brandName;
+const hasClose = Astro.slots.has("close");
+---
+
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:image" content={new URL("/share.jpg", settings.siteUrl)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f4f4f1" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, settings.siteUrl)} />
+    <meta name="site-kind" content="other" />
+    <meta name="page-type" content="service" />
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <slot name="head" />
+    <!-- the user's own colours (docs/design/brief.md), as `start.mjs brand` printed them -->
+    <style is:inline>
+      :root {
+        --p-bg: #f4f4f1; --p-surface: #e8e9e6; --p-ink: #23282e; --p-muted: #62676e;
+        --p-accent: #ddaa57; --p-accent-ink: #111111; --p-action: #23282e; --p-action-ink: #f4f4f1;
+        --p-inv-bg: #23282e; --p-inv-surface: #2f343a; --p-inv-ink: #f4f4f1; --p-inv-muted: #9da0a1;
+        --p-inv-accent: #ddaa57; --p-inv-accent-ink: #111111; --p-inv-action: #ddaa57; --p-inv-action-ink: #111111;
+        /* the deck's teal for small details, white for a screenshot's ground, two light tones for code on slate */
+        --p-teal: #6acdc1; --p-paper: #ffffff; --p-code-constant: #f0c98a; --p-code-punctuation: #c9ccce;
+        --font-display: "Nunito Variable", system-ui, sans-serif;
+        --font-text: "Nunito Variable", system-ui, sans-serif;
+        --display-weight: 400;
+        --display-tracking: -0.02em;
+        --display-tracking-xl: -0.03em;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- type: service
+         deal: hero split, nav nav-mega (one word, so no panel), close close-type (close-photo dealt, re-dealt: the
+         close has no photograph of its own), footer footer-columns (footer-visit dealt: no address; footer-dark
+         re-dealt: the brief allows one dark band, the talk), rhythm dark-band (the brief's talk section), buttons
+         block, mark ring, grounds none
+         moments: none (photo-chapters dealt; it needs a script and the site ships none) -->
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip-link" href="#top">Skip to content</a>
+        <a class="nav__logo" href="/#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>{settings.brandName}</a>
+        <nav class="nav__links" aria-label="Main">
+          <div class="nav__item"><a class="nav__link" href="/posts/">Posts</a></div>
+        </nav>
+        <div class="nav__actions">
+          <a class="btn btn--primary" href={waitlistUrl("site")}>Join the waitlist</a>
+        </div>
+      </div>
+    </header>
+    <main id="top">
+      <slot />
+    </main>
+    <footer class:list={["footer", "closing", { "closing--bare": !hasClose }]} id="contact">
+      <div class="wrap">
+        {hasClose ? <slot name="close" /> : <div class="closing__cta" />}
+        <div class="closing__links">
+          <div class="footer__legal">
+            <a class="footer__mark" href="/#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>{settings.brandName}</a>
+            <p class="footer__line">
+              <span>© 2026 {settings.authorName}</span>
+              <span aria-hidden="true">·</span>
+              <span>Views are my own</span>
+              <span aria-hidden="true">·</span>
+              <a href={settings.linkedinUrl}>LinkedIn</a>
+              <span aria-hidden="true">·</span>
+              <a href="/posts/">Posts</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  /* Page CSS. The brief wins over the kit where they differ: Nunito headings at 800 (h1) and 700 (h2, h3), and the
+     Waitlist buttons in amber with slate text. */
+  h1 { font-weight: 800; }
+  h2, h3 { font-weight: 700; }
+  .btn.btn--primary { background: var(--p-accent); color: var(--p-ink); border-color: var(--p-accent); }
+  .btn.btn--primary:hover { background: color-mix(in oklab, var(--p-accent) 88%, var(--p-ink)); border-color: transparent; }
+
+  /* No script: the kit's phone sheet cannot open, so the bar keeps its words and has no menu button
+     (the kit's own `scripting: none` rules, applied always). */
+  @media (max-width: 1023px) {
+    .nav__links { display: flex; flex: 1; }
+    .nav:not(.is-open) .nav__actions { margin-left: 0; }
+  }
+  @media (max-width: 639px) { .nav__links { display: none; } .nav:not(.is-open) .nav__actions { margin-left: auto; } }
+
+  /* The hero's entrance, once on load, in CSS (the kit's motion.js is a script). */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero[data-enter] .hero__text > * { animation: hero-in 600ms cubic-bezier(.2, .7, .2, 1) both; }
+    .hero[data-enter] .hero__text > :nth-child(2) { animation-delay: 60ms; }
+    .hero[data-enter] .hero__text > :nth-child(3) { animation-delay: 120ms; }
+    .hero[data-enter] .hero__text > :nth-child(4) { animation-delay: 180ms; }
+    @keyframes hero-in { from { opacity: 0; transform: translateY(12px); } }
+  }
+
+  .footer__line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin: 0; }
+  .footer__line a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  .footer__line a:hover { text-decoration-color: currentColor; }
+  .footer__legal .footer__mark { gap: var(--s-2); font-size: var(--t-lead); color: var(--ink); }
+  .footer__legal .footer__mark .mark { width: 20px; height: 20px; }
+  /* a page with no close of its own (the posts): the footer is just its links, never a screen tall */
+  footer.closing.closing--bare { height: auto; min-height: 0; padding-top: var(--s-7); }
+  .closing__links > .footer__legal { padding-bottom: var(--s-1); }
+</style>

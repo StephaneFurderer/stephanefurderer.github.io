@@ -1,0 +1,11 @@
+/** The one place for site-wide settings. Every page reads these. */
+export const settings = {
+  /** Placeholder until the naming session: change this one line to rename the site. */
+  brandName: "Actuarial Agents",
+  authorName: "Stéphane Furderer",
+  waitlistUrl: "https://tally.so/r/GedyJ2",
+  linkedinUrl: "https://www.linkedin.com/in/stephanefurderer/",
+  siteUrl: "https://stephanefurderer.github.io",
+  /** The demo's cheat sheets: a separate project site on the same host (never build a page under its path). */
+  cheatSheetsUrl: "https://stephanefurderer.github.io/analytics-agent-crash-demo/",
+} as const;

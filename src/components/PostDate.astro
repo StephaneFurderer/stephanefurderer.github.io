@@ -1,0 +1,12 @@
+---
+// A post's date, the one way it is shown: machine-readable in datetime, "December 6, 2026" for the reader.
+import { formatDate } from "../lib/posts";
+
+interface Props {
+  date: Date;
+}
+
+const { date } = Astro.props;
+---
+
+<time class="page__date" datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
