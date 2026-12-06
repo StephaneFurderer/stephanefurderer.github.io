@@ -31,12 +31,15 @@ export function read(page: string): string {
   return readFileSync(join(DIST, page), "utf8");
 }
 
-/** Every link on a page, in order: its href (HTML entities decoded) and its visible text. */
-export function anchors(html: string): { href: string; text: string }[] {
-  return [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => ({
-    href: m[1].replaceAll("&amp;", "&"),
-    text: m[2].replace(/<[^>]+>/g, "").trim(),
-  }));
+/** Every link on a page, in order: its href (HTML entities decoded), its classes and its visible text. */
+export function anchors(html: string): { href: string; classes: string[]; text: string }[] {
+  return [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)]
+    .filter((m) => /\bhref="/i.test(m[1]))
+    .map((m) => ({
+      href: (m[1].match(/\bhref="([^"]*)"/i)?.[1] ?? "").replaceAll("&amp;", "&"),
+      classes: (m[1].match(/\bclass="([^"]*)"/i)?.[1] ?? "").split(/\s+/).filter(Boolean),
+      text: m[2].replace(/<[^>]+>/g, "").trim(),
+    }));
 }
 
 /** Every href on a page, with HTML entities in it decoded. */

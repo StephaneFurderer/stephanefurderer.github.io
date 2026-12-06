@@ -1,6 +1,6 @@
 ---
 // The homepage. Words: docs/design/homepage-copy.md, unchanged. Look: docs/design/brief.md through the taste skill.
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import WaitlistClose from "../components/WaitlistClose.astro";
 import { settings } from "../lib/settings";
@@ -11,6 +11,13 @@ import reasoning from "../assets/agent-reasoning.png";
 import headshot from "../assets/source/headshot.jpg";
 
 const waitlist = waitlistUrl("site");
+
+// The talk still on a phone: the frame is square there, so the phone gets a square crop of the still (its left
+// part, where the table and the answer start) and its sizes stays the screen's width.
+const talkSquare = await Promise.all(
+  [480, 1020].map((width) => getImage({ src: talkStill, width, height: width, fit: "cover", position: "left top" })),
+);
+const talkSquareSrcset = talkSquare.map((img) => `${img.src} ${img.attributes.width}w`).join(", ");
 
 // Accuracy on the Working set by Chapter (brief: analytics-agent-crash-demo/benchmark-results/accuracy_matrix.md)
 const accuracy = [
@@ -146,16 +153,18 @@ const accuracy = [
         <div class="span-5 stack-text">
           <h2>The talk at the Actuarial Technology Summit</h2>
           <p class="t-lead">On December 15, 2026, I show the whole demo in 45 minutes: a fictional insurer moves from a Legacy dashboard to an Analytics agent, one Chapter at a time. Every command is on the cheat sheets.</p>
-          <p><a class="link" href={settings.cheatSheetsUrl}>See the cheat sheets</a></p>
+          <div class="btn-row"><a class="btn btn--secondary" href={settings.cheatSheetsUrl}>See the cheat sheets</a></div>
         </div>
         <div class="frame frame--photo frame--split frame--video span-6 start-7">
-          <Image
-            class="frame__img"
-            src={talkStill}
-            alt=""
-            widths={[960, 1872]}
-            sizes="(min-width: 1024px) 960px, 100vw"
-          />
+          <picture class="frame__img">
+            <source media="(max-width: 639px)" srcset={talkSquareSrcset} sizes="100vw" />
+            <Image
+              src={talkStill}
+              alt=""
+              widths={[960, 1872]}
+              sizes="(min-width: 1024px) 960px, 100vw"
+            />
+          </picture>
         </div>
       </div>
     </div>
@@ -201,7 +210,7 @@ const accuracy = [
           <p>Again and again I saw the same thing: the expert knew exactly what to ask, and the dashboard had no answer, because the product or the customer journey was newer than the reporting. So I built an Analytics agent on a Context layer, then learned to measure it. "It looked right" is not something an actuary signs off on.</p>
           <p>This cohort teaches that path, on your own data.</p>
           <p class="signature">Stéphane</p>
-          <p><a class="link" href={settings.linkedinUrl}>See my LinkedIn profile</a></p>
+          <div class="btn-row"><a class="btn btn--secondary" href={settings.linkedinUrl}>See my LinkedIn profile</a></div>
         </div>
         <div class="span-6 start-7 about__photo">
           <Image src={headshot} alt={settings.authorName} width={200} height={200} densities={[1, 2]} />
@@ -252,7 +261,10 @@ const accuracy = [
   .runs__dot { width: 40px; height: 40px; border-radius: 999px; background: var(--p-teal); }
   .step-panel__img { object-position: 0 0; }
 
-  .frame--video :global(img) { object-position: 30% 0; }
+  .frame--video :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; }
+
+  /* the secondary buttons (block look: an underlined text link) start on the column edge, like the text above */
+  .stack-text .btn-row > .btn--secondary { padding-inline: 0; }
 
   .before { display: grid; gap: var(--s-3); }
   .before > h3 { margin: 0; font-size: var(--t-lead); }

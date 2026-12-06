@@ -2,7 +2,7 @@
 // Run `npm run build` first (`npm run check` does both).
 import { describe, expect, it } from "vitest";
 import { settings } from "../src/lib/settings";
-import { LINKEDIN, TALLY, builtPages, builtStylesheets, links, read } from "./built";
+import { LINKEDIN, TALLY, anchors, builtPages, builtStylesheets, links, read } from "./built";
 
 const ALLOWED_REFS_ON_SITE = ["site"];
 
@@ -106,6 +106,20 @@ describe("homepage", () => {
     const about = html.match(/<section\b[^>]*id="about"[\s\S]*?<\/section>/i)?.[0] ?? "";
     expect(about).toMatch(/<img\b[^>]*alt="Stéphane Furderer"/);
     expect(links(about)).toContain(LINKEDIN);
+  });
+
+  it("shows \"See the cheat sheets\" and \"See my LinkedIn profile\" as secondary buttons (the copy's \"Button:\")", () => {
+    const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "";
+    for (const text of ["See the cheat sheets", "See my LinkedIn profile"]) {
+      const link = anchors(main).find((a) => a.text === text);
+      expect(link?.classes, text).toEqual(expect.arrayContaining(["btn", "btn--secondary"]));
+    }
+  });
+
+  it("keeps \"Join the waitlist\" the only primary button", () => {
+    const primaries = anchors(html).filter((a) => a.classes.includes("btn--primary"));
+    expect(primaries.length).toBeGreaterThan(0);
+    for (const button of primaries) expect(button.text).toBe("Join the waitlist");
   });
 
   it("states the cohort format", () => {
