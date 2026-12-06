@@ -13,7 +13,7 @@ The first **Cohort**, offered at a founding price that goes to the **Waitlist** 
 _Avoid_: beta cohort, pilot
 
 **Waitlist**:
-The Tally form where visitors sign up to hear about the **Founding cohort**. It is the only signup on the site, and every link to it carries a `ref` source tag (`site`, `linkedin`, `cheatsheet`).
+The list of people who asked to hear about the **Founding cohort** first. It is the only signup the site offers.
 _Avoid_: newsletter, mailing list, signup list
 
 ## Teaching

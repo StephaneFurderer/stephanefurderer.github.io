@@ -15,8 +15,9 @@ Use the terms in `GLOSSARY.md`; prose says "the user".
 
 - `src/lib/settings.ts`: the one settings object (brand name, author name, Waitlist URL, LinkedIn URL,
   site URL). The brand name is a placeholder: renaming the site is a one-line change there.
-- `src/lib/waitlist.ts`: `waitlistUrl(source)`, the only way to link to the Waitlist. Site pages use
-  `waitlistUrl("site")`.
+- `src/lib/waitlist.ts`: `waitlistUrl(source)`, the only way to link to the Waitlist. The Waitlist is a Tally
+  form; each link carries a `ref` source tag (`site`, `linkedin` or `cheatsheet`) so signups can be counted by
+  channel. Site pages use `waitlistUrl("site")`.
 - `src/content/posts/`: the weekly posts, one Markdown file each (see below). `src/content.config.ts` holds their
   frontmatter schema; `src/pages/posts/` builds the list and one page per post; `src/styles/reading.css` styles them.
 - `src/layouts/Base.astro`: the shared layout every page uses, with the header and the footer.
