@@ -1,0 +1,47 @@
+// The weekly posts, read from the production build in dist/. What the build should hold comes
+// from the Markdown files in src/content/posts/ (the user's own content), read here on their own.
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { builtPages, links, read } from "./built";
+
+const POSTS_DIR = join(import.meta.dirname, "..", "src", "content", "posts");
+
+interface SourcePost {
+  slug: string;
+  title: string;
+  date: string;
+  draft: boolean;
+}
+
+/** Every post file's slug and frontmatter, parsed without the site's code. */
+function sourcePosts(): SourcePost[] {
+  return readdirSync(POSTS_DIR)
+    .filter((f) => /\.mdx?$/.test(f))
+    .map((file) => {
+      const front = readFileSync(join(POSTS_DIR, file), "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+      const field = (name: string) =>
+        front.match(new RegExp(`^${name}:\\s*(.*)$`, "m"))?.[1].trim().replace(/^["']|["']$/g, "") ?? "";
+      return { slug: file.replace(/\.mdx?$/, ""), title: field("title"), date: field("date"), draft: field("draft") === "true" };
+    });
+}
+
+const posts = sourcePosts();
+const published = posts.filter((p) => !p.draft);
+const drafts = posts.filter((p) => p.draft);
+const pages = builtPages();
+
+describe("/posts", () => {
+  it("is built", () => {
+    expect(pages).toContain("posts/index.html");
+  });
+
+  it("links to every published post, by its title", () => {
+    expect(published.length).toBeGreaterThan(0);
+    const html = read("posts/index.html");
+    for (const post of published) {
+      expect(links(html)).toContain(`/posts/${post.slug}/`);
+      expect(html).toContain(post.title);
+    }
+  });
+});
