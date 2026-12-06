@@ -1,6 +1,8 @@
 ---
 // One page per visible post. Each ends with the Waitlist link (ref=site).
 import { render } from "astro:content";
+// Fira Code for code, served from the site itself. The browser downloads it only for a post that shows code.
+import "@fontsource-variable/fira-code";
 import Base from "../../layouts/Base.astro";
 import PostDate from "../../components/PostDate.astro";
 import WaitlistClose from "../../components/WaitlistClose.astro";
@@ -14,14 +16,9 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props as { post: Post };
 const { Content } = await render(post);
-// Fira Code is loaded only on a post that has code in it.
-const hasCode = /<code\b/.test(post.rendered?.html ?? "");
 ---
 
 <Base title={post.data.title} description={post.data.description}>
-  {hasCode && (
-    <link slot="head" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-  )}
   <article class="page post wrap">
     <a class="post__back" href="/posts/">All posts</a>
     <h1>{post.data.title}</h1>

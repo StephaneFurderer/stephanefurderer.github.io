@@ -4,6 +4,8 @@
 // .claude/skills/design-taste-frontend/assets (tests/kit.test.ts), and the page loads its CSS only. The site's
 // own icons are in public/icons/. The kit's scripts are left out, since
 // the site ships no client-side JavaScript; the page CSS below gives what they would have done.
+// Nunito, served from the site itself (@fontsource-variable/nunito): no page asks a third-party font host.
+import "@fontsource-variable/nunito";
 import { settings } from "../lib/settings";
 import { waitlistUrl } from "../lib/waitlist";
 
@@ -34,9 +36,6 @@ const hasClose = Astro.slots.has("close");
     <link rel="canonical" href={new URL(Astro.url.pathname, settings.siteUrl)} />
     <meta name="site-kind" content="other" />
     <meta name="page-type" content="service" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/system.css" />
     <link rel="stylesheet" href="/assets/ui/cards.css" />
     <link rel="stylesheet" href="/assets/motion/motion.css" />
@@ -52,8 +51,8 @@ const hasClose = Astro.slots.has("close");
         --p-inv-accent: #ddaa57; --p-inv-accent-ink: #111111; --p-inv-action: #ddaa57; --p-inv-action-ink: #111111;
         /* the deck's teal for small details, white for a screenshot's ground, two light tones for code on slate */
         --p-teal: #6acdc1; --p-paper: #ffffff; --p-code-constant: #f0c98a; --p-code-punctuation: #c9ccce;
-        --font-display: "Nunito", system-ui, sans-serif;
-        --font-text: "Nunito", system-ui, sans-serif;
+        --font-display: "Nunito Variable", system-ui, sans-serif;
+        --font-text: "Nunito Variable", system-ui, sans-serif;
         --display-weight: 400;
         --display-tracking: -0.02em;
         --display-tracking-xl: -0.03em;

@@ -47,7 +47,7 @@ Use the terms in `GLOSSARY.md`; prose says "the user".
    ```
 
 3. Write the post in Markdown below it, in the terms of `GLOSSARY.md`. Do not add a Waitlist link: every post page
-   ends with one (`ref=site`). Code blocks get Fira Code and the deck's colours; the font loads only on posts with code.
+   ends with one (`ref=site`). Code blocks get Fira Code and the deck's colours; the browser downloads the font only on posts with code.
 4. Check it with `npm run dev` (drafts show there), then set `draft: false`, run `npm run check` and commit.
    `/posts/` lists published posts newest first by `date`. A post with `draft: true` is never built in production.
 5. When the placeholder `src/content/posts/first-post-coming.md` is no longer needed, delete it. Keep
@@ -69,6 +69,7 @@ site at `/analytics-agent-crash-demo/`: never build a page under that path.
 | The user's employer is named nowhere on the site (the forbidden list lives only in the test) | `tests/site.test.ts` |
 | Every page has the footer with "Views are my own" and the LinkedIn link | `tests/site.test.ts` |
 | The brand name from the settings is in every page's title or header | `tests/site.test.ts` |
+| Fonts are self-hosted (`@fontsource-variable/nunito`, `@fontsource-variable/fira-code`): no page or stylesheet loads a third-party font host | `tests/site.test.ts` |
 | No client-side JavaScript | `tests/site.test.ts` |
 | Nothing is built under `/analytics-agent-crash-demo/` | `tests/site.test.ts` |
 | `/posts/` lists every published post newest first, no draft is built, each post ends with "Join the waitlist" (`ref=site`) | `tests/posts.test.ts` |

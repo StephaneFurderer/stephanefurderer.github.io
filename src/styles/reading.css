@@ -32,7 +32,7 @@
 .prose blockquote { padding-left: var(--s-5); border-left: 3px solid var(--p-teal); color: var(--muted); }
 .prose img { max-width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); }
 .prose hr { border: 0; border-top: 1px solid var(--line-strong); margin-block: 2em; }
-.prose code { font-family: "Fira Code", var(--font-mono); font-size: .86em; font-variant-ligatures: none; }
+.prose code { font-family: "Fira Code Variable", var(--font-mono); font-size: .86em; font-variant-ligatures: none; }
 .prose :not(pre) > code { padding: .1em .35em; border-radius: 4px; background: var(--p-surface); }
 
 /* code blocks: Shiki's css-variables theme on the deck's slate, as the homepage's dark band */

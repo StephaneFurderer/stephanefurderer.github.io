@@ -7,14 +7,24 @@ export const DIST = join(import.meta.dirname, "..", "dist");
 export const TALLY = "https://tally.so/r/GedyJ2";
 export const LINKEDIN = "https://www.linkedin.com/in/stephanefurderer/";
 
-/** Every built HTML page, as a path relative to dist/. */
-export function builtPages(): string[] {
+/** Every built file with this extension, as a path relative to dist/. */
+function builtFiles(extension: string): string[] {
   if (!existsSync(DIST)) throw new Error("No dist/: run `npm run build` first.");
   const walk = (dir: string): string[] =>
     readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-      e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".html") ? [join(dir, e.name)] : [],
+      e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(extension) ? [join(dir, e.name)] : [],
     );
   return walk(DIST).map((p) => relative(DIST, p));
+}
+
+/** Every built HTML page. */
+export function builtPages(): string[] {
+  return builtFiles(".html");
+}
+
+/** Every built stylesheet, the kit's and the bundled ones. */
+export function builtStylesheets(): string[] {
+  return builtFiles(".css");
 }
 
 export function read(page: string): string {

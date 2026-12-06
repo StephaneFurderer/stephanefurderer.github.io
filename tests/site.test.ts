@@ -2,7 +2,7 @@
 // Run `npm run build` first (`npm run check` does both).
 import { describe, expect, it } from "vitest";
 import { settings } from "../src/lib/settings";
-import { LINKEDIN, TALLY, builtPages, links, read } from "./built";
+import { LINKEDIN, TALLY, builtPages, builtStylesheets, links, read } from "./built";
 
 const ALLOWED_REFS_ON_SITE = ["site"];
 
@@ -11,6 +11,9 @@ const FORBIDDEN_WORDS = ["Redion"];
 // A currency amount: a symbol or code next to a number ($99, € 1.200, 450 USD, US$50).
 const CURRENCY_AMOUNT =
   /(?:[$€£¥]|\b(?:US\$|USD|EUR|GBP|CHF|CAD)\s?)\s?\d|\d[\d,.]*\s?(?:[$€£¥]|\b(?:USD|EUR|GBP|CHF|CAD)\b|dollars?\b|euros?\b)/i;
+
+// Hosts that serve web fonts. The site serves its own (Nunito, Fira Code) so no page asks a third party.
+const FONT_HOSTS = /fonts\.googleapis\.com|fonts\.gstatic\.com|use\.typekit\.net|fonts\.bunny\.net|cdn\.jsdelivr\.net|unpkg\.com/i;
 
 const pages = builtPages();
 
@@ -41,6 +44,14 @@ describe.each(pages)("every built page: %s", (page) => {
     expect(html).not.toMatch(/<script\b(?![^>]*type="application\/ld\+json")/i);
   });
 
+  it("loads its fonts and stylesheets from the site itself, never a third-party host", () => {
+    expect(html).not.toMatch(FONT_HOSTS);
+    const tags = [...html.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]);
+    for (const tag of tags.filter((t) => /\brel="(?:stylesheet|preconnect|preload|dns-prefetch)"/i.test(t))) {
+      expect(tag.match(/\bhref="([^"]*)"/i)?.[1], tag).toMatch(/^\/(?!\/)/);
+    }
+  });
+
   it("shows no price", () => {
     expect(html.match(CURRENCY_AMOUNT)?.[0]).toBeUndefined();
   });
@@ -48,6 +59,16 @@ describe.each(pages)("every built page: %s", (page) => {
   it("names none of the forbidden words", () => {
     for (const word of FORBIDDEN_WORDS) {
       expect(html, word).not.toMatch(new RegExp(`\\b${word}\\b`, "i"));
+    }
+  });
+});
+
+describe.each(builtStylesheets())("every built stylesheet: %s", (sheet) => {
+  it("loads fonts and imports only from the site itself", () => {
+    const css = read(sheet);
+    expect(css).not.toMatch(FONT_HOSTS);
+    for (const m of css.matchAll(/(?:url\(\s*["']?|@import\s+["'])([^"')\s]+)/gi)) {
+      expect(m[1], m[0]).not.toMatch(/^(?:https?:)?\/\//i);
     }
   });
 });
