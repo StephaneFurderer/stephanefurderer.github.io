@@ -3,9 +3,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { builtPages, links, read } from "./built";
+import { TALLY, anchors, builtPages, links, read } from "./built";
 
-const TALLY = "https://tally.so/r/GedyJ2";
 const POSTS_DIR = join(import.meta.dirname, "..", "src", "content", "posts");
 
 interface SourcePost {
@@ -81,10 +80,9 @@ describe.each(published)("post page: $slug", (post) => {
   it("ends with \"Join the waitlist\", linked to the Waitlist with ref=site", () => {
     const html = read(`posts/${post.slug}/index.html`);
     const article = html.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ?? "";
-    const anchors = [...article.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)];
-    const last = anchors.at(-1);
-    expect(last?.[1].replaceAll("&amp;", "&")).toBe(`${TALLY}?ref=site`);
-    expect(last?.[2].replace(/<[^>]+>/g, "").trim()).toBe("Join the waitlist");
+    const last = anchors(article).at(-1);
+    expect(last?.href).toBe(`${TALLY}?ref=site`);
+    expect(last?.text).toBe("Join the waitlist");
   });
 });
 

@@ -2,10 +2,8 @@
 // Run `npm run build` first (`npm run check` does both).
 import { describe, expect, it } from "vitest";
 import { settings } from "../src/lib/settings";
-import { builtPages, links, read } from "./built";
+import { LINKEDIN, TALLY, builtPages, links, read } from "./built";
 
-const LINKEDIN = "https://www.linkedin.com/in/stephanefurderer/";
-const TALLY = "https://tally.so/r/GedyJ2";
 const ALLOWED_REFS_ON_SITE = ["site"];
 
 // The user's employer must appear nowhere on the site. The list lives only here.
@@ -88,7 +86,7 @@ describe("homepage", () => {
     expect(text).toContain("Six weeks, one 45-minute live call a week, with a small group of actuaries");
   });
 
-  it("shows the sections in the spec's order: hero, problem, method, talk, cohort, About, Waitlist", () => {
+  it("shows the sections in the approved copy's order (docs/design/homepage-copy.md)", () => {
     const headings = [...html.matchAll(/<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/gi)].map((m) =>
       m[1].replace(/<[^>]+>/g, "").trim(),
     );
