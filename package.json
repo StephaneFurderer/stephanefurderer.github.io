@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "vitest run",
-    "check": "npm run build && npm test"
+    "typecheck": "astro check",
+    "check": "npm run typecheck && npm run build && npm test"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

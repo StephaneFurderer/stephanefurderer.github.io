@@ -8,7 +8,7 @@ Use the terms in `GLOSSARY.md`; prose says "the user".
 
 - `npm ci`: install (Node 22).
 - `npm run dev`: local server.
-- `npm run check`: production build, then the tests. Run it before every commit you push.
+- `npm run check`: type check (`astro check`), production build, then the tests. Run it before every commit you push.
   `npm test` alone reads the last build in `dist/`, so rebuild first.
 
 ## Where things live
