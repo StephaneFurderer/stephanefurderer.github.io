@@ -52,6 +52,12 @@ describe.each(pages)("every built page: %s", (page) => {
     }
   });
 
+  it("never asks for a picture wider than the screen (no sizes above 100vw)", () => {
+    for (const [, sizes] of html.matchAll(/<img\b[^>]*\bsizes="([^"]*)"/gi)) {
+      for (const [, vw] of sizes.matchAll(/(\d+(?:\.\d+)?)vw/g)) expect(Number(vw), sizes).toBeLessThanOrEqual(100);
+    }
+  });
+
   it("shows no price", () => {
     expect(html.match(CURRENCY_AMOUNT)?.[0]).toBeUndefined();
   });
