@@ -70,4 +70,20 @@ describe("homepage", () => {
   it("has a Waitlist button tagged ref=site", () => {
     expect(links(html)).toContain(`${TALLY}?ref=site`);
   });
+
+  it("shows the sections in the spec's order: hero, problem, method, talk, cohort, About, Waitlist", () => {
+    const headings = [...html.matchAll(/<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/gi)].map((m) =>
+      m[1].replace(/<[^>]+>/g, "").trim(),
+    );
+    expect(headings).toEqual([
+      "Analytics agent cohort for hands-on actuaries",
+      "The dashboard nobody built",
+      "Accuracy measured on repeated runs",
+      "Context, Accuracy and review on your data",
+      "The talk at the Actuarial Technology Summit",
+      "The founding cohort",
+      "About Stéphane Furderer",
+      "Founding cohort waitlist",
+    ]);
+  });
 });
