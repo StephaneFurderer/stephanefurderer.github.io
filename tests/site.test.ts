@@ -1,8 +1,10 @@
 // Tests read the production build in dist/, the way a visitor sees the site.
 // Run `npm run build` first (`npm run check` does both).
 import { describe, expect, it } from "vitest";
+import { settings } from "../src/lib/settings";
 import { builtPages, links, read } from "./built";
 
+const LINKEDIN = "https://www.linkedin.com/in/stephanefurderer/";
 const TALLY = "https://tally.so/r/GedyJ2";
 const ALLOWED_REFS_ON_SITE = ["site"];
 
@@ -23,6 +25,18 @@ describe.each(pages)("every built page: %s", (page) => {
       expect(`${url.origin}${url.pathname}`, href).toBe(TALLY);
       expect(ALLOWED_REFS_ON_SITE, href).toContain(url.searchParams.get("ref"));
     }
+  });
+
+  it("has the shared footer with \"Views are my own\" and the LinkedIn link", () => {
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? "";
+    expect(footer).toContain("Views are my own");
+    expect(links(footer)).toContain(LINKEDIN);
+  });
+
+  it("shows the brand name from the settings in the title or header", () => {
+    const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "";
+    const header = html.match(/<header\b[\s\S]*?<\/header>/i)?.[0] ?? "";
+    expect(title + header).toContain(settings.brandName);
   });
 
   it("shows no price", () => {
