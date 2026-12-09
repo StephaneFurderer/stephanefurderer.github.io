@@ -135,7 +135,7 @@ describe("homepage", () => {
       "Analytics agent cohort for hands-on actuaries",
       "The dashboard nobody built",
       "Accuracy measured on repeated runs",
-      "Context, Accuracy and review on your data",
+      "Context, Accuracy and review on your questions",
       "The talk at the Actuarial Technology Summit",
       "The founding cohort",
       "About Stéphane Furderer",

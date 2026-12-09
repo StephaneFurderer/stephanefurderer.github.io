@@ -8,7 +8,7 @@ Posts · Join the waitlist
 
 # Analytics agent cohort for hands-on actuaries
 
-Build an agent that writes SQL against your own data to answer business questions, then measure how often it gets them right.
+Build an agent that writes SQL to answer business questions from your own use case, then measure how often it gets them right.
 
 6 weeks, one 45-minute live call a week, a small founding cohort.
 
@@ -30,7 +30,7 @@ Write business questions whose answers you already know. Run each one three time
 
 In the demo, built on a fictional travel insurer, Accuracy on the Working set went from 50% at Chapter 3 to 100% at Chapter 5. That set has 4 questions. The Held-out set, written before any context work, has not been run yet.
 
-## Context, Accuracy and review on your data
+## Context, Accuracy and review on your questions
 
 1. **Build the context.** Rules the agent follows on every question, a Business glossary with your definitions, your Expert judgment written down, and a Metric layer so a loss ratio is computed one way.
 2. **Measure Accuracy on your own questions.** Lookups, questions that depend on an agreed definition, and questions that need judgment, each with a known answer.
@@ -44,7 +44,7 @@ Button: See the cheat sheets
 
 ## The founding cohort
 
-Six weeks, one 45-minute live call a week, with a small group of actuaries working on their own data. You build between calls; on the call, we go through what you built and the questions it raised.
+Six weeks, one 45-minute live call a week, with a small group of actuaries working on a synthetic dataset and questions from their own use case. You build between calls; on the call, we go through what you built and the questions it raised.
 
 The founding price goes to the waitlist first.
 
@@ -52,7 +52,7 @@ The founding price goes to the waitlist first.
 
 - Not a course in SQL or actuarial basics.
 - Not a vendor comparison: the agent runs on nao, an open-source tool.
-- The demo uses a fictional insurer. You bring your own data and questions.
+- The demo uses a fictional insurer, and the cohort works on a synthetic dataset. You bring questions from your own use case, not your data.
 - You will work in a terminal, VS Code and Claude Code. You don't need to be a programmer, but you need to be willing to learn the tools.
 
 Button: Join the waitlist
@@ -63,7 +63,7 @@ I'm a qualified actuary in San Francisco. I lead actuarial analytics modernizati
 
 Again and again I saw the same thing: the expert knew exactly what to ask, and the dashboard had no answer, because the product or the customer journey was newer than the reporting. So I built an Analytics agent on a Context layer, then learned to measure it. "It looked right" is not something an actuary signs off on.
 
-This cohort teaches that path, on your own data.
+This cohort teaches that path, on questions from your own use case.
 
 Stéphane
 

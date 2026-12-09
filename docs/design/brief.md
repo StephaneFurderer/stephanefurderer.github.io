@@ -7,7 +7,7 @@ design session (#6). The approved words are in `homepage-copy.md`: build them un
 
 - **Kind:** service.
 - **What is sold:** the Founding cohort "Analytics Agent for Actuarial Teams": 6 weeks, one 45-minute live call a
-  week, a small group working on their own data. The price is not shown yet.
+  week, a small group working on a synthetic dataset and questions from their own use case. The price is not shown yet.
 - **Who buys it:** hands-on actuaries and analytics leads at insurers. They already know the problem: every new
   question means a new dashboard.
 - **Not for:** people not willing to open a terminal, VS Code and Claude Code.
@@ -71,5 +71,5 @@ never copied: AI Hero (a serious teacher, step by step) and Building a Second Br
 ## Limits shown on the page
 
 One "before you join" block holds all four (one admission, said once): not a SQL or actuarial basics course; not a
-vendor comparison (nao is open source); the demo uses a fictional insurer and you bring your own data; you need to be
+vendor comparison (nao is open source); the demo uses a fictional insurer, the cohort works on a synthetic dataset and you bring questions from your own use case, not your data; you need to be
 willing to open a terminal, VS Code and Claude Code.
