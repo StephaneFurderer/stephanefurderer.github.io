@@ -132,7 +132,7 @@ describe("homepage", () => {
       m[1].replace(/<[^>]+>/g, "").trim(),
     );
     expect(headings).toEqual([
-      "Analytics agent cohort for hands-on actuaries",
+      "Maybe don't do your analytics from the chat window.",
       "The dashboard nobody built",
       "Accuracy measured on repeated runs",
       "Context, Accuracy and review on your questions",
