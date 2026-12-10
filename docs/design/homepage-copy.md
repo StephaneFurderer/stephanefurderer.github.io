@@ -47,9 +47,9 @@ On December 15, 2026, I show the whole demo in 45 minutes: a fictional insurer m
 
 Button: See the cheat sheets
 
-## The founding cohort
+## Stop trying another analytics tool. Build one you can measure.
 
-Six weeks, one 45-minute live call a week, with a small group of actuaries working on a synthetic dataset and questions from their own use case. You build between calls; on the call, we go through what you built and the questions it raised.
+Six weeks, one 45-minute live call a week. Between calls, you build one agent on a synthetic dataset, with questions from your own use case. On each call, we measure whether it works. You leave with a system you can take with you.
 
 The founding price goes to the waitlist first.
 
