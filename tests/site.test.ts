@@ -124,7 +124,7 @@ describe("homepage", () => {
 
   it("states the cohort format", () => {
     const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    expect(text).toContain("Six weeks, one 45-minute live call a week, with a small group of actuaries");
+    expect(text).toContain("Six weeks, one 45-minute live call a week. Between calls, you build one agent on a synthetic dataset");
   });
 
   it("shows the sections in the approved copy's order (docs/design/homepage-copy.md)", () => {
@@ -137,7 +137,7 @@ describe("homepage", () => {
       "Accuracy measured on repeated runs",
       "Context, Accuracy and review on your questions",
       "The talk at the Actuarial Technology Summit",
-      "The founding cohort",
+      "Stop trying another analytics tool. Build one you can measure.",
       "About Stéphane Furderer",
       "Founding cohort waitlist",
     ]);
