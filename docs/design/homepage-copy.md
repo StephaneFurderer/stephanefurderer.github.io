@@ -6,11 +6,13 @@ Posts · Join the waitlist
 
 ## Hero
 
-# Analytics agent cohort for hands-on actuaries
+# Maybe don't do your analytics from the chat window.
 
-Build an agent that writes SQL to answer business questions from your own use case, then measure how often it gets them right.
+Page title (browser tab, search, share card): Analytics agent cohort for hands-on actuaries
 
-6 weeks, one 45-minute live call a week, a small founding cohort.
+Build an analytics agent you can trust and see how often it's right. A cold number that moves with every change you make. Bring your questions, not your data.
+
+For hands-on actuaries: 6 weeks, one 45-minute live call a week, a small founding cohort.
 
 Button: Join the waitlist
 
