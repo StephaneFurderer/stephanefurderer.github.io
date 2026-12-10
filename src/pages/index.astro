@@ -82,6 +82,10 @@ const accuracy = [
         <div class="span-5 stack-text">
           <h2>Accuracy measured on repeated runs</h2>
           <p class="t-lead">The first thing actuaries ask: "How can I trust a non-deterministic tool on sensitive numbers?" You measure it.</p>
+          <figure class="quote">
+            <blockquote><p>"I would recommend having a deterministic way of testing, because eventually we want the numbers to be right."</p></blockquote>
+            <figcaption>Claire Gouze, CEO of nao, the open-source tool the cohort uses</figcaption>
+          </figure>
           <p>Write business questions whose answers you already know. Run each one three times. A question counts as correct only when the agent gets it right on all three runs. That share is the agent's Accuracy, and it is the number you track every time you add context.</p>
           <p>In the demo, built on a fictional travel insurer, Accuracy on the Working set went from 50% at Chapter 3 to 100% at Chapter 5. That set has 4 questions. The Held-out set, written before any context work, has not been run yet.</p>
         </div>
@@ -272,6 +276,9 @@ const accuracy = [
   .before__list > li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
 
   .letter p { font-size: var(--t-lead); line-height: 1.6; }
+  .quote blockquote { margin: 0; padding-left: var(--s-5); border-left: 3px solid var(--p-teal); color: var(--ink); }
+  .quote blockquote p { margin: 0; }
+  .quote figcaption { margin-top: var(--s-3); padding-left: var(--s-5); font-size: var(--t-small); color: var(--muted); }
   .signature { font: 700 var(--t-lead)/1.3 var(--font-display); }
   .about__photo :global(img) { display: block; width: 200px; height: 200px; border-radius: var(--r-lg); object-fit: cover; }
 

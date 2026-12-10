@@ -28,6 +28,9 @@ Launch a product with a new partner, or a new customer journey, and the metrics 
 
 The first thing actuaries ask: "How can I trust a non-deterministic tool on sensitive numbers?" You measure it.
 
+> "I would recommend having a deterministic way of testing, because eventually we want the numbers to be right."
+> Claire Gouze, CEO of nao, the open-source tool the cohort uses
+
 Write business questions whose answers you already know. Run each one three times. A question counts as correct only when the agent gets it right on all three runs. That share is the agent's Accuracy, and it is the number you track every time you add context.
 
 In the demo, built on a fictional travel insurer, Accuracy on the Working set went from 50% at Chapter 3 to 100% at Chapter 5. That set has 4 questions. The Held-out set, written before any context work, has not been run yet.
