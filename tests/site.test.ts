@@ -143,3 +143,16 @@ describe("homepage", () => {
     ]);
   });
 });
+
+describe("Claire Gouze interview page", () => {
+  const PAGE = "interviews/claire-gouze/index.html";
+
+  it("is built at /interviews/claire-gouze/, so the every-page rules above check it too", () => {
+    expect(pages).toContain(PAGE);
+  });
+
+  it("carries the homepage quote on testing, as the homepage quotes it", () => {
+    const text = read(PAGE).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect(text).toContain("I would recommend having a deterministic way of testing");
+  });
+});

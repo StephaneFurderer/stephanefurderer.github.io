@@ -53,3 +53,13 @@
 .post__end p { font-size: var(--t-lead); line-height: 1.6; }
 .post__end .btn { width: auto; }
 @media (max-width: 639px) { .post__end .btn { width: 100%; } }
+
+/* the interview transcript: each turn names its speaker; the guest's turns carry the teal rule */
+.interview__intro { display: grid; gap: var(--s-4); max-width: var(--measure); margin-top: var(--s-5); }
+.interview__intro p:not(.t-lead) { color: var(--muted); }
+.interview { display: grid; gap: var(--s-6); max-width: var(--measure); margin-top: var(--s-7); font-size: 19px; line-height: 1.7; }
+@media (max-width: 639px) { .interview { font-size: 17px; line-height: 1.65; } }
+.interview__turn { display: grid; gap: .8em; padding-left: var(--s-5); border-left: 3px solid var(--line-strong); }
+.interview__turn--guest { border-left-color: var(--p-teal); }
+.interview__speaker { font-size: var(--t-small); font-weight: 700; letter-spacing: .01em; color: var(--muted); }
+.interview__turn--guest .interview__speaker { color: var(--ink); }

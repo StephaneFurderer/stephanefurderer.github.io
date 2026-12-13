@@ -1,0 +1,35 @@
+---
+// The full Claire Gouze interview as text, for actuaries who would rather read than watch. Not a post: it is not
+// listed on /posts. The words are in src/data/claire-gouze-interview.ts. Ends with the Waitlist close.
+import Base from "../../layouts/Base.astro";
+import WaitlistClose from "../../components/WaitlistClose.astro";
+import { claireGouzeInterview, type Speaker } from "../../data/claire-gouze-interview";
+import { settings } from "../../lib/settings";
+import "../../styles/reading.css";
+
+const speakers: Record<Speaker, string> = { host: settings.authorName, guest: "Claire Gouze" };
+---
+
+<Base
+  title="Interview with Claire Gouze"
+  description="The full transcript of the interview with Claire Gouze, CEO of nao, the open-source tool the cohort uses."
+>
+  <article class="page post wrap">
+    <h1>Interview with Claire Gouze</h1>
+    <div class="interview__intro">
+      <p class="t-lead">Claire Gouze is CEO of nao, the open-source tool the cohort uses. We talked about the context layer, where a team should start, and how to test an agent's numbers.</p>
+      <p>This is the full transcript of the 16-minute interview, transcribed automatically and left as spoken.</p>
+    </div>
+    <div class="interview">
+      {claireGouzeInterview.map((turn) => (
+        <div class:list={["interview__turn", `interview__turn--${turn.speaker}`]}>
+          <p class="interview__speaker">{speakers[turn.speaker]}</p>
+          {turn.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      ))}
+    </div>
+    <aside class="post__end" aria-labelledby="waitlist-h">
+      <WaitlistClose headingId="waitlist-h" />
+    </aside>
+  </article>
+</Base>
