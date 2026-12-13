@@ -39,6 +39,8 @@ Chart label (on the chart itself): Working set, 4 questions · Held-out set not 
 
 At the Actuarial Technology Summit, I showed how you can start on your own. Watch the 45 minutes.
 
+Button: Watch the talk (links to the recording; while the recording link is not set, the plain line "Recording coming soon." shows instead, with no link)
+
 Button: See the cheat sheets
 
 ## Stop trying another analytics tool. Build one you can measure.

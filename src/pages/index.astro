@@ -105,7 +105,11 @@ const accuracy = [
         <h2 class="span-5">The talk at the Actuarial Technology Summit</h2>
         <div class="span-6 start-7 stack-text">
           <p class="t-lead">At the Actuarial Technology Summit, I showed how you can start on your own. Watch the 45 minutes.</p>
-          <div class="btn-row"><a class="btn btn--secondary" href={settings.cheatSheetsUrl}>See the cheat sheets</a></div>
+          {!settings.talkRecordingUrl && <p>Recording coming soon.</p>}
+          <div class="btn-row">
+            {settings.talkRecordingUrl && <a class="btn btn--secondary" href={settings.talkRecordingUrl}>Watch the talk</a>}
+            <a class="btn btn--secondary" href={settings.cheatSheetsUrl}>See the cheat sheets</a>
+          </div>
         </div>
       </div>
     </div>
