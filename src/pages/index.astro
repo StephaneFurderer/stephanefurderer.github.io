@@ -172,6 +172,10 @@ const accuracy = [
   /* the agent's answer: a screen on white, shown whole (never cover-cropped through the table) */
   .hero__media--screen { background: var(--p-paper); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: var(--s-5); }
   .hero__media--screen :global(img) { position: static; width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+  /* the frame hugs the screenshot: as tall as the picture plus its padding, its top on the words' first line,
+     never stretched to the hero's height (the kit's split picture fills the column, which left white bands) */
+  .hero--split .hero__media--screen { height: auto; align-self: start; }
+  @media (max-width: 1023px) { .hero--split .hero__media--screen { flex: 0 0 auto; min-height: 0; } }
 
   .frame--split { --ratio: 80%; border-radius: var(--r-lg); }
   .frame--intro, .frame--chart { background: var(--p-surface); border: 0; }
