@@ -1,5 +1,5 @@
 ---
-// The Waitlist close: the heading, the promise and the "Join the waitlist" button that end the homepage and
+// The Waitlist close: the heading, the promise and the "Send me the start date" button that end the homepage and
 // every post. The words are the approved copy (docs/design/homepage-copy.md); the caller places the block.
 import { waitlistUrl } from "../lib/waitlist";
 
@@ -15,4 +15,4 @@ const { headingId, size } = Astro.props;
 
 <h2 id={headingId}>Founding cohort waitlist</h2>
 <p class="t-lead measure">Leave your email. You get the start date and the founding price before anyone else, and a personal reply from me.</p>
-<a class:list={["btn", "btn--primary", { "btn--xl": size === "xl" }]} href={waitlistUrl("site")}>Join the waitlist</a>
+<a class:list={["btn", "btn--primary", { "btn--xl": size === "xl" }]} href={waitlistUrl("site")}>Send me the start date</a>

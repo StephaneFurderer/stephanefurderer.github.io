@@ -12,7 +12,7 @@ design session (#6). The approved words are in `homepage-copy.md`: build them un
   question means a new dashboard.
 - **Not for:** people not willing to open a terminal, VS Code and Claude Code.
 - **What they do today instead:** a mix of Excel exports, Power BI and tickets to IT for a new dashboard.
-- **Main action:** "Join the waitlist", the same words in the nav, the hero and the close. It opens the Tally form
+- **Main action:** "Send me the start date", the same words in the nav, the hero and the close. It opens the Tally form
   through the Waitlist link builder (`ref=site`).
 - **The objection to answer:** "How can I trust a non-deterministic tool on sensitive work?" Answer: measure it.
   Accuracy counts a question as correct only when the agent gets it right on every repeated run.

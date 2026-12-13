@@ -2,7 +2,7 @@
 
 ## Nav
 
-Posts · Join the waitlist
+Posts · Send me the start date
 
 ## Hero
 
@@ -14,7 +14,7 @@ Build an analytics agent you can trust and see how often it's right. A cold numb
 
 For hands-on actuaries: 6 weeks, one 45-minute live call a week, a small founding cohort.
 
-Button: Join the waitlist
+Button: Send me the start date
 
 Picture alt text: The Analytics agent comparing 2025 and 2026 like for like: actual-to-expected rose from 0.92 to 1.15, driven by claim frequency on two destinations.
 
@@ -60,7 +60,7 @@ The founding price goes to the waitlist first.
 - The demo uses a fictional insurer, and the cohort works on a synthetic dataset. You bring questions from your own use case, not your data.
 - You will work in a terminal, VS Code and Claude Code. You don't need to be a programmer, but you need to be willing to learn the tools.
 
-Button: Join the waitlist
+Button: Send me the start date
 
 ## About Stéphane Furderer
 
@@ -78,7 +78,7 @@ Button: See my LinkedIn profile
 
 Leave your email. You get the start date and the founding price before anyone else, and a personal reply from me.
 
-Button: Join the waitlist
+Button: Send me the start date
 
 ## Footer
 

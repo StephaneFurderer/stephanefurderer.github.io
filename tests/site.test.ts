@@ -116,10 +116,10 @@ describe("homepage", () => {
     }
   });
 
-  it("keeps \"Join the waitlist\" the only primary button", () => {
+  it("keeps \"Send me the start date\" the only primary button", () => {
     const primaries = anchors(html).filter((a) => a.classes.includes("btn--primary"));
     expect(primaries.length).toBeGreaterThan(0);
-    for (const button of primaries) expect(button.text).toBe("Join the waitlist");
+    for (const button of primaries) expect(button.text).toBe("Send me the start date");
   });
 
   it("states the cohort format", () => {

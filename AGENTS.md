@@ -72,6 +72,6 @@ site at `/analytics-agent-crash-demo/`: never build a page under that path.
 | Fonts are self-hosted (`@fontsource-variable/nunito`, `@fontsource-variable/fira-code`): no page or stylesheet loads a third-party font host | `tests/site.test.ts` |
 | No client-side JavaScript | `tests/site.test.ts` |
 | Nothing is built under `/analytics-agent-crash-demo/` | `tests/site.test.ts` |
-| `/posts/` lists every published post newest first, no draft is built, each post ends with "Join the waitlist" (`ref=site`) | `tests/posts.test.ts` |
+| `/posts/` lists every published post newest first, no draft is built, each post ends with "Send me the start date" (`ref=site`) | `tests/posts.test.ts` |
 | `public/assets/` holds only the taste skill's kit files, byte for byte | `tests/kit.test.ts` |
 | A failing test blocks the deploy | `.github/workflows/site.yml` (`deploy` needs `test`) |

@@ -77,12 +77,12 @@ describe.each(published)("post page: $slug", (post) => {
     expect(html).toMatch(/<article\b/i);
   });
 
-  it("ends with \"Join the waitlist\", linked to the Waitlist with ref=site", () => {
+  it("ends with \"Send me the start date\", linked to the Waitlist with ref=site", () => {
     const html = read(`posts/${post.slug}/index.html`);
     const article = html.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ?? "";
     const last = anchors(article).at(-1);
     expect(last?.href).toBe(`${TALLY}?ref=site`);
-    expect(last?.text).toBe("Join the waitlist");
+    expect(last?.text).toBe("Send me the start date");
   });
 });
 
