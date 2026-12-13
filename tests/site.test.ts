@@ -143,6 +143,12 @@ describe("homepage", () => {
     expect(text).toContain("Video coming December 14.");
   });
 
+  it("tells the talk in the past tense", () => {
+    const talk = html.match(/<section\b[^>]*id="talk"[\s\S]*?<\/section>/i)?.[0] ?? "";
+    const text = talk.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect(text).toContain("At the Actuarial Technology Summit, I showed how you can start on your own. Watch the 45 minutes.");
+  });
+
   it("prints the Accuracy chart's caveat on the chart itself", () => {
     const accuracy = html.match(/<section\b[^>]*id="accuracy"[\s\S]*?<\/section>/i)?.[0] ?? "";
     const chart = accuracy.match(/<figure\b[^>]*class="[^"]*\bchart-figure\b[\s\S]*?<\/figure>/i)?.[0] ?? "";

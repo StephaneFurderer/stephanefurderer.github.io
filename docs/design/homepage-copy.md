@@ -37,7 +37,7 @@ Chart label (on the chart itself): Working set, 4 questions · Held-out set not 
 
 ## The talk at the Actuarial Technology Summit
 
-On December 15, 2026, I show the whole demo in 45 minutes: a fictional insurer moves from a Legacy dashboard to an Analytics agent, one Chapter at a time. Every command is on the cheat sheets.
+At the Actuarial Technology Summit, I showed how you can start on your own. Watch the 45 minutes.
 
 Button: See the cheat sheets
 
