@@ -155,4 +155,34 @@ describe("Claire Gouze interview page", () => {
     const text = read(PAGE).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     expect(text).toContain("I would recommend having a deterministic way of testing");
   });
+
+  it("names each speaker", () => {
+    const text = read(PAGE).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect(text).toContain("Claire Gouze");
+    expect(text).toContain("Stéphane Furderer");
+  });
+
+  it("is not listed on /posts", () => {
+    const list = read("posts/index.html");
+    expect(links(list).filter((h) => h.includes("/interviews/"))).toEqual([]);
+    expect(list).not.toContain("Claire Gouze");
+  });
+
+  it("links to the full video once its URL is set, and until then says \"coming soon\" with no YouTube link", () => {
+    const html = read(PAGE);
+    const youtube = links(html).filter((h) => /youtube\.com|youtu\.be/i.test(h));
+    if (settings.claireInterviewYoutubeUrl === "") {
+      expect(html).toContain("Full video interview: coming soon.");
+      expect(youtube).toEqual([]);
+    } else {
+      const link = anchors(html).find((a) => a.text === "Watch the full 16-minute interview");
+      expect(settings.claireInterviewYoutubeUrl).toMatch(/^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//);
+      expect(link?.href).toBe(settings.claireInterviewYoutubeUrl);
+      expect(html).not.toContain("coming soon");
+    }
+  });
+
+  it("embeds no player: no iframe, embed or object", () => {
+    expect(read(PAGE)).not.toMatch(/<(?:iframe|embed|object)\b/i);
+  });
 });

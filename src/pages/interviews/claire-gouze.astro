@@ -19,6 +19,11 @@ const speakers: Record<Speaker, string> = { host: settings.authorName, guest: "C
     <div class="interview__intro">
       <p class="t-lead">Claire Gouze is CEO of nao, the open-source tool the cohort uses. We talked about the context layer, where a team should start, and how to test an agent's numbers.</p>
       <p>This is the full transcript of the 16-minute interview, transcribed automatically and left as spoken.</p>
+      <p class="interview__video">
+        {settings.claireInterviewYoutubeUrl
+          ? <a href={settings.claireInterviewYoutubeUrl}>Watch the full 16-minute interview</a>
+          : "Full video interview: coming soon."}
+      </p>
     </div>
     <div class="interview">
       {claireGouzeInterview.map((turn) => (
