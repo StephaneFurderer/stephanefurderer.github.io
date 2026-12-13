@@ -18,11 +18,9 @@ Button: Send me the start date
 
 Picture alt text: The Analytics agent comparing 2025 and 2026 like for like: actual-to-expected rose from 0.92 to 1.15, driven by claim frequency on two destinations.
 
-## The dashboard nobody built
+## Why I built this cohort
 
-The expert usually knows the right question. The dashboard was built for last year's questions.
-
-Launch a product with a new partner, or a new customer journey, and the metrics you need were never added to the reporting. So the answer comes from an Excel export, a Power BI page that almost fits, or a ticket to IT that lands after the decision.
+Video coming December 14.
 
 ## Accuracy measured on repeated runs
 
@@ -35,11 +33,7 @@ Write business questions whose answers you already know. Run each one three time
 
 In the demo, built on a fictional travel insurer, Accuracy on the Working set went from 50% at Chapter 3 to 100% at Chapter 5. That set has 4 questions. The Held-out set, written before any context work, has not been run yet.
 
-## Context, Accuracy and review on your questions
-
-1. **Build the context.** Rules the agent follows on every question, a Business glossary with your definitions, your Expert judgment written down, and a Metric layer so a loss ratio is computed one way.
-2. **Measure Accuracy on your own questions.** Lookups, questions that depend on an agreed definition, and questions that need judgment, each with a known answer.
-3. **Take the time to review it.** Read the agent's SQL and its reasoning the way you would review an analyst's first draft.
+Chart label (on the chart itself): Working set, 4 questions · Held-out set not run yet
 
 ## The talk at the Actuarial Technology Summit
 

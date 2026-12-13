@@ -127,15 +127,38 @@ describe("homepage", () => {
     expect(text).toContain("Six weeks, one 45-minute live call a week. Between calls, you build one agent on a synthetic dataset");
   });
 
+  it("shows only two pictures in its main content: the hero picture and the headshot", () => {
+    const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "";
+    const alts = [...main.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0].match(/\balt="([^"]*)"/i)?.[1]);
+    expect(alts).toEqual([
+      "The Analytics agent comparing 2025 and 2026 like for like: actual-to-expected rose from 0.92 to 1.15, driven by claim frequency on two destinations.",
+      "Stéphane Furderer",
+    ]);
+  });
+
+  it("says when the intro video comes, under \"Why I built this cohort\"", () => {
+    const intro = html.match(/<section\b[^>]*id="intro"[\s\S]*?<\/section>/i)?.[0] ?? "";
+    const text = intro.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect(text).toContain("Why I built this cohort");
+    expect(text).toContain("Video coming December 14.");
+  });
+
+  it("prints the Accuracy chart's caveat on the chart itself", () => {
+    const accuracy = html.match(/<section\b[^>]*id="accuracy"[\s\S]*?<\/section>/i)?.[0] ?? "";
+    const chart = accuracy.match(/<figure\b[^>]*class="[^"]*\bchart-figure\b[\s\S]*?<\/figure>/i)?.[0] ?? "";
+    const text = chart.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect(text).toContain("Chapter 5");
+    expect(text).toContain("Working set, 4 questions · Held-out set not run yet");
+  });
+
   it("shows the sections in the approved copy's order (docs/design/homepage-copy.md)", () => {
     const headings = [...html.matchAll(/<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/gi)].map((m) =>
       m[1].replace(/<[^>]+>/g, "").trim(),
     );
     expect(headings).toEqual([
       "Maybe don't do your analytics from the chat window.",
-      "The dashboard nobody built",
+      "Why I built this cohort",
       "Accuracy measured on repeated runs",
-      "Context, Accuracy and review on your questions",
       "The talk at the Actuarial Technology Summit",
       "Stop trying another analytics tool. Build one you can measure.",
       "About Stéphane Furderer",
