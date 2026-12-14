@@ -176,6 +176,9 @@ const accuracy = [
      never stretched to the hero's height (the kit's split picture fills the column, which left white bands) */
   .hero--split .hero__media--screen { height: auto; align-self: start; }
   @media (max-width: 1023px) { .hero--split .hero__media--screen { flex: 0 0 auto; min-height: 0; } }
+  /* desktop: the hero is as tall as its words and picture, not one screen, so no empty band sits under the frame
+     before the next section (like section--fit); a phone keeps the kit's at-least-one-screen hero */
+  @media (min-width: 1024px) { section.hero.hero--split { height: auto; min-height: 0; } }
 
   .frame--split { --ratio: 80%; border-radius: var(--r-lg); }
   .frame--intro, .frame--chart { background: var(--p-surface); border: 0; }
