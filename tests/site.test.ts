@@ -2,7 +2,7 @@
 // Run `npm run build` first (`npm run check` does both).
 import { describe, expect, it } from "vitest";
 import { settings } from "../src/lib/settings";
-import { LINKEDIN, TALLY, anchors, builtPages, builtStylesheets, builtVideos, links, read, sizeOf } from "./built";
+import { LINKEDIN, TALLY, anchors, builtPages, builtStylesheets, builtVideos, links, read, sectionById, sizeOf, textOf } from "./built";
 
 const ALLOWED_REFS_ON_SITE = ["site"];
 
@@ -158,7 +158,7 @@ describe("homepage", () => {
   });
 
   describe("Claire Gouze's clip in the Accuracy section", () => {
-    const accuracy = html.match(/<section\b[^>]*id="accuracy"[\s\S]*?<\/section>/i)?.[0] ?? "";
+    const accuracy = sectionById(html, "accuracy");
     const video = accuracy.match(/<video\b[^>]*>[\s\S]*?<\/video>/i)?.[0] ?? "";
     const videoTag = video.match(/<video\b[^>]*>/i)?.[0] ?? "";
 
@@ -170,7 +170,7 @@ describe("homepage", () => {
     });
 
     it("keeps the Accuracy method and the caveated 50% to 100% numbers next to it, unchanged", () => {
-      const text = accuracy.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+      const text = textOf(accuracy);
       expect(text).toContain(
         "Write business questions whose answers you already know. Run each one three times. A question counts as correct only when the agent gets it right on all three runs. That share is the agent's Accuracy, and it is the number you track every time you add context.",
       );
@@ -241,15 +241,33 @@ describe("Claire Gouze interview page", () => {
     expect(pages).toContain(PAGE);
   });
 
-  it("carries the homepage quote on testing, as the homepage quotes it", () => {
-    const text = read(PAGE).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    expect(text).toContain("I would recommend having a deterministic way of testing");
+  it("carries Claire Gouze's sentence on testing, with its one filler word dropped", () => {
+    expect(textOf(read(PAGE))).toContain("I would recommend having a deterministic way of testing");
   });
 
   it("names each speaker", () => {
-    const text = read(PAGE).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const text = textOf(read(PAGE));
     expect(text).toContain("Claire Gouze");
     expect(text).toContain("Stéphane Furderer");
+  });
+
+  it("spells the names right, not as the automatic transcription heard them", () => {
+    const text = textOf(read(PAGE));
+    for (const misheard of ["Stefan Schroederer", "Stephen", "CloudCut", "Lefari", "Nao"]) {
+      expect(text).not.toMatch(new RegExp(`\\b${misheard}\\b`));
+    }
+    expect(text).toContain("Here's Stéphane Furderer with an amazing guest today");
+    expect(text).toContain("I'm the co-founder of nao");
+    expect(text).toContain("Claude Code came out");
+    expect(text).toContain("Thank you, Stéphane.");
+  });
+
+  it("says how the transcript was edited", () => {
+    const text = textOf(read(PAGE));
+    expect(text).toContain(
+      "Transcribed automatically. Names are corrected and one filler word is dropped; everything else is as spoken.",
+    );
+    expect(text).not.toContain("left as spoken");
   });
 
   it("is not listed on /posts", () => {

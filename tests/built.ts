@@ -56,3 +56,18 @@ export function anchors(html: string): { href: string; classes: string[]; text: 
 export function links(html: string): string[] {
   return anchors(html).map((a) => a.href);
 }
+
+/** A page's text as a visitor reads it: tags dropped, whitespace collapsed, quote and ampersand entities decoded. */
+export function textOf(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .replaceAll("&#39;", "'")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&amp;", "&");
+}
+
+/** The HTML of the page's `<section id="…">`, or "" when there is none. */
+export function sectionById(html: string, id: string): string {
+  return html.match(new RegExp(`<section\\b[^>]*id="${id}"[\\s\\S]*?</section>`, "i"))?.[0] ?? "";
+}

@@ -1,7 +1,8 @@
-// The Claire Gouze interview, turn by turn, from the cleaned interview's transcript (teach-copywriting sources,
-// claire-gouze-interview.txt). The words are the transcript's, unedited, except one dropped "like" in the sentence
-// the homepage quotes ("I would recommend having a deterministic way of testing") and a stray closing "Thank you."
-// after the recording's silence. Paragraph breaks are editorial.
+// The Claire Gouze interview, turn by turn, from the cleaned interview's automatic transcript (teach-copywriting
+// sources, claire-gouze-interview.txt). The words are as spoken, with three edits: the names the transcription
+// misheard are corrected (the user's name, nao, nao's co-founder Christophe Blefari, Cursor, Claude Code, Substack);
+// one "like" is dropped in "I would recommend having a deterministic way of testing"; and a stray closing
+// "Thank you." after the recording's silence is left out. Paragraph breaks are editorial.
 export type Speaker = "host" | "guest";
 
 export interface Turn {
@@ -13,7 +14,7 @@ export const claireGouzeInterview: Turn[] = [
   {
     "speaker": "host",
     "paragraphs": [
-      "Welcome, everyone. Here's Stefan Schroederer with an amazing guest today, Claire, that will join us to talk about, you know, the context layer for insurance. I'm so excited about this conversation. Welcome, Claire."
+      "Welcome, everyone. Here's Stéphane Furderer with an amazing guest today, Claire, that will join us to talk about, you know, the context layer for insurance. I'm so excited about this conversation. Welcome, Claire."
     ]
   },
   {
@@ -25,7 +26,7 @@ export const claireGouzeInterview: Turn[] = [
   {
     "speaker": "host",
     "paragraphs": [
-      "I prepared a couple of introductions to talk about. So you came out of business school, you taught yourself data science, and you are kind of the first business hire at BCG Gamma. And you built Sunday's data stack from scratch. And in 2024, that's kind of the pivotal moment for you where you co-founded Nao Labs with your partner, Christophe Lefari. And you went through Y Combinator in spring 2025. And today, Nao is an amazing open source solution for analytics to be the context layer with more than 2000 GitHub stars, as we are talking now, and running in production. I've seen more than 80 plus companies."
+      "I prepared a couple of introductions to talk about. So you came out of business school, you taught yourself data science, and you are kind of the first business hire at BCG Gamma. And you built Sunday's data stack from scratch. And in 2024, that's kind of the pivotal moment for you where you co-founded nao Labs with your partner, Christophe Blefari. And you went through Y Combinator in spring 2025. And today, nao is an amazing open source solution for analytics to be the context layer with more than 2000 GitHub stars, as we are talking now, and running in production. I've seen more than 80 plus companies."
     ]
   },
   {
@@ -43,9 +44,9 @@ export const claireGouzeInterview: Turn[] = [
   {
     "speaker": "guest",
     "paragraphs": [
-      "Yeah, I mean, I think it was a great introduction. I think the way I present myself, usually is that, yes, I'm the co-founder of Nao, but I'm also an ex-data practitioner. I spent, yeah, six years in data before building Nao. And both my co-founder and I, we were coming from this data background. So that's why we were really thinking of how can we actually build AI tools that are fit for the data space specifically. Because often the data teams just like get crumbs of what's built for software engineers, but there's a lot of differences in the two topics.",
-      "So we started now like two years ago when Cursor was just starting, like a few people were using Cursor. So the first product we released was a cursor for data. So an ID connected to the data so that data team can actually start building pipelines with an agent that has the data knowledge and the data context. So the first product we built was really around data engineering, data modeling and facing the data team.",
-      "And fast forward, like one year later, CloudCut came out, Cursor like got integrated with Data Warehouse, with the MCP. So things were moving very quickly. And then it made less sense to have a product for data teams on this chain of work. So that's why one year after we created now, we pivoted to a new product, which is our current product, which is the open source framework for analytics agents.",
+      "Yeah, I mean, I think it was a great introduction. I think the way I present myself, usually is that, yes, I'm the co-founder of nao, but I'm also an ex-data practitioner. I spent, yeah, six years in data before building nao. And both my co-founder and I, we were coming from this data background. So that's why we were really thinking of how can we actually build AI tools that are fit for the data space specifically. Because often the data teams just like get crumbs of what's built for software engineers, but there's a lot of differences in the two topics.",
+      "So we started nao like two years ago when Cursor was just starting, like a few people were using Cursor. So the first product we released was a Cursor for data. So an ID connected to the data so that data team can actually start building pipelines with an agent that has the data knowledge and the data context. So the first product we built was really around data engineering, data modeling and facing the data team.",
+      "And fast forward, like one year later, Claude Code came out, Cursor like got integrated with Data Warehouse, with the MCP. So things were moving very quickly. And then it made less sense to have a product for data teams on this chain of work. So that's why one year after we created nao, we pivoted to a new product, which is our current product, which is the open source framework for analytics agents.",
       "And the reason why we went for that is that we saw all the data teams and all the analytics team wanting to analyze their data with agents, but they were not trusting it. There was a lot of products in the market out there, but they didn't know which one to use. They were not really using any. So we were trying to find the missing piece, the product that they would actually want to use. That's why we made it open source, because we wanted to build a common language, a common framework for anyone to build their analytics agents. The same way that dbt was like the common language for data modeling, for example."
     ]
   },
@@ -74,9 +75,9 @@ export const claireGouzeInterview: Turn[] = [
   {
     "speaker": "guest",
     "paragraphs": [
-      "Yeah. So I think we actually describe now as like a framework to build an ethics agent. And I say a framework because the goal is for you to personalize your framework to your own company, your own context, your own like interface.",
-      "And basically now has two main components. One is the context layer piece that is going to be just a file system of context. And the goal is that you define your context, your metrics, the description of your data, your business knowledge. So it's very flexible.",
-      "And then the second piece is the interface. So you can see here now is a verticalized agent. So there's already a lot of building functionality on building dashboards, deep diving dashboards, filters, these kind of things. And you can actually personalize a lot your UI so that it actually becomes like an internal tool almost. So that's why, yeah, we want to provide a harness and that every company build on that."
+      "Yeah. So I think we actually describe nao as like a framework to build an ethics agent. And I say a framework because the goal is for you to personalize your framework to your own company, your own context, your own like interface.",
+      "And basically nao has two main components. One is the context layer piece that is going to be just a file system of context. And the goal is that you define your context, your metrics, the description of your data, your business knowledge. So it's very flexible.",
+      "And then the second piece is the interface. So you can see here nao is a verticalized agent. So there's already a lot of building functionality on building dashboards, deep diving dashboards, filters, these kind of things. And you can actually personalize a lot your UI so that it actually becomes like an internal tool almost. So that's why, yeah, we want to provide a harness and that every company build on that."
     ]
   },
   {
@@ -89,7 +90,7 @@ export const claireGouzeInterview: Turn[] = [
     "speaker": "guest",
     "paragraphs": [
       "Yeah. I mean, the goal for me, I mean, the advice I give is always to start simple and just start with what you have currently. I see a lot of data teams think or actuaries think like, first, I need to build more documentation. I need to build more things. Like, well, maybe not. Maybe like, let's try to test your agent on what you have now and see where you can go from there.",
-      "So the goal of now being open source is also that you can test it very easily locally. You don't need to go through like a procurement process or anything. So you can just use the open source package and locally connect it to your warehouse. And then you can start chatting locally with the data.",
+      "So the goal of nao being open source is also that you can test it very easily locally. You don't need to go through like a procurement process or anything. So you can just use the open source package and locally connect it to your warehouse. And then you can start chatting locally with the data.",
       "And then I would recommend just like test a few questions that you have. Think about your core KPIs, the one that you analyze all the time. And start asking questions to the agent. And the agent will show you like what context it uses. So if it fails, you will understand why it's not like answering correctly. Maybe it's missing a piece of definition, documentation or an access to a table.",
       "And then you can improve bit by bit. Basically, you just add context and re-ask the question and see if it improves.",
       "And I think once you have done this process, you can then have a demo you can show to other teams. And many like show the process you have done. Like the agent was not answering well first. And then you gave a piece of context. And then it answered better. So that gives a lot of potential of you can do that for the rest of your, like KPIs and company too."
@@ -104,8 +105,8 @@ export const claireGouzeInterview: Turn[] = [
   {
     "speaker": "guest",
     "paragraphs": [
-      "Yeah, so we want people to build some data apps with now. So there are several features for that. One first feature, which I think you experimented, was like the Python code execution, which means that you can do more than just querying with SQL. You can actually run some scripts of forecasting, of, you know, even like importing a Python package that you have and have now used that. That's the first thing.",
-      "And then second thing that we built is now you can build very custom apps in now. So for example, if you want to create a simulation app where you can enter hypotheses and see the output, that's also something you can build with now."
+      "Yeah, so we want people to build some data apps with nao. So there are several features for that. One first feature, which I think you experimented, was like the Python code execution, which means that you can do more than just querying with SQL. You can actually run some scripts of forecasting, of, you know, even like importing a Python package that you have and have nao used that. That's the first thing.",
+      "And then second thing that we built is now you can build very custom apps in nao. So for example, if you want to create a simulation app where you can enter hypotheses and see the output, that's also something you can build with nao."
     ]
   },
   {
@@ -119,7 +120,7 @@ export const claireGouzeInterview: Turn[] = [
     "paragraphs": [
       "I think more and more companies now are going to the eval framework because I think it's become mandatory. Like when I started evaluating solutions one year ago, I found like barely any solution with an evaluation framework. And now I would say like the main agency BI solution have them. And yeah, they just have different ways of like managing it. Some are in the UI, some are as code. So like, it's a bit different.",
       "And I think that's still not a consensus of what an evaluation should be. Like we made a strong decision that we don't want LLM as a judge evaluation because we want a deterministic way of evaluating the numbers. But some solution will just like throw an LLM to judge the answer.",
-      "And what I get from now is that we are open source. So once again, like it's up to the data team to change the test if they want to include the LLM as a judge or if they want to check that a specific step was done by the agent. So yeah, I guess like the more flexible the framework is, the better it is for the data teams.",
+      "And what I get from nao is that we are open source. So once again, like it's up to the data team to change the test if they want to include the LLM as a judge or if they want to check that a specific step was done by the agent. So yeah, I guess like the more flexible the framework is, the better it is for the data teams.",
       "But for me, I would recommend having a deterministic way of testing because eventually we want the numbers to be right. And like we don't need LLM to tell that we need like a strict code review."
     ]
   },
@@ -141,13 +142,13 @@ export const claireGouzeInterview: Turn[] = [
   {
     "speaker": "host",
     "paragraphs": [
-      "Last time I used, there was a kind of thumb up, a thumb down, this kind of way of collecting feedback in now directly. Have you improved that or how do you manage this observability layer?"
+      "Last time I used, there was a kind of thumb up, a thumb down, this kind of way of collecting feedback in nao directly. Have you improved that or how do you manage this observability layer?"
     ]
   },
   {
     "speaker": "guest",
     "paragraphs": [
-      "Yeah, so we released a few months ago, I think now, the recommendation of Context. Basically, there's an agent that is going to scan the conversation that your users have with now. And the agent is going to detect if there are some challenges from the user and some context that should be fixed or improved.",
+      "Yeah, so we released a few months ago, I think now, the recommendation of Context. Basically, there's an agent that is going to scan the conversation that your users have with nao. And the agent is going to detect if there are some challenges from the user and some context that should be fixed or improved.",
       "And it's also going to detect, like, for example, recurring analysis that users do to suggest building skills to make the agent more efficient, for example.",
       "So it really allows to create a feedback loop. Like if some user is having a bad conversation, next time it's going to be better."
     ]
@@ -162,7 +163,7 @@ export const claireGouzeInterview: Turn[] = [
     "speaker": "guest",
     "paragraphs": [
       "Yeah, well, I mean, they can connect on LinkedIn. I'm quite active on LinkedIn and post a lot of content there. Always happy to chat with people there too.",
-      "And I also have a sub-stack called New AI Order where I publish a lot of things around context and data. So that's the two main channels."
+      "And I also have a Substack called New AI Order where I publish a lot of things around context and data. So that's the two main channels."
     ]
   },
   {
@@ -181,13 +182,13 @@ export const claireGouzeInterview: Turn[] = [
   {
     "speaker": "host",
     "paragraphs": [
-      "Oh, wow. Congrats. So let's follow the journey of now. Thank you so much, Claire, for everything today."
+      "Oh, wow. Congrats. So let's follow the journey of nao. Thank you so much, Claire, for everything today."
     ]
   },
   {
     "speaker": "guest",
     "paragraphs": [
-      "Thank you, Stephen."
+      "Thank you, Stéphane."
     ]
   },
   {
