@@ -1,0 +1,10 @@
+---
+// The link to the full Claire Gouze interview on YouTube (settings.claireInterviewYoutubeUrl), or
+// "coming soon" with no link while that URL is empty. Used on the homepage and the transcript page. The class keeps
+// the kit's running-text underline (motion.css) off the link, so each page's own 44px tap style applies.
+import { settings } from "../lib/settings";
+
+const url = settings.claireInterviewYoutubeUrl;
+---
+
+{url ? <a class="full-interview-link" href={url}>Watch the full 16-minute interview</a> : <span>Full video interview: coming soon.</span>}
