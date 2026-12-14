@@ -50,11 +50,11 @@ const accuracy = [
   <section class="section section--fit" id="intro" aria-labelledby="intro-h">
     <div class="wrap">
       <div class="grid split">
-        <div class="span-5 stack-text">
+        <div class="intro span-8 start-3 stack-text">
           <h2 id="intro-h">Why I built this cohort</h2>
-        </div>
-        <div class="frame frame--split frame--intro span-6 start-7">
-          <p class="intro__soon">Video coming December 14.</p>
+          <div class="frame frame--intro">
+            <p class="intro__soon">Video coming December 14.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -188,8 +188,10 @@ const accuracy = [
   .split--text { align-items: start; }
   .split--text > h2 { margin: 0; }
 
-  /* the intro-video placeholder: a plain 16:9 frame with one line, no player, no play icon */
-  .frame--intro { --ratio: 56.25%; }
+  /* the intro-video placeholder: the heading over a plain 16:9 frame with one line, no player, no play icon,
+     in one centred column (8 of 12 from 1024) so no half of the row stands empty beside the frame */
+  .intro { gap: var(--s-6); }
+  .frame--intro { --ratio: 56.25%; border-radius: var(--r-lg); }
   .intro__soon { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--s-5);
                  font-size: var(--t-lead); color: var(--muted); text-align: center; }
 
@@ -234,11 +236,8 @@ const accuracy = [
     .split > [class*="span-"] { grid-column: 1 / -1; }
   }
   /* the small laptop: the frames shorten so a split stays one screen */
-  @media (min-width: 1024px) and (max-width: 1279px) { .frame--split { --ratio: 100%; } .frame--intro { --ratio: 56.25%; } }
-  @media (min-width: 640px) and (max-width: 1023px) {
-    .frame--split { --ratio: 50%; }
-    .frame--intro { --ratio: 56.25%; }
-  }
+  @media (min-width: 1024px) and (max-width: 1279px) { .frame--split { --ratio: 100%; } }
+  @media (min-width: 640px) and (max-width: 1023px) { .frame--split { --ratio: 50%; } }
   @media (max-width: 639px) {
     /* a phone: the chart is taller than wide so the 50% and 100% bars still read apart, and the caveat takes two lines */
     .chart-figure { --ratio: 125%; }
@@ -249,5 +248,11 @@ const accuracy = [
     .chart { gap: var(--s-4); }
     .about__photo :global(img) { width: 160px; height: 160px; }
     .hero__media--screen { padding: var(--s-3); }
+    /* the hero's words and button fit the first screen down to 320x568: the heading and line shrink a step on
+       the narrowest phones (back to 40 and 17 at 390) and the gaps tighten; the copy stays the same */
+    .hero h1 { font-size: clamp(35px, 7.143vw + 12.14px, 40px); }
+    .hero .hero__lead { font-size: clamp(16px, 1.429vw + 11.43px, 17px); }
+    .hero .hero__text > * + * { margin-top: var(--s-4); }
+    .hero .hero__text > .btn-row { margin-top: var(--s-5); }
   }
 </style>
