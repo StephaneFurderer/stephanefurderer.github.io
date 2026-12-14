@@ -149,6 +149,29 @@ describe("homepage", () => {
     expect(text).toContain("Video coming December 14.");
   });
 
+  it("tells the talk in the past tense", () => {
+    const talk = html.match(/<section\b[^>]*id="talk"[\s\S]*?<\/section>/i)?.[0] ?? "";
+    const text = talk.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect(text).toContain("At the Actuarial Technology Summit, I showed how you can start on your own. Watch the 45 minutes.");
+  });
+
+  it("offers the talk recording as a secondary button, or says it is coming with no link while the setting is empty", () => {
+    const talk = html.match(/<section\b[^>]*id="talk"[\s\S]*?<\/section>/i)?.[0] ?? "";
+    const text = talk.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const watch = anchors(talk).find((a) => a.text === "Watch the talk");
+    const cheatSheets = anchors(talk).find((a) => a.text === "See the cheat sheets");
+    expect(cheatSheets?.classes).toEqual(expect.arrayContaining(["btn", "btn--secondary"]));
+    if (settings.talkRecordingUrl) {
+      expect(watch?.href).toBe(settings.talkRecordingUrl);
+      expect(watch?.classes).toEqual(expect.arrayContaining(["btn", "btn--secondary"]));
+      expect(text).not.toContain("Recording coming soon.");
+    } else {
+      expect(text).toContain("Recording coming soon.");
+      expect(watch).toBeUndefined();
+      expect(anchors(talk).map((a) => a.text)).toEqual(["See the cheat sheets"]);
+    }
+  });
+
   it("prints the Accuracy chart's caveat on the chart itself", () => {
     const accuracy = html.match(/<section\b[^>]*id="accuracy"[\s\S]*?<\/section>/i)?.[0] ?? "";
     const chart = accuracy.match(/<figure\b[^>]*class="[^"]*\bchart-figure\b[\s\S]*?<\/figure>/i)?.[0] ?? "";

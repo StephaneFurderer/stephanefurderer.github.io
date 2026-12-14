@@ -8,6 +8,8 @@ export const settings = {
   siteUrl: "https://stephanefurderer.github.io",
   /** The demo's cheat sheets: a separate project site on the same host (never build a page under its path). */
   cheatSheetsUrl: "https://stephanefurderer.github.io/analytics-agent-crash-demo/",
+  /** The 45-minute Summit talk recording. Empty until the link exists: the homepage then says "Recording coming soon." with no link. */
+  talkRecordingUrl: "" as string,
   /** The full Claire Gouze interview, unlisted on YouTube. Empty until uploaded: pages then say "coming soon".
    *  Pages only link to it, never embed it. Typed as string so filling it in changes nothing else. */
   claireInterviewYoutubeUrl: "" as string,

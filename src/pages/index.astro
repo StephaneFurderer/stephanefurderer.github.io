@@ -121,8 +121,13 @@ const accuracy = [
       <div class="grid split split--text">
         <h2 class="span-5">The talk at the Actuarial Technology Summit</h2>
         <div class="span-6 start-7 stack-text">
-          <p class="t-lead">On December 15, 2026, I show the whole demo in 45 minutes: a fictional insurer moves from a Legacy dashboard to an Analytics agent, one Chapter at a time. Every command is on the cheat sheets.</p>
-          <div class="btn-row"><a class="btn btn--secondary" href={settings.cheatSheetsUrl}>See the cheat sheets</a></div>
+          <p class="t-lead">At the Actuarial Technology Summit, I showed how you can start on your own. Watch the 45 minutes.</p>
+          <div class="btn-row">
+            {settings.talkRecordingUrl
+              ? <a class="btn btn--secondary" href={settings.talkRecordingUrl}>Watch the talk</a>
+              : <p class="talk__soon">Recording coming soon.</p>}
+            <a class="btn btn--secondary" href={settings.cheatSheetsUrl}>See the cheat sheets</a>
+          </div>
         </div>
       </div>
     </div>
@@ -227,7 +232,9 @@ const accuracy = [
   .chart__label { font-size: var(--t-small); color: var(--muted); padding-top: var(--s-3); border-top: 1px solid var(--line-strong); }
 
   /* the secondary buttons (block look: an underlined text link) start on the column edge, like the text above */
-  .stack-text .btn-row > .btn--secondary { padding-inline: 0; }
+  .stack-text .btn-row > .btn--secondary { padding-inline: 0; justify-content: flex-start; }
+  /* "Recording coming soon." stands in the "Watch the talk" button's place until the recording link is set */
+  .talk__soon { display: inline-flex; align-items: center; min-height: 44px; margin: 0; color: var(--muted); }
 
   .before { display: grid; gap: var(--s-3); }
   .before > h3 { margin: 0; font-size: var(--t-lead); }
