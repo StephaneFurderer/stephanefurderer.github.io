@@ -6,122 +6,90 @@ import WaitlistClose from "../components/WaitlistClose.astro";
 import FullInterviewLink from "../components/FullInterviewLink.astro";
 import { settings } from "../lib/settings";
 import { waitlistUrl } from "../lib/waitlist";
-import heroPicture from "../assets/hero-agent-drift.png";
 import headshot from "../assets/source/headshot.jpg";
+import naoLogo from "../assets/nao-logo.svg";
+import contextPicture from "../assets/context-you-engineer.png";
 
 const waitlist = waitlistUrl("site");
-
-// Accuracy on the Working set by Chapter (brief: analytics-agent-crash-demo/benchmark-results/accuracy_matrix.md)
-const accuracy = [
-  { chapter: 3, share: 50 },
-  { chapter: 4, share: 50 },
-  { chapter: 5, share: 100 },
-];
 ---
 
 <Base
   title="Analytics agent cohort for hands-on actuaries"
   description="Build an analytics agent you can trust and see how often it's right. A cold number that moves with every change you make. Bring your questions, not your data."
 >
-  <!-- 1. Hero: who it is for, the promise, the cohort's format, the Waitlist button; the agent's real answer beside it -->
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <!-- 1. Hero: who it is for, the promise, the cohort's format, the Waitlist button; words only, one wide column -->
+  <section class="hero hero--words" data-enter aria-labelledby="hero-h">
     <div class="wrap">
-      <div class="hero-text grid hero__grid">
-        <div class="hero__text span-6">
+      <div class="hero-text grid">
+        <div class="hero__text span-9">
           <h1 id="hero-h">Maybe don't do your analytics from the chat window.</h1>
           <p class="hero__lead">Build an analytics agent you can trust and see how often it's right. A cold number that moves with every change you make. Bring your questions, not your data.</p>
           <p class="hero__fact">For hands-on actuaries: 6 weeks, one 45-minute live call a week, a small founding cohort.</p>
           <div class="btn-row"><a class="btn btn--primary" href={waitlist}>Send me the start date</a></div>
         </div>
-        <div class="hero__media hero__media--screen span-6 start-7">
-          <Image
-            src={heroPicture}
-            alt="The Analytics agent comparing 2025 and 2026 like for like: actual-to-expected rose from 0.92 to 1.15, driven by claim frequency on two destinations."
-            widths={[640, 1026]}
-            sizes="(min-width: 1024px) 628px, 100vw"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Why I built this cohort: the intro-video placeholder, a plain frame until the video is recorded (spec #15 step 2) -->
+  <!-- 2. Why I built this cohort: the claim and the reasons on the left, the context slide on the right -->
   <section class="section section--fit" id="intro" aria-labelledby="intro-h">
     <div class="wrap">
-      <div class="grid split">
-        <div class="intro span-8 start-3 stack-text">
+      <div class="grid split why">
+        <div class="span-5 stack-text">
           <h2 id="intro-h">Why I built this cohort</h2>
-          <div class="frame frame--intro">
-            <p class="intro__soon">Video coming December 14.</p>
-          </div>
+          <p class="t-lead">This year, a quiz from the Casualty Actuarial Society (CAS) on its AI Primer shows that analytics is a top use case for actuaries.</p>
+          <ul class="why__list">
+            <li>A loss ratio drifts, and the dashboard can't say why. Today every new question is a ticket to the actuaries or another dashboard.</li>
+            <li>An off-the-shelf agent writes SQL, but not against your rules: it doesn't know what your tables and your terms really mean.</li>
+          </ul>
+          <p class="why__reason">What makes the answers right is the context you engineer, and the cohort is where you learn to engineer it and measure it.</p>
+        </div>
+        <div class="span-7 start-6">
+          <figure class="why__shot">
+            <Image src={contextPicture} alt="The context you'll engineer: Rules, standing instructions sent with every question. Table notes, what each table and column really means. Business glossary, the definitions your team agreed on, written down. Expert judgment, what your actuaries know that the data doesn't. Metric layer, each metric defined once, for the dashboard and the agent. Measured at every step: Accuracy on questions with known answers." widths={[640, 1280]} sizes="(min-width: 1024px) 760px, 100vw" />
+          </figure>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. Accuracy, the answer to "how can I trust it": the demo's measured Accuracy by Chapter -->
-  <section class="section section--fit ground-surface" id="accuracy">
+  <!-- 3. The open-source tool, and why: nao, Claire's approved quote and her clip -->
+  <section class="section section--fit ground-surface" id="nao">
     <div class="wrap">
-      <div class="grid split">
+      <div class="grid split nao">
         <div class="span-5 stack-text">
-          <h2>Accuracy measured on repeated runs</h2>
-          <p class="t-lead">The first thing actuaries ask: "How can I trust a non-deterministic tool on sensitive numbers?" You measure it.</p>
+          <a class="nao__logo" href="https://getnao.io/" aria-label="nao, open the nao website"><img src={naoLogo.src} width="108" height="25" alt="nao" /></a>
+          <h2>The open-source tool we'll use: <a href="https://getnao.io/">nao</a></h2>
+          <p class="t-lead">nao gives you the agent ready-made: its instructions, its tools, the descriptions of your tables. You add the context only your team has. Because it is open source, you can read everything the agent reads, and you keep what you build.</p>
+          <figure class="quote">
+            <blockquote><p>"I would recommend having a deterministic way of testing, because eventually we want the numbers to be right."</p></blockquote>
+            <figcaption><strong>Claire Gouze</strong><span class="quote__role">CEO of <a href="https://getnao.io/">nao</a></span></figcaption>
+          </figure>
+        </div>
+        <div class="span-6 start-7 stack-text">
           <figure class="clip">
-            <video
-              class="clip__video"
-              controls
-              playsinline
-              preload="metadata"
-              width="1280"
-              height="720"
-              poster="/media/claire-gouze-deterministic-testing.jpg"
-            >
+            <video class="clip__video" controls playsinline preload="metadata" width="1280" height="720" poster="/media/claire-gouze-deterministic-testing.jpg">
               <source src="/media/claire-gouze-deterministic-testing.mp4" type="video/mp4" />
               <track kind="captions" src="/media/claire-gouze-deterministic-testing.vtt" srclang="en" label="English" default />
             </video>
-            <figcaption>Claire Gouze, CEO of nao, the open-source tool the cohort uses</figcaption>
           </figure>
           <p class="clip__links">
             <a class="clip__link" href="/interviews/claire-gouze/">Read the transcript</a>
             <span class="clip__sep" aria-hidden="true">·</span>
             <FullInterviewLink />
           </p>
-          <p>Write business questions whose answers you already know. Run each one three times. A question counts as correct only when the agent gets it right on all three runs. That share is the agent's Accuracy, and it is the number you track every time you add context.</p>
-          <p>In the demo, built on a fictional travel insurer, Accuracy on the Working set went from 50% at Chapter 3 to 100% at Chapter 5. That set has 4 questions. The Held-out set, written before any context work, has not been run yet.</p>
         </div>
-        <figure class="frame frame--split frame--chart chart-figure span-6 start-7">
-          <div class="chart-box">
-            <figcaption class="chart__caveat"><span>Working set, 4 questions</span> <span class="chart__sep">·</span> <span>Held-out set not run yet</span></figcaption>
-            <div
-              class="chart"
-              role="img"
-              aria-label="Accuracy on the Working set: 50% at Chapter 3, 50% at Chapter 4, 100% at Chapter 5"
-            >
-              {accuracy.map(({ chapter, share }) => (
-                <div class="chart__col" aria-hidden="true">
-                  <div class="chart__plot">
-                    <span class="chart__value">{share}%</span>
-                    <span class="chart__bar" style={`--share: ${share}%`} />
-                  </div>
-                  <span class="chart__label">Chapter {chapter}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </figure>
       </div>
     </div>
   </section>
 
-  <!-- 4. The talk: the one dark band. Text only: the heading on the left, the talk and the cheat sheets on the right. -->
-  <section class="section section--fit ground-inverse" id="talk">
+  <!-- 4. Start today: the Summit talk and the cheat sheets, to get started on your own -->
+  <section class="section section--fit" id="talk">
     <div class="wrap">
-      <div class="grid split split--text">
-        <h2 class="span-5">The talk at the Actuarial Technology Summit</h2>
-        <div class="span-6 start-7 stack-text">
-          <p class="t-lead">At the Actuarial Technology Summit, I showed how you can start on your own. Watch the 45 minutes.</p>
+      <div class="grid">
+        <div class="span-7 stack-text">
+          <h2>Start today</h2>
+          <p class="t-lead">I put together a presentation for the Actuarial Technology Summit, with examples to get you started. Watch the 45 minutes to see what it's like to build an analytics agent from scratch, then try it yourself with the cheat sheets. Happy exploring.</p>
           <div class="btn-row">
             {settings.talkRecordingUrl
               ? <a class="btn btn--secondary" href={settings.talkRecordingUrl}>Watch the talk</a>
@@ -165,8 +133,9 @@ const accuracy = [
         <div class="span-6 stack-text letter">
           <h2>About {settings.authorName}</h2>
           <p class="t-lead">I'm a qualified actuary in San Francisco. I lead actuarial analytics modernization and train actuaries in applied AI.</p>
-          <p>Again and again I saw the same thing: the expert knew exactly what to ask, and the dashboard had no answer, because the product or the customer journey was newer than the reporting. So I built an Analytics agent on a Context layer, then learned to measure it. "It looked right" is not something an actuary signs off on.</p>
-          <p>This cohort teaches that path, on questions from your own use case.</p>
+          <p>Again and again I saw the same thing: the expert knew exactly what to ask, and the dashboard had no answer, because the product or the customer journey was newer than the reporting.</p>
+          <p>So I built a crash course for actuaries who want to get past the FOMO and the hype and act on knowledge they can rely on every day. We open the engine behind "context engineering", so you own it instead of just hearing about it.</p>
+          <p>Want in? <a href={waitlist}>Join the waitlist</a> for the founding cohort and I'll send you the start date.</p>
           <p class="signature">Stéphane</p>
           <div class="btn-row"><a class="btn btn--secondary" href={settings.linkedinUrl}>See my LinkedIn profile</a></div>
         </div>
@@ -191,45 +160,16 @@ const accuracy = [
   .hero__fact { margin: var(--s-5) 0 0; color: var(--ink); font-size: var(--t-body); font-weight: 600; }
   .hero__fact + .btn-row { margin-top: var(--s-6); }
 
-  /* the agent's answer: a screen on white, shown whole (never cover-cropped through the table) */
-  .hero__media--screen { background: var(--p-paper); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: var(--s-5); }
-  .hero__media--screen :global(img) { position: static; width: 100%; height: auto; max-height: 100%; object-fit: contain; }
-  /* the frame hugs the screenshot: as tall as the picture plus its padding, its top on the words' first line,
-     never stretched to the hero's height (the kit's split picture fills the column, which left white bands) */
-  .hero--split .hero__media--screen { height: auto; align-self: start; }
-  @media (max-width: 1023px) { .hero--split .hero__media--screen { flex: 0 0 auto; min-height: 0; } }
-  /* desktop: the hero is as tall as its words and picture, not one screen, so no empty band sits under the frame
-     before the next section (like section--fit); a phone keeps the kit's at-least-one-screen hero */
-  @media (min-width: 1024px) { section.hero.hero--split { height: auto; min-height: 0; } }
-
   .frame--split { --ratio: 80%; border-radius: var(--r-lg); }
-  .frame--intro, .frame--chart { background: var(--p-surface); border: 0; }
-  .ground-surface .frame--chart { background: var(--p-bg); }
 
-  /* the sections that are mostly text (the placeholder, Accuracy with its clip, the talk, the cohort, About) are as tall as their words,
+  /* the sections that are mostly text (Why, nao with its clip, Start today, the cohort, About) are as tall as their words,
      not a full screen: a one-screen section with only text leaves a dead band under it (spec #15) */
   section.section.section--fit { height: auto; min-height: 0; }
   /* text-only splits: two columns of words, both starting on the section's top */
   .split--text { align-items: start; }
   .split--text > h2 { margin: 0; }
 
-  /* the intro-video placeholder: the heading over a plain 16:9 frame with one line, no player, no play icon,
-     in one centred column (8 of 12 from 1024) so no half of the row stands empty beside the frame */
-  .intro { gap: var(--s-6); }
-  .frame--intro { --ratio: 56.25%; border-radius: var(--r-lg); }
-  .intro__soon { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--s-5);
-                 font-size: var(--t-lead); color: var(--muted); text-align: center; }
 
-  .chart-figure { margin: 0; }
-  .chart-box { position: absolute; inset: var(--s-6) var(--s-7) var(--s-6); display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--s-5); }
-  .chart__caveat { font-size: var(--t-small); font-weight: 600; color: var(--ink); }
-  .chart__caveat > span { white-space: nowrap; }
-  .chart { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); min-height: 0; }
-  .chart__col { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
-  .chart__plot { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-3); min-height: 0; }
-  .chart__value { font: 700 var(--t-h3)/1 var(--font-display); color: var(--ink); }
-  .chart__bar { height: calc(var(--share) * 0.82); border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--p-accent); }
-  .chart__label { font-size: var(--t-small); color: var(--muted); padding-top: var(--s-3); border-top: 1px solid var(--line-strong); }
 
   /* the secondary buttons (block look: an underlined text link) start on the column edge, like the text above */
   .stack-text .btn-row > .btn--secondary { padding-inline: 0; justify-content: flex-start; }
@@ -275,15 +215,7 @@ const accuracy = [
   @media (min-width: 1024px) and (max-width: 1279px) { .frame--split { --ratio: 100%; } }
   @media (min-width: 640px) and (max-width: 1023px) { .frame--split { --ratio: 50%; } }
   @media (max-width: 639px) {
-    /* a phone: the chart is taller than wide so the 50% and 100% bars still read apart, and the caveat takes two lines */
-    .chart-figure { --ratio: 125%; }
-    .chart-box { inset: var(--s-5); gap: var(--s-4); }
-    .chart__caveat > span { display: block; }
-    .chart__caveat > .chart__sep { display: none; }
-    .chart__value { font-size: var(--t-lead); }
-    .chart { gap: var(--s-4); }
     .about__photo :global(img) { width: 160px; height: 160px; }
-    .hero__media--screen { padding: var(--s-3); }
     /* the links under the clip: one per line, no separator left hanging at the end of a line */
     .clip__links { flex-direction: column; align-items: flex-start; }
     .clip__sep { display: none; }
@@ -294,4 +226,32 @@ const accuracy = [
     .hero .hero__text > * + * { margin-top: var(--s-4); }
     .hero .hero__text > .btn-row { margin-top: var(--s-5); }
   }
+
+  /* the words-only hero, the Why split, the nao split, Start today */
+  .why { align-items: center; }
+  .nao { align-items: center; }
+  .nao__logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .nao__logo img { display: block; width: 144px; height: auto; }
+  .nao h2 a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 6px; }
+  .quote figcaption { display: grid; gap: 2px; margin-top: var(--s-4); padding-left: var(--s-5); font-size: var(--t-lead); color: var(--ink); }
+  .quote figcaption strong { font: 700 var(--t-h3)/1.2 var(--font-display); color: var(--ink); }
+  .quote figcaption .quote__role { font-size: var(--t-lead); font-weight: 600; color: var(--ink); }
+  .quote figcaption .quote__role a { color: inherit; }
+  /* Start today and the cohort share the light ground: one gap between them, not two */
+  section.section#talk { padding-bottom: 0; }
+  section.section#cohort { padding-top: var(--s-7); }
+  .why__list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-3); font-size: var(--t-lead); }
+  .why__shot { margin: 0; }
+  /* the reason, not a pain point: out of the list, flush left, highlighted */
+  .why__reason { padding: var(--s-4) var(--s-5); border-left: 4px solid var(--p-teal); background: var(--p-surface);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: var(--t-lead); font-weight: 700; color: var(--ink); line-height: 1.45; }
+  .why__shot :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
+  .quote blockquote { margin: 0; padding-left: var(--s-5); border-left: 3px solid var(--p-teal); color: var(--ink); font-size: var(--t-lead); }
+  .quote blockquote p { margin: 0; }
+  .stack-text > .quote + .clip__links { margin-top: calc(-1 * var(--s-4)); }
+  @media (min-width: 1024px) { section.hero.hero--words { height: auto; min-height: 0; padding-block: calc(var(--s-8, 64px) + 64px) 0; } }
+  .hero--words .hero__text > * + * { margin-top: var(--s-5); }
+  .hero--words .hero__fact + .btn-row { margin-top: var(--s-6); }
+  .hero--words h1 { font-size: clamp(40px, 4.5vw + 20px, 88px); }
+  .hero--words .hero__lead { max-width: 52ch; }
 </style>

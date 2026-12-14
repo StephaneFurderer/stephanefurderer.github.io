@@ -133,26 +133,25 @@ describe("homepage", () => {
     expect(text).toContain("Six weeks, one 45-minute live call a week. Between calls, you build one agent on a synthetic dataset");
   });
 
-  it("shows only two pictures in its main content: the hero picture and the headshot", () => {
+  it("shows no hero picture and no chart: its only pictures are the context slide, the nao logo and the headshot", () => {
     const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "";
     const alts = [...main.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0].match(/\balt="([^"]*)"/i)?.[1]);
-    expect(alts).toEqual([
-      "The Analytics agent comparing 2025 and 2026 like for like: actual-to-expected rose from 0.92 to 1.15, driven by claim frequency on two destinations.",
-      "Stéphane Furderer",
-    ]);
+    expect(alts).toHaveLength(3);
+    expect(alts[0]).toMatch(/^The context you'll engineer: Rules/);
+    expect(alts.slice(1)).toEqual(["nao", "Stéphane Furderer"]);
+    expect(main).not.toMatch(/class="[^"]*\bchart\b/);
   });
 
-  it("says when the intro video comes, under \"Why I built this cohort\"", () => {
-    const intro = html.match(/<section\b[^>]*id="intro"[\s\S]*?<\/section>/i)?.[0] ?? "";
-    const text = intro.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    expect(text).toContain("Why I built this cohort");
-    expect(text).toContain("Video coming December 14.");
+  it("gives the reason under \"Why I built this cohort\": the CAS claim, then the context you engineer, highlighted", () => {
+    const text = textOf(sectionById(html, "intro"));
+    expect(text).toContain("This year, a quiz from the Casualty Actuarial Society (CAS) on its AI Primer shows that analytics is a top use case for actuaries.");
+    expect(sectionById(html, "intro")).toMatch(/class="why__reason"[^>]*>\s*What makes the answers right is the context you engineer/);
   });
 
-  it("tells the talk in the past tense", () => {
-    const talk = html.match(/<section\b[^>]*id="talk"[\s\S]*?<\/section>/i)?.[0] ?? "";
-    const text = talk.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    expect(text).toContain("At the Actuarial Technology Summit, I showed how you can start on your own. Watch the 45 minutes.");
+  it("tells the talk in the past tense, under \"Start today\"", () => {
+    const text = textOf(sectionById(html, "talk"));
+    expect(text).toContain("Start today");
+    expect(text).toContain("I put together a presentation for the Actuarial Technology Summit, with examples to get you started. Watch the 45 minutes");
   });
 
   it("offers the talk recording as a secondary button, or says it is coming with no link while the setting is empty", () => {
@@ -172,16 +171,8 @@ describe("homepage", () => {
     }
   });
 
-  it("prints the Accuracy chart's caveat on the chart itself", () => {
-    const accuracy = html.match(/<section\b[^>]*id="accuracy"[\s\S]*?<\/section>/i)?.[0] ?? "";
-    const chart = accuracy.match(/<figure\b[^>]*class="[^"]*\bchart-figure\b[\s\S]*?<\/figure>/i)?.[0] ?? "";
-    const text = chart.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    expect(text).toContain("Chapter 5");
-    expect(text).toContain("Working set, 4 questions · Held-out set not run yet");
-  });
-
-  describe("Claire Gouze's clip in the Accuracy section", () => {
-    const accuracy = sectionById(html, "accuracy");
+  describe("Claire Gouze's clip in the nao section", () => {
+    const accuracy = sectionById(html, "nao");
     const video = accuracy.match(/<video\b[^>]*>[\s\S]*?<\/video>/i)?.[0] ?? "";
     const videoTag = video.match(/<video\b[^>]*>/i)?.[0] ?? "";
 
@@ -192,19 +183,11 @@ describe("homepage", () => {
       expect(video).toMatch(/<source\b[^>]*src="\/[^"]+\.mp4"[^>]*type="video\/mp4"/i);
     });
 
-    it("keeps the Accuracy method and the caveated 50% to 100% numbers next to it, unchanged", () => {
+    it("quotes her approved words, attributed to her as CEO of nao, and links to the nao website", () => {
       const text = textOf(accuracy);
-      expect(text).toContain(
-        "Write business questions whose answers you already know. Run each one three times. A question counts as correct only when the agent gets it right on all three runs. That share is the agent's Accuracy, and it is the number you track every time you add context.",
-      );
-      expect(text).toContain(
-        "In the demo, built on a fictional travel insurer, Accuracy on the Working set went from 50% at Chapter 3 to 100% at Chapter 5. That set has 4 questions. The Held-out set, written before any context work, has not been run yet.",
-      );
-    });
-
-    it("keeps the attribution as the clip's caption line", () => {
-      const caption = accuracy.match(/<figure\b[^>]*>[\s\S]*?<video\b[\s\S]*?<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1];
-      expect(caption?.trim()).toBe("Claire Gouze, CEO of nao, the open-source tool the cohort uses");
+      expect(text).toContain("\"I would recommend having a deterministic way of testing, because eventually we want the numbers to be right.\"");
+      expect(text).toMatch(/Claire Gouze\s+CEO of nao/);
+      expect(links(accuracy)).toContain("https://getnao.io/");
     });
 
     it("links to the transcript, and to the full interview once its URL is set (until then \"coming soon\", no YouTube link)", () => {
@@ -248,8 +231,8 @@ describe("homepage", () => {
     expect(headings).toEqual([
       "Maybe don't do your analytics from the chat window.",
       "Why I built this cohort",
-      "Accuracy measured on repeated runs",
-      "The talk at the Actuarial Technology Summit",
+      "The open-source tool we'll use: nao",
+      "Start today",
       "Stop trying another analytics tool. Build one you can measure.",
       "About Stéphane Furderer",
       "Founding cohort waitlist",
