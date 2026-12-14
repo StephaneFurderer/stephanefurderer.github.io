@@ -1,0 +1,292 @@
+---
+// PROTOTYPE, throwaway (branch prototype/homepage-no-visuals). Built on variant C of /prototype-no-visuals/.
+// Then /prototype-why/ variant 2, with: Why as a split (words left, slide right), no Accuracy text under nao,
+// no lead line in the talk, and a new About paragraph. Question: which About wording?
+// Two variants: /prototype-next/1/ (the user's words, lightly edited) and /prototype-next/2/ (a tighter rewrite).
+// The site ships no client-side JavaScript, so the switcher is plain links (no arrow keys).
+//
+// The homepage. Words: docs/design/homepage-copy.md, unchanged. Look: docs/design/brief.md through the taste skill.
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import WaitlistClose from "../../components/WaitlistClose.astro";
+import FullInterviewLink from "../../components/FullInterviewLink.astro";
+import { settings } from "../../lib/settings";
+import { waitlistUrl } from "../../lib/waitlist";
+import headshot from "../../assets/source/headshot.jpg";
+import contextPicture from "../../assets/context-you-engineer.png";
+
+const waitlist = waitlistUrl("site");
+
+export function getStaticPaths() {
+  return ["1", "2"].map((variant) => ({ params: { variant } }));
+}
+const variants = [
+  { key: "1", name: "About: your words, lightly edited" },
+  { key: "2", name: "About: a tighter rewrite" },
+];
+const { variant } = Astro.params;
+const i = variants.findIndex((v) => v.key === variant);
+const current = variants[i];
+const prev = variants[(i + variants.length - 1) % variants.length];
+const next = variants[(i + 1) % variants.length];
+---
+
+<Base
+  title="Analytics agent cohort for hands-on actuaries"
+  description="Build an analytics agent you can trust and see how often it's right. A cold number that moves with every change you make. Bring your questions, not your data."
+>
+  <!-- 1. Hero, no screenshot. A: one centred column. B: the words left, the cohort's facts right. C: one wide left column. -->
+  <section class="hero hero--text proto-hero proto-hero--c" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid">
+        <div class="hero__text span-9">
+          <h1 id="hero-h">Maybe don't do your analytics from the chat window.</h1>
+          <p class="hero__lead">Build an analytics agent you can trust and see how often it's right. A cold number that moves with every change you make. Bring your questions, not your data.</p>
+          <p class="hero__fact">For hands-on actuaries: 6 weeks, one 45-minute live call a week, a small founding cohort.</p>
+          <div class="btn-row"><a class="btn btn--primary" href={waitlist}>Send me the start date</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Why I built this cohort: the claim and the reasons on the left, the context slide on the right -->
+  <section class="section section--fit" id="intro" aria-labelledby="intro-h">
+    <div class="wrap">
+      <div class="grid split proto-why">
+        <div class="span-5 stack-text">
+          <h2 id="intro-h">Why I built this cohort</h2>
+          <p class="t-lead"><mark class="proto-todo">[SOURCE NEEDED: which study, which year]</mark> Building analytics agents comes first on actuaries' list of AI use cases.</p><ul class="proto-bullets">
+            <li>A loss ratio drifts, and the dashboard can't say why. Today every new question is a ticket to the actuaries or another dashboard.</li>
+            <li>An off-the-shelf agent writes SQL, but not against your rules: it doesn't know what your tables and your terms really mean.</li>
+            <li>What makes the answers right is the context you engineer, and the cohort is where you learn to engineer it and measure it.</li>
+            <li><mark class="proto-todo">[BULB #2: bullet from your idea]</mark></li>
+          </ul>
+        </div>
+        <div class="span-7 start-6">
+          <figure class="proto-shot">
+            <Image src={contextPicture} alt="The context you'll engineer: Rules, standing instructions sent with every question. Table notes, what each table and column really means. Business glossary, the definitions your team agreed on, written down. Expert judgment, what your actuaries know that the data doesn't. Metric layer, each metric defined once, for the dashboard and the agent. Measured at every step: Accuracy on questions with known answers." widths={[640, 1280]} sizes="(min-width: 1024px) 760px, 100vw" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The open-source tool, and why: nao, Claire's approved quote -->
+  <section class="section section--fit ground-surface" id="accuracy">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-7 stack-text">
+          <h2>The open-source tool we'll use: nao</h2>
+          <p class="t-lead">nao gives you the agent ready-made: its instructions, its tools, the descriptions of your tables. You add the context only your team has. Because it is open source, you can read everything the agent reads, and you keep what you build.</p>
+          <figure class="quote">
+            <blockquote><p>"I would recommend having a deterministic way of testing, because eventually we want the numbers to be right."</p></blockquote>
+            <figcaption>Claire Gouze, CEO of nao</figcaption>
+          </figure>
+          <figure class="clip">
+            <video class="clip__video" controls playsinline preload="metadata" width="1280" height="720" poster="/media/claire-gouze-deterministic-testing.jpg">
+              <source src="/media/claire-gouze-deterministic-testing.mp4" type="video/mp4" />
+              <track kind="captions" src="/media/claire-gouze-deterministic-testing.vtt" srclang="en" label="English" default />
+            </video>
+            <figcaption>Claire Gouze, CEO of nao, the open-source tool the cohort uses</figcaption>
+          </figure>
+          <p class="clip__links">
+            <a class="clip__link" href="/interviews/claire-gouze/">Read the transcript</a>
+            <span class="clip__sep" aria-hidden="true">·</span>
+            <FullInterviewLink />
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. The talk: the one dark band. Text only: the heading on the left, the talk and the cheat sheets on the right. -->
+  <section class="section section--fit ground-inverse" id="talk">
+    <div class="wrap">
+      <div class="grid split split--text">
+        <h2 class="span-5">The talk at the Actuarial Technology Summit</h2>
+        <div class="span-6 start-7 stack-text">
+          <div class="btn-row">
+            {settings.talkRecordingUrl
+              ? <a class="btn btn--secondary" href={settings.talkRecordingUrl}>Watch the talk</a>
+              : <p class="talk__soon">Recording coming soon.</p>}
+            <a class="btn btn--secondary" href={settings.cheatSheetsUrl}>See the cheat sheets</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. The cohort: the format and the founding price on the left; the limits, said once, and the button on the right -->
+  <section class="section section--fit" id="cohort">
+    <div class="wrap">
+      <div class="grid split split--text">
+        <div class="span-5 stack-text">
+          <h2>Stop trying another analytics tool. Build one you can measure.</h2>
+          <p class="t-lead">Six weeks, one 45-minute live call a week. Between calls, you build one agent on a synthetic dataset, with questions from your own use case. On each call, we measure whether it works. You leave with a system you can take with you.</p>
+          <p>The founding price goes to the waitlist first.</p>
+        </div>
+        <div class="span-6 start-7 stack-text">
+          <div class="before">
+            <h3>Before you join</h3>
+            <ul class="before__list">
+              <li>Not a course in SQL or actuarial basics.</li>
+              <li>Not a vendor comparison: the agent runs on nao, an open-source tool.</li>
+              <li>The demo uses a fictional insurer, and the cohort works on a synthetic dataset. You bring questions from your own use case, not your data.</li>
+              <li>You will work in a terminal, VS Code and Claude Code. You don't need to be a programmer, but you need to be willing to learn the tools.</li>
+            </ul>
+          </div>
+          <div class="btn-row"><a class="btn btn--primary" href={waitlist}>Send me the start date</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. About: the teacher, in the founder's letter register -->
+  <section class="section section--fit ground-surface" id="about">
+    <div class="wrap">
+      <div class="grid split">
+        <div class="span-6 stack-text letter">
+          <h2>About {settings.authorName}</h2>
+          <p class="t-lead">I'm a qualified actuary in San Francisco. I lead actuarial analytics modernization and train actuaries in applied AI.</p>
+          <p>Again and again I saw the same thing: the expert knew exactly what to ask, and the dashboard had no answer, because the product or the customer journey was newer than the reporting.</p>
+          {variant === "1" && <Fragment>
+          <p>So I built a crash course for actuaries who want to go beyond the FOMO and the hype, and start acting on knowledge they can rely on day to day. It opens the engine behind the big words "context engineering", in a way you can own.</p>
+          <p>If you'd like to be part of the founding cohort, <a href={waitlist}>join the waitlist</a> and I'll send you the start date.</p>
+          </Fragment>}
+          {variant === "2" && <Fragment>
+          <p>So I built a crash course for actuaries who want to get past the FOMO and the hype and act on knowledge they can rely on every day. We open the engine behind "context engineering", so you own it instead of just hearing about it.</p>
+          <p>Want in? <a href={waitlist}>Join the waitlist</a> for the founding cohort and I'll send you the start date.</p>
+          </Fragment>}
+          <p class="signature">Stéphane</p>
+          <div class="btn-row"><a class="btn btn--secondary" href={settings.linkedinUrl}>See my LinkedIn profile</a></div>
+        </div>
+        <div class="span-6 start-7 about__photo">
+          <Image src={headshot} alt={settings.authorName} width={200} height={200} densities={[1, 2]} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. The close (footer.closing row 1): the Waitlist button again -->
+  <div class="closing__cta close--type" slot="close">
+    <WaitlistClose size="xl" />
+  </div>
+  <nav class="proto-switcher" aria-label="Prototype variants">
+    <a href={`/prototype-next/${prev.key}/`} aria-label="Previous variant">&larr;</a>
+    <span>{current.key} ({current.name})</span>
+    <a href={`/prototype-next/${next.key}/`} aria-label="Next variant">&rarr;</a>
+  </nav>
+</Base>
+
+<style>
+  /* Page CSS, inside the visuals and the few places the kit leaves to the page. */
+  .stack-text { display: grid; gap: var(--s-5); align-content: start; }
+  .stack-text > * { margin: 0; }
+  .stack-text p { max-width: 62ch; }
+  .hero__fact { margin: var(--s-5) 0 0; color: var(--ink); font-size: var(--t-body); font-weight: 600; }
+  .hero__fact + .btn-row { margin-top: var(--s-6); }
+
+  .frame--split { --ratio: 80%; border-radius: var(--r-lg); }
+  .frame--intro, .frame--chart { background: var(--p-surface); border: 0; }
+  .ground-surface .frame--chart { background: var(--p-bg); }
+
+  /* the sections that are mostly text (the placeholder, Accuracy with its clip, the talk, the cohort, About) are as tall as their words,
+     not a full screen: a one-screen section with only text leaves a dead band under it (spec #15) */
+  section.section.section--fit { height: auto; min-height: 0; }
+  /* text-only splits: two columns of words, both starting on the section's top */
+  .split--text { align-items: start; }
+  .split--text > h2 { margin: 0; }
+
+  /* the intro-video placeholder: the heading over a plain 16:9 frame with one line, no player, no play icon,
+     in one centred column (8 of 12 from 1024) so no half of the row stands empty beside the frame */
+  .intro { gap: var(--s-6); }
+  .frame--intro { --ratio: 56.25%; border-radius: var(--r-lg); }
+  .intro__soon { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--s-5);
+                 font-size: var(--t-lead); color: var(--muted); text-align: center; }
+
+
+  /* the secondary buttons (block look: an underlined text link) start on the column edge, like the text above */
+  .stack-text .btn-row > .btn--secondary { padding-inline: 0; justify-content: flex-start; }
+  /* "Recording coming soon." stands in the "Watch the talk" button's place until the recording link is set */
+  .talk__soon { display: inline-flex; align-items: center; min-height: 44px; margin: 0; color: var(--muted); }
+
+  .before { display: grid; gap: var(--s-3); }
+  .before > h3 { margin: 0; font-size: var(--t-lead); }
+  .before__list { list-style: none; padding: 0; margin: 0; }
+  .before__list > li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+
+  .letter p { font-size: var(--t-lead); line-height: 1.6; }
+  /* Claire Gouze's clip: a native player, full column width, 16:9, with the attribution as its caption line */
+  .clip { margin: 0; }
+  .clip__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: var(--p-ink); }
+  .clip figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+  /* the 44px link boxes centre their text, so pulling the row up by the stack gap leaves about 12px under the caption */
+  .stack-text > .clip + .clip__links { margin-top: calc(-1 * var(--s-5)); }
+  /* the links under the clip: each at least 44px tall to tap [tap-size], underlined under the words (their classes
+     keep the kit's running-text line, drawn at the box's bottom, off them); :global because the interview link
+     comes from FullInterviewLink.astro, which lacks this page's scope */
+  .clip__links { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+  .clip__links > :global(*) { white-space: nowrap; }
+  .clip__links :global(a) { min-height: 44px; display: inline-flex; align-items: center; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  .signature { font: 700 var(--t-lead)/1.3 var(--font-display); }
+  .about__photo :global(img) { display: block; width: 200px; height: 200px; border-radius: var(--r-lg); object-fit: cover; }
+
+  /* the Waitlist close: as tall as its words, then the footer links (no dead band above the footer). From 1024 the
+     heading takes the left column and the line and the big button the right, so no half of the row stands empty. */
+  :global(footer.closing:not(.closing--bare)) { height: auto; min-height: 0; }
+  @media (min-width: 1024px) {
+    :global(.closing__cta.close--type) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; }
+    :global(.closing__cta.close--type > h2) { grid-column: 1 / span 5; grid-row: 1 / span 2; margin: 0; }
+    :global(.closing__cta.close--type > p) { grid-column: 7 / -1; margin: 0; }
+    :global(.closing__cta.close--type > .btn--xl) { grid-column: 7 / -1; width: 100%; }
+  }
+
+  @media (max-width: 1023px) {
+    .split { row-gap: var(--s-7); }
+    .split > [class*="span-"] { grid-column: 1 / -1; }
+  }
+  /* the small laptop: the frames shorten so a split stays one screen */
+  @media (min-width: 1024px) and (max-width: 1279px) { .frame--split { --ratio: 100%; } }
+  @media (min-width: 640px) and (max-width: 1023px) { .frame--split { --ratio: 50%; } }
+  @media (max-width: 639px) {
+    .about__photo :global(img) { width: 160px; height: 160px; }
+    /* the links under the clip: one per line, no separator left hanging at the end of a line */
+    .clip__links { flex-direction: column; align-items: flex-start; }
+    .clip__sep { display: none; }
+    /* the hero's words and button fit the first screen down to 320x568: the heading and line shrink a step on
+       the narrowest phones (back to 40 and 17 at 390) and the gaps tighten; the copy stays the same */
+    .hero h1 { font-size: clamp(35px, 7.143vw + 12.14px, 40px); }
+    .hero .hero__lead { font-size: clamp(16px, 1.429vw + 11.43px, 17px); }
+    .hero .hero__text > * + * { margin-top: var(--s-4); }
+    .hero .hero__text > .btn-row { margin-top: var(--s-5); }
+  }
+
+  /* PROTOTYPE variants */
+  .proto-why { align-items: center; }
+  .proto-todo { background: #ffe066; color: #000; padding: 0 4px; }
+  .proto-bullets { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-3); font-size: var(--t-lead); }
+  .proto-shot { margin: 0; }
+  .proto-shot :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
+  .quote blockquote { margin: 0; padding-left: var(--s-5); border-left: 3px solid var(--p-teal); color: var(--ink); font-size: var(--t-lead); }
+  .quote blockquote p { margin: 0; }
+  .quote figcaption { margin-top: var(--s-3); padding-left: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+  .stack-text > .quote + .clip__links { margin-top: calc(-1 * var(--s-4)); }
+  @media (min-width: 1024px) { main > section.hero.proto-hero { height: auto; min-height: 0; padding-block: calc(var(--s-9, 96px) + 64px) var(--s-9, 96px); } }
+  .proto-hero .hero__text > * + * { margin-top: var(--s-5); }
+  .proto-hero .hero__fact + .btn-row { margin-top: var(--s-6); }
+  .proto-hero--a .hero__text { text-align: center; }
+  .proto-hero--a .hero__text p { margin-inline: auto; max-width: 56ch; }
+  .proto-hero--a .btn-row { justify-content: center; }
+  .proto-hero--b .hero-text { align-items: end; }
+  .proto-facts { margin: 0; display: grid; border-top: 1px solid var(--line-strong); }
+  .proto-facts > div { padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .proto-facts dt { font-size: var(--t-small); color: var(--muted); }
+  .proto-facts dd { margin: 0; font-weight: 600; color: var(--ink); }
+  .proto-hero--c h1 { font-size: clamp(40px, 4.5vw + 20px, 88px); }
+  .proto-hero--c .hero__lead { max-width: 52ch; }
+  .proto-clip-col { align-self: center; }
+  .proto-switcher { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 1000;
+    display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 999px;
+    background: #111; color: #fff; font: 600 14px/1.2 system-ui, sans-serif; box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+  .proto-switcher a { color: #fff; text-decoration: none; font-size: 18px; padding: 4px 8px; }
+</style>
