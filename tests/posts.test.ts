@@ -70,10 +70,11 @@ describe.each(published)("post page: $slug", (post) => {
     expect(pages).toContain(`posts/${post.slug}/index.html`);
   });
 
-  it("uses the shared layout: the nav with its Posts link, then the post as an article", () => {
+  it("uses the shared layout: the nav without a Posts link (nothing published yet), then the post as an article", () => {
     const html = read(`posts/${post.slug}/index.html`);
     const nav = html.match(/<header\b[^>]*class="nav"[\s\S]*?<\/header>/i)?.[0] ?? "";
-    expect(links(nav)).toContain("/posts/");
+    expect(nav).not.toBe("");
+    expect(links(nav)).not.toContain("/posts/");
     expect(html).toMatch(/<article\b/i);
   });
 

@@ -70,9 +70,6 @@ const hasClose = Astro.slots.has("close");
       <div class="wrap nav__bar">
         <a class="skip-link" href="#top">Skip to content</a>
         <a class="nav__logo" href="/#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>{settings.brandName}</a>
-        <nav class="nav__links" aria-label="Main">
-          <div class="nav__item"><a class="nav__link" href="/posts/">Posts</a></div>
-        </nav>
         <div class="nav__actions">
           <a class="btn btn--primary" href={waitlistUrl("site")}>Send me the start date</a>
         </div>
@@ -118,6 +115,8 @@ const hasClose = Astro.slots.has("close");
     .nav:not(.is-open) .nav__actions { margin-left: 0; }
   }
   @media (max-width: 639px) { .nav__links { display: none; } .nav:not(.is-open) .nav__actions { margin-left: auto; } }
+  /* No links in the bar (no posts yet): the Waitlist button sits on the right at every width. */
+  .nav .nav__bar > .nav__actions { margin-left: auto; }
   /* The narrowest phones: the button's words wrap onto two lines instead of running off the screen. */
   @media (max-width: 360px) {
     .nav__actions .btn { white-space: normal; text-align: center; padding-inline: var(--s-3); max-width: 8rem; line-height: 1.2; }

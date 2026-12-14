@@ -58,9 +58,8 @@ const next = variants[(i + 1) % variants.length];
           <p class="t-lead">This year, a quiz from the Casualty Actuarial Society (CAS) on its AI Primer shows that analytics is a top use case for actuaries.</p><ul class="proto-bullets">
             <li>A loss ratio drifts, and the dashboard can't say why. Today every new question is a ticket to the actuaries or another dashboard.</li>
             <li>An off-the-shelf agent writes SQL, but not against your rules: it doesn't know what your tables and your terms really mean.</li>
-            <li>What makes the answers right is the context you engineer, and the cohort is where you learn to engineer it and measure it.</li>
-            <li><mark class="proto-todo">[BULB #2: bullet from your idea]</mark></li>
           </ul>
+          <p class="proto-reason">What makes the answers right is the context you engineer, and the cohort is where you learn to engineer it and measure it.</p>
         </div>
         <div class="span-7 start-6">
           <figure class="proto-shot">
@@ -276,6 +275,9 @@ const next = variants[(i + 1) % variants.length];
   .proto-todo { background: #ffe066; color: #000; padding: 0 4px; }
   .proto-bullets { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-3); font-size: var(--t-lead); }
   .proto-shot { margin: 0; }
+  /* the reason, not a pain point: out of the list, flush left, highlighted */
+  .proto-reason { padding: var(--s-4) var(--s-5); border-left: 4px solid var(--p-teal); background: var(--p-surface);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: var(--t-lead); font-weight: 700; color: var(--ink); line-height: 1.45; }
   .proto-shot :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
   .quote blockquote { margin: 0; padding-left: var(--s-5); border-left: 3px solid var(--p-teal); color: var(--ink); font-size: var(--t-lead); }
   .quote blockquote p { margin: 0; }
