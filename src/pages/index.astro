@@ -105,9 +105,10 @@ const accuracy = [
         <h2 class="span-5">The talk at the Actuarial Technology Summit</h2>
         <div class="span-6 start-7 stack-text">
           <p class="t-lead">At the Actuarial Technology Summit, I showed how you can start on your own. Watch the 45 minutes.</p>
-          {!settings.talkRecordingUrl && <p>Recording coming soon.</p>}
           <div class="btn-row">
-            {settings.talkRecordingUrl && <a class="btn btn--secondary" href={settings.talkRecordingUrl}>Watch the talk</a>}
+            {settings.talkRecordingUrl
+              ? <a class="btn btn--secondary" href={settings.talkRecordingUrl}>Watch the talk</a>
+              : <p class="talk__soon">Recording coming soon.</p>}
             <a class="btn btn--secondary" href={settings.cheatSheetsUrl}>See the cheat sheets</a>
           </div>
         </div>
@@ -208,6 +209,8 @@ const accuracy = [
 
   /* the secondary buttons (block look: an underlined text link) start on the column edge, like the text above */
   .stack-text .btn-row > .btn--secondary { padding-inline: 0; justify-content: flex-start; }
+  /* "Recording coming soon." stands in the "Watch the talk" button's place until the recording link is set */
+  .talk__soon { display: inline-flex; align-items: center; min-height: 44px; margin: 0; color: var(--muted); }
 
   .before { display: grid; gap: var(--s-3); }
   .before > h3 { margin: 0; font-size: var(--t-lead); }

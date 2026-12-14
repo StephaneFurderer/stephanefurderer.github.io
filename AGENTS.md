@@ -14,7 +14,7 @@ Use the terms in `GLOSSARY.md`; prose says "the user".
 ## Where things live
 
 - `src/lib/settings.ts`: the one settings object (brand name, author name, Waitlist URL, LinkedIn URL,
-  site URL, cheat-sheet URL; `astro.config.mjs` reads its `site` from there). The brand name is a placeholder: renaming the site is a one-line change there.
+  site URL, cheat-sheet URL, the Summit talk's recording URL; `astro.config.mjs` reads its `site` from there). The brand name is a placeholder: renaming the site is a one-line change there.
 - `src/lib/waitlist.ts`: `waitlistUrl(source)`, the only way to link to the Waitlist. The Waitlist is a Tally
   form; each link carries a `ref` source tag (`site`, `linkedin` or `cheatsheet`) so signups can be counted by
   channel. Site pages use `waitlistUrl("site")`.
@@ -73,5 +73,6 @@ site at `/analytics-agent-crash-demo/`: never build a page under that path.
 | No client-side JavaScript | `tests/site.test.ts` |
 | Nothing is built under `/analytics-agent-crash-demo/` | `tests/site.test.ts` |
 | `/posts/` lists every published post newest first, no draft is built, each post ends with "Send me the start date" (`ref=site`) | `tests/posts.test.ts` |
+| The talk section is in the past tense and links "Watch the talk" as a secondary button only once `talkRecordingUrl` is set (until then "Recording coming soon.") | `tests/site.test.ts` |
 | `public/assets/` holds only the taste skill's kit files, byte for byte | `tests/kit.test.ts` |
 | A failing test blocks the deploy | `.github/workflows/site.yml` (`deploy` needs `test`) |
