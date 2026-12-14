@@ -63,5 +63,8 @@
 .interview__turn--guest { border-left-color: var(--p-teal); }
 .interview__speaker { font-size: var(--t-small); font-weight: 700; letter-spacing: .01em; color: var(--muted); }
 .interview__turn--guest .interview__speaker { color: var(--ink); }
-.interview__intro p.interview__video { color: var(--ink); font-weight: 600; }
+.interview__intro p.interview__video { color: var(--ink); font-weight: 700; font-size: var(--t-lead); }
+/* the full interview, 16:9, the column's width, above the transcript */
+.interview__player { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: var(--p-ink); }
+.interview__player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .interview__video a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-decoration-color: var(--p-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }

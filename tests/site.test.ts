@@ -296,7 +296,17 @@ describe("Claire Gouze interview page", () => {
     }
   });
 
-  it("embeds no player: no iframe, embed or object", () => {
-    expect(read(PAGE)).not.toMatch(/<(?:iframe|embed|object)\b/i);
+  it("embeds only the full interview, in YouTube's privacy-enhanced player, once its URL is set (no embed or object)", () => {
+    const html = read(PAGE);
+    expect(html).not.toMatch(/<(?:embed|object)\b/i);
+    const frames = [...html.matchAll(/<iframe\b[^>]*>/gi)].map((m) => m[0]);
+    if (settings.claireInterviewYoutubeUrl === "") {
+      expect(frames).toEqual([]);
+    } else {
+      expect(frames).toHaveLength(1);
+      expect(frames[0]).toMatch(/\bsrc="https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]+"/);
+      expect(frames[0]).toMatch(/\btitle="[^"]+"/);
+      expect(frames[0]).toMatch(/\bloading="lazy"/);
+    }
   });
 });

@@ -79,7 +79,7 @@ site at `/analytics-agent-crash-demo/`: never build a page under that path.
 | No client-side JavaScript | `tests/site.test.ts` |
 | Nothing is built under `/analytics-agent-crash-demo/` | `tests/site.test.ts` |
 | `/posts/` lists every published post newest first, no draft is built, each post ends with "Send me the start date" (`ref=site`) | `tests/posts.test.ts` |
-| The interview page is not on `/posts/`, embeds no player, and links to YouTube only once the setting is filled in | `tests/site.test.ts` |
+| The interview page is not on `/posts/`, and links to YouTube and embeds it (privacy-enhanced youtube-nocookie player, nothing else embedded) only once the setting is filled in | `tests/site.test.ts` |
 | Every video file in the build is 25 MB or less; Claire Gouze's clip (the nao section) has controls, a poster and captions with her exact words, no autoplay | `tests/site.test.ts` |
 | The talk ("Start today") is in the past tense and links "Watch the talk" as a secondary button only once `talkRecordingUrl` is set (until then "Recording coming soon.") | `tests/site.test.ts` |
 | `public/assets/` holds only the taste skill's kit files, byte for byte | `tests/kit.test.ts` |
