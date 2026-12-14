@@ -27,6 +27,9 @@ Use the terms in `GLOSSARY.md`; prose says "the user".
   components and `reading.css` use only those tokens, never a raw hex value.
 - `src/pages/interviews/claire-gouze.astro`: the Claire Gouze interview transcript (not a post), its words in
   `src/data/claire-gouze-interview.ts`. Until `claireInterviewYoutubeUrl` is set it says "Full video interview: coming soon."
+- `public/media/`: the site's own videos (H.264/AAC MP4 with faststart), each with its poster `.jpg` and WebVTT
+  captions `.vtt`. Only cut clips go here, never raw recordings. The homepage plays them in a native `<video>` with
+  `controls`, a poster and a captions track, no `autoplay`.
 - `src/components/`: `WaitlistClose.astro` (the "Founding cohort waitlist" block that ends the homepage and every
   post) and `PostDate.astro` (a post's date).
 - `tests/`: Vitest tests that read the built HTML in `dist/` the way a visitor would. Test only
@@ -76,5 +79,6 @@ site at `/analytics-agent-crash-demo/`: never build a page under that path.
 | Nothing is built under `/analytics-agent-crash-demo/` | `tests/site.test.ts` |
 | `/posts/` lists every published post newest first, no draft is built, each post ends with "Send me the start date" (`ref=site`) | `tests/posts.test.ts` |
 | The interview page is not on `/posts/`, embeds no player, and links to YouTube only once the setting is filled in | `tests/site.test.ts` |
+| Every video file in the build is 25 MB or less; the Accuracy clip has controls, a poster and captions with her exact words, no autoplay | `tests/site.test.ts` |
 | `public/assets/` holds only the taste skill's kit files, byte for byte | `tests/kit.test.ts` |
 | A failing test blocks the deploy | `.github/workflows/site.yml` (`deploy` needs `test`) |
