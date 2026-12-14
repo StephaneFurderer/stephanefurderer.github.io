@@ -1,23 +1,14 @@
 ---
 // The homepage. Words: docs/design/homepage-copy.md, unchanged. Look: docs/design/brief.md through the taste skill.
-import { Image, getImage } from "astro:assets";
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import WaitlistClose from "../components/WaitlistClose.astro";
 import { settings } from "../lib/settings";
 import { waitlistUrl } from "../lib/waitlist";
 import heroPicture from "../assets/hero-agent-drift.png";
-import talkStill from "../assets/talk-still.png";
-import reasoning from "../assets/agent-reasoning.png";
 import headshot from "../assets/source/headshot.jpg";
 
 const waitlist = waitlistUrl("site");
-
-// The talk still on a phone: the frame is square there, so the phone gets a square crop of the still (its middle,
-// the table and the answer) and its sizes stays the screen's width.
-const talkSquare = await Promise.all(
-  [480, 1020].map((width) => getImage({ src: talkStill, width, height: width, fit: "cover", position: "top" })),
-);
-const talkSquareSrcset = talkSquare.map((img) => `${img.src} ${img.attributes.width}w`).join(", ");
 
 // Accuracy on the Working set by Chapter (brief: analytics-agent-crash-demo/benchmark-results/accuracy_matrix.md)
 const accuracy = [
@@ -55,20 +46,14 @@ const accuracy = [
     </div>
   </section>
 
-  <!-- 2. The problem: the tools people use today, as their real icons -->
-  <section class="section" id="problem">
+  <!-- 2. Why I built this cohort: the intro-video placeholder, a plain frame until the video is recorded (spec #15 step 2) -->
+  <section class="section section--fit" id="intro" aria-labelledby="intro-h">
     <div class="wrap">
       <div class="grid split">
-        <div class="span-5 stack-text">
-          <h2>The dashboard nobody built</h2>
-          <p class="t-lead">The expert usually knows the right question. The dashboard was built for last year's questions.</p>
-          <p>Launch a product with a new partner, or a new customer journey, and the metrics you need were never added to the reporting. So the answer comes from an Excel export, a Power BI page that almost fits, or a ticket to IT that lands after the decision.</p>
-        </div>
-        <div class="frame frame--split frame--tools span-6 start-7" role="img" aria-label="Today's tools: an Excel export, a Power BI page and a ticket to IT">
-          <div class="tools">
-            <span class="tools__tile"><img src="/icons/xlsx.svg" alt="" loading="lazy" decoding="async" width="72" height="72" /></span>
-            <span class="tools__tile"><img src="/icons/power-bi.svg" alt="" loading="lazy" decoding="async" width="54" height="72" /></span>
-            <span class="tools__tile tools__tile--line"><img src="/icons/ui-ticket.svg" alt="" loading="lazy" decoding="async" width="64" height="64" /></span>
+        <div class="intro span-8 start-3 stack-text">
+          <h2 id="intro-h">Why I built this cohort</h2>
+          <div class="frame frame--intro">
+            <p class="intro__soon">Video coming December 14.</p>
           </div>
         </div>
       </div>
@@ -89,99 +74,53 @@ const accuracy = [
           <p>Write business questions whose answers you already know. Run each one three times. A question counts as correct only when the agent gets it right on all three runs. That share is the agent's Accuracy, and it is the number you track every time you add context.</p>
           <p>In the demo, built on a fictional travel insurer, Accuracy on the Working set went from 50% at Chapter 3 to 100% at Chapter 5. That set has 4 questions. The Held-out set, written before any context work, has not been run yet.</p>
         </div>
-        <div
-          class="frame frame--split frame--chart span-6 start-7"
-          role="img"
-          aria-label="Accuracy on the Working set: 50% at Chapter 3, 50% at Chapter 4, 100% at Chapter 5"
-        >
-          <div class="chart" aria-hidden="true">
-            {accuracy.map(({ chapter, share }) => (
-              <div class="chart__col">
-                <div class="chart__plot">
-                  <span class="chart__value">{share}%</span>
-                  <span class="chart__bar" style={`--share: ${share}%`} />
+        <figure class="frame frame--split frame--chart chart-figure span-6 start-7">
+          <div class="chart-box">
+            <figcaption class="chart__caveat"><span>Working set, 4 questions</span> <span class="chart__sep">·</span> <span>Held-out set not run yet</span></figcaption>
+            <div
+              class="chart"
+              role="img"
+              aria-label="Accuracy on the Working set: 50% at Chapter 3, 50% at Chapter 4, 100% at Chapter 5"
+            >
+              {accuracy.map(({ chapter, share }) => (
+                <div class="chart__col" aria-hidden="true">
+                  <div class="chart__plot">
+                    <span class="chart__value">{share}%</span>
+                    <span class="chart__bar" style={`--share: ${share}%`} />
+                  </div>
+                  <span class="chart__label">Chapter {chapter}</span>
                 </div>
-                <span class="chart__label">Chapter {chapter}</span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- 4. The method in three points -->
-  <section class="section" id="method">
+  <!-- 4. The talk: the one dark band. Text only: the heading on the left, the talk and the cheat sheets on the right. -->
+  <section class="section section--fit ground-inverse" id="talk">
     <div class="wrap">
-      <div class="section-head"><h2>Context, Accuracy and review on your questions</h2></div>
-      <ol class="grid steps">
-        <li class="card card--row span-4">
-          <span class="step-num" aria-hidden="true">1</span>
-          <h3>Build the context.</h3>
-          <p>Rules the agent follows on every question, a Business glossary with your definitions, your Expert judgment written down, and a Metric layer so a loss ratio is computed one way.</p>
-          <div class="panel step-panel" role="img" aria-label="Context files: Markdown and YAML">
-            <div class="files" aria-hidden="true">
-              <span class="files__tile"><img src="/icons/md.svg" alt="" loading="lazy" decoding="async" width="56" height="56" /></span>
-              <span class="files__tile"><img src="/icons/md.svg" alt="" loading="lazy" decoding="async" width="56" height="56" /></span>
-              <span class="files__tile"><img src="/icons/md.svg" alt="" loading="lazy" decoding="async" width="56" height="56" /></span>
-              <span class="files__tile"><img src="/icons/yaml.svg" alt="" loading="lazy" decoding="async" width="72" height="20" /></span>
-            </div>
-          </div>
-        </li>
-        <li class="card card--row span-4">
-          <span class="step-num" aria-hidden="true">2</span>
-          <h3>Measure Accuracy on your own questions.</h3>
-          <p>Lookups, questions that depend on an agreed definition, and questions that need judgment, each with a known answer.</p>
-          <div class="panel step-panel" role="img" aria-label="4 questions, each run 3 times, all correct at Chapter 5">
-            <div class="runs" aria-hidden="true">
-              {Array.from({ length: 12 }, () => <span class="runs__dot" />)}
-            </div>
-          </div>
-        </li>
-        <li class="card card--row span-4">
-          <span class="step-num" aria-hidden="true">3</span>
-          <h3>Take the time to review it.</h3>
-          <p>Read the agent's SQL and its reasoning the way you would review an analyst's first draft.</p>
-          <div class="panel step-panel">
-            <Image class="frame__img step-panel__img" src={reasoning} alt="" widths={[678]} sizes="678px" />
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 5. The talk: the one dark band, like the video. Client slot: the talk video replaces this still after Dec 15, 2026. -->
-  <section class="section ground-inverse" id="talk">
-    <div class="wrap">
-      <div class="grid split">
-        <div class="span-5 stack-text">
-          <h2>The talk at the Actuarial Technology Summit</h2>
+      <div class="grid split split--text">
+        <h2 class="span-5">The talk at the Actuarial Technology Summit</h2>
+        <div class="span-6 start-7 stack-text">
           <p class="t-lead">On December 15, 2026, I show the whole demo in 45 minutes: a fictional insurer moves from a Legacy dashboard to an Analytics agent, one Chapter at a time. Every command is on the cheat sheets.</p>
           <div class="btn-row"><a class="btn btn--secondary" href={settings.cheatSheetsUrl}>See the cheat sheets</a></div>
         </div>
-        <div class="frame frame--photo frame--split frame--video span-6 start-7">
-          <picture class="frame__img">
-            <source media="(max-width: 639px)" srcset={talkSquareSrcset} sizes="100vw" />
-            <Image
-              src={talkStill}
-              alt=""
-              widths={[960, 1872]}
-              sizes="(min-width: 1024px) 960px, 100vw"
-            />
-          </picture>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. The cohort: the format, the founding price, the limits said once; the tools you will use beside them -->
-  <section class="section" id="cohort">
+  <!-- 5. The cohort: the format and the founding price on the left; the limits, said once, and the button on the right -->
+  <section class="section section--fit" id="cohort">
     <div class="wrap">
-      <div class="grid split">
-        <div class="span-6 stack-text">
+      <div class="grid split split--text">
+        <div class="span-5 stack-text">
           <h2>Stop trying another analytics tool. Build one you can measure.</h2>
           <p class="t-lead">Six weeks, one 45-minute live call a week. Between calls, you build one agent on a synthetic dataset, with questions from your own use case. On each call, we measure whether it works. You leave with a system you can take with you.</p>
           <p>The founding price goes to the waitlist first.</p>
+        </div>
+        <div class="span-6 start-7 stack-text">
           <div class="before">
             <h3>Before you join</h3>
             <ul class="before__list">
@@ -193,19 +132,12 @@ const accuracy = [
           </div>
           <div class="btn-row"><a class="btn btn--primary" href={waitlist}>Send me the start date</a></div>
         </div>
-        <div class="frame frame--split frame--tools frame--fill span-6 start-7" role="img" aria-label="The tools: a terminal, VS Code and Claude Code">
-          <div class="tools" aria-hidden="true">
-            <span class="tools__tile"><img src="/icons/terminal.svg" alt="" loading="lazy" decoding="async" width="72" height="60" /></span>
-            <span class="tools__tile"><img src="/icons/visual-studio-code.svg" alt="" loading="lazy" decoding="async" width="72" height="72" /></span>
-            <span class="tools__tile"><img src="/icons/claude-code.svg" alt="" loading="lazy" decoding="async" width="80" height="50" /></span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. About: the teacher, in the founder's letter register -->
-  <section class="section ground-surface" id="about">
+  <!-- 6. About: the teacher, in the founder's letter register -->
+  <section class="section section--fit ground-surface" id="about">
     <div class="wrap">
       <div class="grid split">
         <div class="span-6 stack-text letter">
@@ -223,7 +155,7 @@ const accuracy = [
     </div>
   </section>
 
-  <!-- 8. The close (footer.closing row 1): the Waitlist button again -->
+  <!-- 7. The close (footer.closing row 1): the Waitlist button again -->
   <div class="closing__cta close--type" slot="close">
     <WaitlistClose size="xl" />
   </div>
@@ -242,30 +174,33 @@ const accuracy = [
   .hero__media--screen :global(img) { position: static; width: 100%; height: auto; max-height: 100%; object-fit: contain; }
 
   .frame--split { --ratio: 80%; border-radius: var(--r-lg); }
-  .frame--tools, .frame--chart { background: var(--p-surface); border: 0; }
+  .frame--intro, .frame--chart { background: var(--p-surface); border: 0; }
   .ground-surface .frame--chart { background: var(--p-bg); }
-  .tools { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--s-6); }
-  .tools__tile { display: grid; place-items: center; width: 136px; height: 136px; border-radius: var(--r-md); background: var(--p-bg); }
-  .tools__tile--line img { opacity: .8; }
 
-  .chart { position: absolute; inset: var(--s-7) var(--s-7) var(--s-6); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
+  /* the sections that are mostly text (the placeholder, the talk, the cohort, About) are as tall as their words,
+     not a full screen: a one-screen section with only text leaves a dead band under it (spec #15) */
+  section.section.section--fit { height: auto; min-height: 0; }
+  /* text-only splits: two columns of words, both starting on the section's top */
+  .split--text { align-items: start; }
+  .split--text > h2 { margin: 0; }
+
+  /* the intro-video placeholder: the heading over a plain 16:9 frame with one line, no player, no play icon,
+     in one centred column (8 of 12 from 1024) so no half of the row stands empty beside the frame */
+  .intro { gap: var(--s-6); }
+  .frame--intro { --ratio: 56.25%; border-radius: var(--r-lg); }
+  .intro__soon { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--s-5);
+                 font-size: var(--t-lead); color: var(--muted); text-align: center; }
+
+  .chart-figure { margin: 0; }
+  .chart-box { position: absolute; inset: var(--s-6) var(--s-7) var(--s-6); display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--s-5); }
+  .chart__caveat { font-size: var(--t-small); font-weight: 600; color: var(--ink); }
+  .chart__caveat > span { white-space: nowrap; }
+  .chart { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); min-height: 0; }
   .chart__col { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
   .chart__plot { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-3); min-height: 0; }
   .chart__value { font: 700 var(--t-h3)/1 var(--font-display); color: var(--ink); }
   .chart__bar { height: calc(var(--share) * 0.82); border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--p-accent); }
   .chart__label { font-size: var(--t-small); color: var(--muted); padding-top: var(--s-3); border-top: 1px solid var(--line-strong); }
-
-  .steps { list-style: none; padding: 0; margin: 0; }
-  .steps .card > h3 { margin-top: var(--s-5); }
-  .step-panel { --p-h: 280px; margin-top: var(--s-6); background: var(--p-bg); }
-  .files, .runs { position: absolute; inset: 0; display: grid; place-content: center; }
-  .files { grid-template-columns: repeat(2, 96px); gap: var(--s-4); }
-  .files__tile { display: grid; place-items: center; height: 96px; border-radius: var(--r-md); background: var(--card); border: 1px solid var(--line); }
-  .runs { grid-template-columns: repeat(3, 40px); gap: var(--s-4) var(--s-5); }
-  .runs__dot { width: 40px; height: 40px; border-radius: 999px; background: var(--p-teal); }
-  .step-panel__img { object-position: 0 0; }
-
-  .frame--video :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; }
 
   /* the secondary buttons (block look: an underlined text link) start on the column edge, like the text above */
   .stack-text .btn-row > .btn--secondary { padding-inline: 0; }
@@ -282,31 +217,38 @@ const accuracy = [
   .signature { font: 700 var(--t-lead)/1.3 var(--font-display); }
   .about__photo :global(img) { display: block; width: 200px; height: 200px; border-radius: var(--r-lg); object-fit: cover; }
 
+  /* the Waitlist close: as tall as its words, then the footer links (no dead band above the footer). From 1024 the
+     heading takes the left column and the line and the big button the right, so no half of the row stands empty. */
+  :global(footer.closing:not(.closing--bare)) { height: auto; min-height: 0; }
+  @media (min-width: 1024px) {
+    :global(.closing__cta.close--type) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; }
+    :global(.closing__cta.close--type > h2) { grid-column: 1 / span 5; grid-row: 1 / span 2; margin: 0; }
+    :global(.closing__cta.close--type > p) { grid-column: 7 / -1; margin: 0; }
+    :global(.closing__cta.close--type > .btn--xl) { grid-column: 7 / -1; width: 100%; }
+  }
+
   @media (max-width: 1023px) {
     .split { row-gap: var(--s-7); }
     .split > [class*="span-"] { grid-column: 1 / -1; }
   }
-  /* the tablet and small laptop (layout-v4.md section 2): the steps take two screens; the frames shorten so a split stays one */
-  @media (min-width: 640px) and (max-width: 1279px) { #method { --h: 2; } }
+  /* the small laptop: the frames shorten so a split stays one screen */
   @media (min-width: 1024px) and (max-width: 1279px) { .frame--split { --ratio: 100%; } }
-  @media (min-width: 640px) and (max-width: 1023px) {
-    .frame--split { --ratio: 50%; }
-    #cohort .frame--split { --ratio: 32%; }
-  }
+  @media (min-width: 640px) and (max-width: 1023px) { .frame--split { --ratio: 50%; } }
   @media (max-width: 639px) {
-    .tools__tile { width: 88px; height: 88px; }
-    .tools__tile img { width: 44px; height: auto; }
-    .chart { inset: var(--s-5); gap: var(--s-4); }
+    /* a phone: the chart is taller than wide so the 50% and 100% bars still read apart, and the caveat takes two lines */
+    .chart-figure { --ratio: 125%; }
+    .chart-box { inset: var(--s-5); gap: var(--s-4); }
+    .chart__caveat > span { display: block; }
+    .chart__caveat > .chart__sep { display: none; }
+    .chart__value { font-size: var(--t-lead); }
+    .chart { gap: var(--s-4); }
     .about__photo :global(img) { width: 160px; height: 160px; }
-    .frame--video { --ratio: 100%; }
-    #method { --hm: 2; }
-    .step-panel { --p-h: 200px; }
-    .files { grid-template-columns: repeat(4, 64px); gap: var(--s-2); }
-    .files__tile { height: 64px; }
-    .files__tile img { width: 36px; height: auto; }
-    .runs { grid-template-columns: repeat(6, 24px); gap: var(--s-3); }
-    .runs__dot { width: 24px; height: 24px; }
-    .tools { gap: var(--s-3); }
     .hero__media--screen { padding: var(--s-3); }
+    /* the hero's words and button fit the first screen down to 320x568: the heading and line shrink a step on
+       the narrowest phones (back to 40 and 17 at 390) and the gaps tighten; the copy stays the same */
+    .hero h1 { font-size: clamp(35px, 7.143vw + 12.14px, 40px); }
+    .hero .hero__lead { font-size: clamp(16px, 1.429vw + 11.43px, 17px); }
+    .hero .hero__text > * + * { margin-top: var(--s-4); }
+    .hero .hero__text > .btn-row { margin-top: var(--s-5); }
   }
 </style>
