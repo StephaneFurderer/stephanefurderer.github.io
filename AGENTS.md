@@ -14,7 +14,7 @@ Use the terms in `GLOSSARY.md`; prose says "the user".
 ## Where things live
 
 - `src/lib/settings.ts`: the one settings object (brand name, author name, Waitlist URL, LinkedIn URL,
-  site URL, cheat-sheet URL, the Summit talk's recording URL; `astro.config.mjs` reads its `site` from there). The brand name is a placeholder: renaming the site is a one-line change there.
+  site URL, cheat-sheet URL, the Summit talk's recording URL, the Claire Gouze interview's YouTube URL; `astro.config.mjs` reads its `site` from there). The brand name is a placeholder: renaming the site is a one-line change there.
 - `src/lib/waitlist.ts`: `waitlistUrl(source)`, the only way to link to the Waitlist. The Waitlist is a Tally
   form; each link carries a `ref` source tag (`site`, `linkedin` or `cheatsheet`) so signups can be counted by
   channel. Site pages use `waitlistUrl("site")`.
@@ -25,8 +25,14 @@ Use the terms in `GLOSSARY.md`; prose says "the user".
 - `src/layouts/Base.astro`: the shared layout every page uses, with the header and the footer.
 - Colours: the tokens in `Base.astro`'s `:root` (the user's deck colours, `--p-teal` among them). Pages,
   components and `reading.css` use only those tokens, never a raw hex value.
+- `src/pages/interviews/claire-gouze.astro`: the Claire Gouze interview transcript (not a post), its words in
+  `src/data/claire-gouze-interview.ts`. Until `claireInterviewYoutubeUrl` is set it says "Full video interview: coming soon."
+- `public/media/`: the site's own videos (H.264/AAC MP4 with faststart), each with its poster `.jpg` and WebVTT
+  captions `.vtt`. Only cut clips go here, never raw recordings. The homepage plays them in a native `<video>` with
+  `controls`, a poster and a captions track, no `autoplay`.
 - `src/components/`: `WaitlistClose.astro` (the "Founding cohort waitlist" block that ends the homepage and every
-  post) and `PostDate.astro` (a post's date).
+  post), `PostDate.astro` (a post's date) and `FullInterviewLink.astro` (the YouTube link to the full Claire Gouze
+  interview, or "coming soon", on the homepage and the transcript page).
 - `tests/`: Vitest tests that read the built HTML in `dist/` the way a visitor would. Test only
   there, never components or internal functions.
 - `.claude/skills/design-taste-frontend/`: the taste skill. Follow it when designing or building pages;
@@ -73,6 +79,8 @@ site at `/analytics-agent-crash-demo/`: never build a page under that path.
 | No client-side JavaScript | `tests/site.test.ts` |
 | Nothing is built under `/analytics-agent-crash-demo/` | `tests/site.test.ts` |
 | `/posts/` lists every published post newest first, no draft is built, each post ends with "Send me the start date" (`ref=site`) | `tests/posts.test.ts` |
+| The interview page is not on `/posts/`, embeds no player, and links to YouTube only once the setting is filled in | `tests/site.test.ts` |
+| Every video file in the build is 25 MB or less; the Accuracy clip has controls, a poster and captions with her exact words, no autoplay | `tests/site.test.ts` |
 | The talk section is in the past tense and links "Watch the talk" as a secondary button only once `talkRecordingUrl` is set (until then "Recording coming soon.") | `tests/site.test.ts` |
 | `public/assets/` holds only the taste skill's kit files, byte for byte | `tests/kit.test.ts` |
 | A failing test blocks the deploy | `.github/workflows/site.yml` (`deploy` needs `test`) |

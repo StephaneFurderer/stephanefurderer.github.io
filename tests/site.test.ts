@@ -2,7 +2,7 @@
 // Run `npm run build` first (`npm run check` does both).
 import { describe, expect, it } from "vitest";
 import { settings } from "../src/lib/settings";
-import { LINKEDIN, TALLY, anchors, builtPages, builtStylesheets, links, read } from "./built";
+import { LINKEDIN, TALLY, anchors, builtPages, builtStylesheets, builtVideos, links, read, sectionById, sizeOf, textOf } from "./built";
 
 const ALLOWED_REFS_ON_SITE = ["site"];
 
@@ -80,6 +80,12 @@ describe.each(builtStylesheets())("every built stylesheet: %s", (sheet) => {
 });
 
 describe("the whole site", () => {
+  it("keeps every video file at 25 MB or less", () => {
+    const videos = builtVideos();
+    expect(videos.length).toBeGreaterThan(0);
+    for (const video of videos) expect(sizeOf(video), video).toBeLessThanOrEqual(25_000_000);
+  });
+
   it("leaves /analytics-agent-crash-demo/ to the demo's cheat sheets", () => {
     expect(pages.filter((p) => p.startsWith("analytics-agent-crash-demo/"))).toEqual([]);
   });
@@ -174,6 +180,67 @@ describe("homepage", () => {
     expect(text).toContain("Working set, 4 questions · Held-out set not run yet");
   });
 
+  describe("Claire Gouze's clip in the Accuracy section", () => {
+    const accuracy = sectionById(html, "accuracy");
+    const video = accuracy.match(/<video\b[^>]*>[\s\S]*?<\/video>/i)?.[0] ?? "";
+    const videoTag = video.match(/<video\b[^>]*>/i)?.[0] ?? "";
+
+    it("plays in a native video element with controls and a poster, never on its own", () => {
+      expect(videoTag).toMatch(/\bcontrols\b/i);
+      expect(videoTag).toMatch(/\bposter="\/[^"]+\.jpg"/i);
+      expect(videoTag).not.toMatch(/\bautoplay\b/i);
+      expect(video).toMatch(/<source\b[^>]*src="\/[^"]+\.mp4"[^>]*type="video\/mp4"/i);
+    });
+
+    it("keeps the Accuracy method and the caveated 50% to 100% numbers next to it, unchanged", () => {
+      const text = textOf(accuracy);
+      expect(text).toContain(
+        "Write business questions whose answers you already know. Run each one three times. A question counts as correct only when the agent gets it right on all three runs. That share is the agent's Accuracy, and it is the number you track every time you add context.",
+      );
+      expect(text).toContain(
+        "In the demo, built on a fictional travel insurer, Accuracy on the Working set went from 50% at Chapter 3 to 100% at Chapter 5. That set has 4 questions. The Held-out set, written before any context work, has not been run yet.",
+      );
+    });
+
+    it("keeps the attribution as the clip's caption line", () => {
+      const caption = accuracy.match(/<figure\b[^>]*>[\s\S]*?<video\b[\s\S]*?<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1];
+      expect(caption?.trim()).toBe("Claire Gouze, CEO of nao, the open-source tool the cohort uses");
+    });
+
+    it("links to the transcript, and to the full interview once its URL is set (until then \"coming soon\", no YouTube link)", () => {
+      const transcript = anchors(accuracy).find((a) => a.href === "/interviews/claire-gouze/");
+      expect(transcript).toBeDefined();
+      const youtube = links(accuracy).filter((h) => /youtube\.com|youtu\.be/i.test(h));
+      if (settings.claireInterviewYoutubeUrl === "") {
+        expect(accuracy).toContain("Full video interview: coming soon.");
+        expect(youtube).toEqual([]);
+      } else {
+        const link = anchors(accuracy).find((a) => a.text === "Watch the full 16-minute interview");
+        expect(link?.href).toBe(settings.claireInterviewYoutubeUrl);
+        expect(accuracy).not.toContain("coming soon");
+      }
+    });
+
+    it("has English captions that say her exact words from the interview transcript", () => {
+      const track = video.match(/<track\b[^>]*>/i)?.[0] ?? "";
+      expect(track).toMatch(/\bkind="captions"/i);
+      expect(track).toMatch(/\bsrclang="en"/i);
+      const src = track.match(/\bsrc="\/([^"]+\.vtt)"/i)?.[1] ?? "";
+      const vtt = read(src);
+      expect(vtt.startsWith("WEBVTT")).toBe(true);
+      const cues = vtt
+        .split(/\r?\n/)
+        .filter((line) => line.trim() && line !== "WEBVTT" && !line.includes("-->"))
+        .join(" ");
+      // Lines 148 to 151 of teach-copywriting/sources/claire-gouze-interview.txt, word for word.
+      expect(cues).toBe(
+        "So yeah, I guess like the more flexible the framework is, the better it is for the data teams. " +
+          "But for me, I would recommend like having a deterministic way of testing " +
+          "because eventually we want the numbers to be right.",
+      );
+    });
+  });
+
   it("shows the sections in the approved copy's order (docs/design/homepage-copy.md)", () => {
     const headings = [...html.matchAll(/<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/gi)].map((m) =>
       m[1].replace(/<[^>]+>/g, "").trim(),
@@ -187,5 +254,66 @@ describe("homepage", () => {
       "About Stéphane Furderer",
       "Founding cohort waitlist",
     ]);
+  });
+});
+
+describe("Claire Gouze interview page", () => {
+  const PAGE = "interviews/claire-gouze/index.html";
+
+  it("is built at /interviews/claire-gouze/, so the every-page rules above check it too", () => {
+    expect(pages).toContain(PAGE);
+  });
+
+  it("carries Claire Gouze's sentence on testing, with its one filler word dropped", () => {
+    expect(textOf(read(PAGE))).toContain("I would recommend having a deterministic way of testing");
+  });
+
+  it("names each speaker", () => {
+    const text = textOf(read(PAGE));
+    expect(text).toContain("Claire Gouze");
+    expect(text).toContain("Stéphane Furderer");
+  });
+
+  it("spells the names right, not as the automatic transcription heard them", () => {
+    const text = textOf(read(PAGE));
+    for (const misheard of ["Stefan Schroederer", "Stephen", "CloudCut", "Lefari", "Nao"]) {
+      expect(text).not.toMatch(new RegExp(`\\b${misheard}\\b`));
+    }
+    expect(text).toContain("Here's Stéphane Furderer with an amazing guest today");
+    expect(text).toContain("I'm the co-founder of nao");
+    expect(text).toContain("Claude Code came out");
+    expect(text).toContain("Thank you, Stéphane.");
+  });
+
+  it("says how the transcript was edited", () => {
+    const text = textOf(read(PAGE));
+    expect(text).toContain(
+      "Transcribed automatically. Names are corrected and one filler word is dropped; everything else is as spoken.",
+    );
+    expect(text).not.toContain("left as spoken");
+  });
+
+  it("is not listed on /posts", () => {
+    const list = read("posts/index.html");
+    expect(links(list).filter((h) => h.includes("/interviews/"))).toEqual([]);
+    expect(list).not.toContain("Claire Gouze");
+  });
+
+  it("links to the full video once its URL is set, and until then says \"coming soon\" with no YouTube link", () => {
+    const html = read(PAGE);
+    const youtube = links(html).filter((h) => /youtube\.com|youtu\.be/i.test(h));
+    if (settings.claireInterviewYoutubeUrl === "") {
+      expect(html).toContain("Full video interview: coming soon.");
+      expect(youtube).toEqual([]);
+    } else {
+      const link = anchors(html).find((a) => a.text === "Watch the full 16-minute interview");
+      expect(settings.claireInterviewYoutubeUrl).toMatch(/^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//);
+      expect(link?.href).toBe(settings.claireInterviewYoutubeUrl);
+      expect(html).not.toContain("coming soon");
+    }
+  });
+
+  it("embeds no player: no iframe, embed or object", () => {
+    expect(read(PAGE)).not.toMatch(/<(?:iframe|embed|object)\b/i);
   });
 });
