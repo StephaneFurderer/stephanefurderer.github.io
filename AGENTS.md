@@ -1,7 +1,7 @@
 # Personal site
 
 The user's personal site at https://stephanefurderer.github.io/: a homepage that leads to the
-**Waitlist** and weekly posts at `/posts/`, built with Astro and TypeScript as a static site with no client-side JavaScript.
+**Waitlist** and weekly posts at `/posts/` (built, but linked from no page until a post is published), built with Astro and TypeScript as a static site with no client-side JavaScript.
 Use the terms in `GLOSSARY.md`; prose says "the user".
 
 ## Setup and commands

@@ -12,5 +12,5 @@ export const settings = {
   talkRecordingUrl: "" as string,
   /** The full Claire Gouze interview, unlisted on YouTube. Empty until uploaded: pages then say "coming soon".
    *  Pages only link to it, never embed it. Typed as string so filling it in changes nothing else. */
-  claireInterviewYoutubeUrl: "" as string,
+  claireInterviewYoutubeUrl: "https://youtu.be/Ho1jXSYZDA0" as string,
 } as const;

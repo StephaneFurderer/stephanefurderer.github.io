@@ -32,8 +32,8 @@ const drafts = posts.filter((p) => p.draft);
 const pages = builtPages();
 
 describe("/posts", () => {
-  it("is linked from the homepage", () => {
-    expect(links(read("index.html"))).toContain("/posts/");
+  it("is not linked from the homepage while no post is published (nav and footer drop the link)", () => {
+    expect(links(read("index.html"))).not.toContain("/posts/");
   });
 
   it("is built", () => {

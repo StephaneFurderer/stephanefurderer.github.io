@@ -41,7 +41,7 @@ Attribution, large: Claire Gouze, CEO of nao (nao links to https://getnao.io/)
 
 Video, on the right (Claire Gouze's 17-second clip, captions on): "So yeah, I guess like the more flexible the framework is, the better it is for the data teams. But for me, I would recommend like having a deterministic way of testing because eventually we want the numbers to be right."
 
-Links under the clip: Read the transcript · Full video interview: coming soon. (once the YouTube URL is set: Watch the full 16-minute interview)
+Links under the clip: Read the transcript · Watch the full 16-minute interview (https://youtu.be/Ho1jXSYZDA0)
 
 ## Start today
 
@@ -88,4 +88,4 @@ Button: Send me the start date
 
 ## Footer
 
-© 2026 Stéphane Furderer · Views are my own · LinkedIn · Posts
+© 2026 Stéphane Furderer · Views are my own · LinkedIn (no Posts link until there are posts)
