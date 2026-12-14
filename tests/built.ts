@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 export const DIST = join(import.meta.dirname, "..", "dist");
@@ -27,6 +27,16 @@ export function builtStylesheets(): string[] {
   return builtFiles(".css");
 }
 
+/** Every built video file (MP4, WebM, MOV), as a path relative to dist/. */
+export function builtVideos(): string[] {
+  return [".mp4", ".webm", ".mov"].flatMap((extension) => builtFiles(extension));
+}
+
+/** A built file's size in bytes. */
+export function sizeOf(file: string): number {
+  return statSync(join(DIST, file)).size;
+}
+
 export function read(page: string): string {
   return readFileSync(join(DIST, page), "utf8");
 }
@@ -45,4 +55,19 @@ export function anchors(html: string): { href: string; classes: string[]; text: 
 /** Every href on a page, with HTML entities in it decoded. */
 export function links(html: string): string[] {
   return anchors(html).map((a) => a.href);
+}
+
+/** A page's text as a visitor reads it: tags dropped, whitespace collapsed, quote and ampersand entities decoded. */
+export function textOf(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .replaceAll("&#39;", "'")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&amp;", "&");
+}
+
+/** The HTML of the page's `<section id="…">`, or "" when there is none. */
+export function sectionById(html: string, id: string): string {
+  return html.match(new RegExp(`<section\\b[^>]*id="${id}"[\\s\\S]*?</section>`, "i"))?.[0] ?? "";
 }
