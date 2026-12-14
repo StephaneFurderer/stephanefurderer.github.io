@@ -31,7 +31,8 @@ Use the terms in `GLOSSARY.md`; prose says "the user".
   captions `.vtt`. Only cut clips go here, never raw recordings. The homepage plays them in a native `<video>` with
   `controls`, a poster and a captions track, no `autoplay`.
 - `src/components/`: `WaitlistClose.astro` (the "Founding cohort waitlist" block that ends the homepage and every
-  post) and `PostDate.astro` (a post's date).
+  post), `PostDate.astro` (a post's date) and `FullInterviewLink.astro` (the YouTube link to the full Claire Gouze
+  interview, or "coming soon", on the homepage and the transcript page).
 - `tests/`: Vitest tests that read the built HTML in `dist/` the way a visitor would. Test only
   there, never components or internal functions.
 - `.claude/skills/design-taste-frontend/`: the taste skill. Follow it when designing or building pages;

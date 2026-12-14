@@ -64,4 +64,4 @@
 .interview__speaker { font-size: var(--t-small); font-weight: 700; letter-spacing: .01em; color: var(--muted); }
 .interview__turn--guest .interview__speaker { color: var(--ink); }
 .interview__intro p.interview__video { color: var(--ink); font-weight: 600; }
-.interview__video a { text-decoration: underline; text-decoration-color: var(--p-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.interview__video a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-decoration-color: var(--p-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
