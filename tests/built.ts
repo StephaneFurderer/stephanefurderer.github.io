@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 export const DIST = join(import.meta.dirname, "..", "dist");
@@ -25,6 +25,16 @@ export function builtPages(): string[] {
 /** Every built stylesheet, the kit's and the bundled ones. */
 export function builtStylesheets(): string[] {
   return builtFiles(".css");
+}
+
+/** Every built video file (MP4, WebM, MOV), as a path relative to dist/. */
+export function builtVideos(): string[] {
+  return [".mp4", ".webm", ".mov"].flatMap((extension) => builtFiles(extension));
+}
+
+/** A built file's size in bytes. */
+export function sizeOf(file: string): number {
+  return statSync(join(DIST, file)).size;
 }
 
 export function read(page: string): string {

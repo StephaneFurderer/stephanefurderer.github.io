@@ -2,7 +2,7 @@
 // Run `npm run build` first (`npm run check` does both).
 import { describe, expect, it } from "vitest";
 import { settings } from "../src/lib/settings";
-import { LINKEDIN, TALLY, anchors, builtPages, builtStylesheets, links, read } from "./built";
+import { LINKEDIN, TALLY, anchors, builtPages, builtStylesheets, builtVideos, links, read, sizeOf } from "./built";
 
 const ALLOWED_REFS_ON_SITE = ["site"];
 
@@ -80,6 +80,12 @@ describe.each(builtStylesheets())("every built stylesheet: %s", (sheet) => {
 });
 
 describe("the whole site", () => {
+  it("keeps every video file at 25 MB or less", () => {
+    const videos = builtVideos();
+    expect(videos.length).toBeGreaterThan(0);
+    for (const video of videos) expect(sizeOf(video), video).toBeLessThanOrEqual(25_000_000);
+  });
+
   it("leaves /analytics-agent-crash-demo/ to the demo's cheat sheets", () => {
     expect(pages.filter((p) => p.startsWith("analytics-agent-crash-demo/"))).toEqual([]);
   });
@@ -149,6 +155,67 @@ describe("homepage", () => {
     const text = chart.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     expect(text).toContain("Chapter 5");
     expect(text).toContain("Working set, 4 questions · Held-out set not run yet");
+  });
+
+  describe("Claire Gouze's clip in the Accuracy section", () => {
+    const accuracy = html.match(/<section\b[^>]*id="accuracy"[\s\S]*?<\/section>/i)?.[0] ?? "";
+    const video = accuracy.match(/<video\b[^>]*>[\s\S]*?<\/video>/i)?.[0] ?? "";
+    const videoTag = video.match(/<video\b[^>]*>/i)?.[0] ?? "";
+
+    it("plays in a native video element with controls and a poster, never on its own", () => {
+      expect(videoTag).toMatch(/\bcontrols\b/i);
+      expect(videoTag).toMatch(/\bposter="\/[^"]+\.jpg"/i);
+      expect(videoTag).not.toMatch(/\bautoplay\b/i);
+      expect(video).toMatch(/<source\b[^>]*src="\/[^"]+\.mp4"[^>]*type="video\/mp4"/i);
+    });
+
+    it("keeps the Accuracy method and the caveated 50% to 100% numbers next to it, unchanged", () => {
+      const text = accuracy.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+      expect(text).toContain(
+        "Write business questions whose answers you already know. Run each one three times. A question counts as correct only when the agent gets it right on all three runs. That share is the agent's Accuracy, and it is the number you track every time you add context.",
+      );
+      expect(text).toContain(
+        "In the demo, built on a fictional travel insurer, Accuracy on the Working set went from 50% at Chapter 3 to 100% at Chapter 5. That set has 4 questions. The Held-out set, written before any context work, has not been run yet.",
+      );
+    });
+
+    it("keeps the attribution as the clip's caption line", () => {
+      const caption = accuracy.match(/<figure\b[^>]*>[\s\S]*?<video\b[\s\S]*?<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1];
+      expect(caption?.trim()).toBe("Claire Gouze, CEO of nao, the open-source tool the cohort uses");
+    });
+
+    it("links to the transcript, and to the full interview once its URL is set (until then \"coming soon\", no YouTube link)", () => {
+      const transcript = anchors(accuracy).find((a) => a.href === "/interviews/claire-gouze/");
+      expect(transcript).toBeDefined();
+      const youtube = links(accuracy).filter((h) => /youtube\.com|youtu\.be/i.test(h));
+      if (settings.claireInterviewYoutubeUrl === "") {
+        expect(accuracy).toContain("Full video interview: coming soon.");
+        expect(youtube).toEqual([]);
+      } else {
+        const link = anchors(accuracy).find((a) => a.text === "Watch the full 16-minute interview");
+        expect(link?.href).toBe(settings.claireInterviewYoutubeUrl);
+        expect(accuracy).not.toContain("coming soon");
+      }
+    });
+
+    it("has English captions that say her exact words from the interview transcript", () => {
+      const track = video.match(/<track\b[^>]*>/i)?.[0] ?? "";
+      expect(track).toMatch(/\bkind="captions"/i);
+      expect(track).toMatch(/\bsrclang="en"/i);
+      const src = track.match(/\bsrc="\/([^"]+\.vtt)"/i)?.[1] ?? "";
+      const vtt = read(src);
+      expect(vtt.startsWith("WEBVTT")).toBe(true);
+      const cues = vtt
+        .split(/\r?\n/)
+        .filter((line) => line.trim() && line !== "WEBVTT" && !line.includes("-->"))
+        .join(" ");
+      // Lines 148 to 151 of teach-copywriting/sources/claire-gouze-interview.txt, word for word.
+      expect(cues).toBe(
+        "So yeah, I guess like the more flexible the framework is, the better it is for the data teams. " +
+          "But for me, I would recommend like having a deterministic way of testing " +
+          "because eventually we want the numbers to be right.",
+      );
+    });
   });
 
   it("shows the sections in the approved copy's order (docs/design/homepage-copy.md)", () => {
