@@ -31,8 +31,23 @@ describe("the homepage's Accuracy card", () => {
     expect(tabs.map((tab) => /<input\b[^>]*\bchecked\b/.test(tab))).toEqual([true, false, false]);
   });
 
-  it("says in words, for a screen reader, which answers are right and which are wrong", () => {
-    for (const label of ["right", "wrong"]) expect(card).toMatch(new RegExp(`role="img"[^>]*aria-label="${label}"`));
+  // What a tab shows: the parts marked with its class (s0, s1 or s2). What carries no mark shows on every tab.
+  it.each([
+    ["Chapter 3", "s0", "50%", ["right", "right", "wrong", "wrong"], "A question counts only"],
+    ["Chapter 4", "s1", "50%", ["right", "right", "wrong", "wrong"], "Still 50%."],
+    ["Chapter 5", "s2", "100%", ["right", "right", "right", "right"], "A perfect score"],
+  ])("shows %s's Accuracy, which of the 4 questions are right, and its caption", (_, mark, number, answers, caption) => {
+    const shown = (tag: string) => {
+      const classes = tag.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/) ?? [];
+      return classes.includes(mark) || !classes.some((c) => /^s\d$/.test(c));
+    };
+    const texts = (pattern: RegExp) => [...card.matchAll(pattern)].filter((m) => shown(m[1])).map((m) => m[2]);
+    const numbers = card.match(/<p class="meter__number"[\s\S]*?<\/p>/)?.[0] ?? "";
+    expect([...numbers.matchAll(/(<span[^>]*>)([^<]*)/g)].filter((m) => shown(m[1])).map((m) => m[2])).toEqual([number]);
+    expect(texts(/(<span[^>]*\brole="img"[^>]*\baria-label="([^"]*)"[^>]*>)/g)).toEqual(answers);
+    const captions = texts(/(<p class="meter__caption[^>]*>)([^<]*)/g);
+    expect(captions).toHaveLength(1);
+    expect(captions[0]).toContain(caption);
   });
 });
 
@@ -72,7 +87,7 @@ describe("the homepage's look", () => {
     }
   });
 
-  it("opens no part of the site under another name: every link inside the site leads to a built page", () => {
+  it("links inside the site only to pages that are built", () => {
     const inside = links(html).filter((h) => h.startsWith("/"));
     for (const href of inside) expect(builtPages(), href).toContain(`${href.slice(1)}index.html`);
   });

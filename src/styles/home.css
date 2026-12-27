@@ -3,7 +3,7 @@
 
 /* ---------- Settings: every color is here ---------- */
 :root {
-  --field: #e9b14a; --field-dark: #d99e31; --ink: #1b1d22; --paper: #ffffff; --soft: #565b64; --rule: #d8dadf;
+  --field: #e9b14a; --field-dark: #d99e31; --ink: #1b1d22; --paper: #ffffff; --rule: #d8dadf;
   --ink-hover: #3a3e48; --ink-pressed: #000000; --video-hover: #33373f; --focus: #1f3dd0;
   --font: "Hanken Grotesk Variable", system-ui, sans-serif;
   --h1: clamp(40px, 6.2vw, 80px); --h2: clamp(28px, 3.2vw, 42px); --h3: 20px; --body: 18px; --small: 15px;

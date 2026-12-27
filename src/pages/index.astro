@@ -1,5 +1,6 @@
 ---
-// The homepage. Words: docs/design/homepage-copy.md, unchanged. Look: src/styles/home.css, through the Home layout.
+// The homepage. Words: docs/design/homepage-copy.md, unchanged, plus the Accuracy card and the talk's title and length,
+// which come from the approved design. Look: src/styles/home.css, through the Home layout.
 import { Image } from "astro:assets";
 import Home from "../layouts/Home.astro";
 import WaitlistClose from "../components/WaitlistClose.astro";
@@ -144,6 +145,7 @@ const questions = [
         <p>{settings.talkRecordingUrl ? <a class="btn btn--secondary" href={settings.talkRecordingUrl}>Watch the talk</a> : "Recording coming soon."}</p>
         <p><a class="btn btn--secondary" href={settings.cheatSheetsUrl}>See the cheat sheets</a></p>
       </div>
+      {/* the title and length belong to the recording behind talkRecordingUrl: change them together */}
       {settings.talkRecordingUrl && (
         <a class="talk__video" href={settings.talkRecordingUrl}>
           <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="2.5" /><path d="M23 18l16 10-16 10z" fill="currentColor" /></svg>
@@ -165,7 +167,7 @@ const questions = [
     </div>
   </section>
 
-  <section class="band" id="before">
+  <section class="band rule" id="before">
     <div class="in two">
       <h2>Before you join</h2>
       <ul class="before__list">
