@@ -133,12 +133,10 @@ describe("homepage", () => {
     expect(text).toContain("Six weeks, one 45-minute live call a week. Between calls, you build one agent on a synthetic dataset");
   });
 
-  it("shows no hero picture and no chart: its only pictures are the context slide, the nao logo and the headshot", () => {
+  it("shows no hero picture and no chart: its only pictures are the nao logo and the headshot", () => {
     const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "";
     const alts = [...main.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0].match(/\balt="([^"]*)"/i)?.[1]);
-    expect(alts).toHaveLength(3);
-    expect(alts[0]).toMatch(/^The context you'll engineer: Rules/);
-    expect(alts.slice(1)).toEqual(["nao", "Stéphane Furderer"]);
+    expect(alts).toEqual(["nao", "Stéphane Furderer"]);
     expect(main).not.toMatch(/class="[^"]*\bchart\b/);
   });
 
@@ -231,9 +229,11 @@ describe("homepage", () => {
     expect(headings).toEqual([
       "Maybe don't do your analytics from the chat window.",
       "Why I built this cohort",
+      "The context you'll engineer",
       "The open-source tool we'll use: nao",
       "Start today",
       "Stop trying another analytics tool. Build one you can measure.",
+      "Before you join",
       "About Stéphane Furderer",
       "Founding cohort waitlist",
     ]);

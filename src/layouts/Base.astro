@@ -6,6 +6,7 @@
 // the site ships no client-side JavaScript; the page CSS below gives what they would have done.
 // Nunito, served from the site itself (@fontsource-variable/nunito): no page asks a third-party font host.
 import "@fontsource-variable/nunito";
+import PageMeta from "../components/PageMeta.astro";
 import { settings } from "../lib/settings";
 import { waitlistUrl } from "../lib/waitlist";
 
@@ -14,8 +15,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "" } = Astro.props;
-const pageTitle = title ? `${title} | ${settings.brandName}` : settings.brandName;
+const { title, description } = Astro.props;
 const hasClose = Astro.slots.has("close");
 ---
 
@@ -24,16 +24,7 @@ const hasClose = Astro.slots.has("close");
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{pageTitle}</title>
-    {description && <meta name="description" content={description} />}
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={pageTitle} />
-    {description && <meta property="og:description" content={description} />}
-    <meta property="og:image" content={new URL("/share.jpg", settings.siteUrl)} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f4f4f1" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, settings.siteUrl)} />
+    <PageMeta title={title} description={description} />
     <meta name="site-kind" content="other" />
     <meta name="page-type" content="service" />
     <link rel="stylesheet" href="/assets/system.css" />
