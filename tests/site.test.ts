@@ -239,6 +239,15 @@ describe("homepage", () => {
       expect(tabs.map((t) => /\bchecked\b/i.test(t.radio))).toEqual([true, false, false]);
     });
 
+    it("shows only the open tab's Chapter: the stylesheet hides the parts of the other two", () => {
+      const css = builtStylesheets().map(read).join("\n");
+      const hiding = [...css.matchAll(/([^{}]+)\{display:none\}/g)].map((rule) => rule[1]).join(",");
+      for (const [open, others] of [["r0", ["s1", "s2"]], ["r1", ["s0", "s2"]], ["r2", ["s0", "s1"]]] as const) {
+        const own = open.replace("r", "s");
+        expect(hiding).toMatch(new RegExp(`:has\\(\\.${open}:checked\\) :is\\(\\.${others[0]}, ?\\.${others[1]}\\):not\\(\\.${own}\\)`));
+      }
+    });
+
     it("says in words, not only by the dots, which answers are right and which are wrong", () => {
       const dots = [...card.matchAll(/<span\b[^>]*class="dot\b[^>]*>/gi)];
       expect(dots.length).toBeGreaterThan(0);
