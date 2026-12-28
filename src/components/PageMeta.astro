@@ -1,0 +1,24 @@
+---
+// What every page's <head> says about the page, whichever layout it uses: its title, description, share card,
+// icon and canonical address.
+import { settings } from "../lib/settings";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = "" } = Astro.props;
+const pageTitle = title ? `${title} | ${settings.brandName}` : settings.brandName;
+---
+
+<title>{pageTitle}</title>
+{description && <meta name="description" content={description} />}
+<meta property="og:type" content="website" />
+<meta property="og:title" content={pageTitle} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:image" content={new URL("/share.jpg", settings.siteUrl)} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta name="theme-color" content="#f4f4f1" />
+<link rel="canonical" href={new URL(Astro.url.pathname, settings.siteUrl)} />

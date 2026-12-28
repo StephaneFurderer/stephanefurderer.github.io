@@ -1,260 +1,174 @@
 ---
-// The homepage. Words: docs/design/homepage-copy.md, unchanged. Look: docs/design/brief.md through the taste skill.
+// The homepage. Words: approved by the user. docs/design/homepage-copy.md still has the earlier opening, "Why" and
+// title, from before the page's subject became context engineering. Look: src/styles/home.css, through the Home layout.
 import { Image } from "astro:assets";
-import Base from "../layouts/Base.astro";
+import Home from "../layouts/Home.astro";
 import WaitlistClose from "../components/WaitlistClose.astro";
 import FullInterviewLink from "../components/FullInterviewLink.astro";
 import { settings } from "../lib/settings";
 import { waitlistUrl } from "../lib/waitlist";
 import headshot from "../assets/source/headshot.jpg";
 import naoLogo from "../assets/nao-logo.svg";
-import contextPicture from "../assets/context-you-engineer.png";
 
 const waitlist = waitlistUrl("site");
 ---
 
-<Base
-  title="Analytics agent cohort for hands-on actuaries"
-  description="Build an analytics agent you can trust and see how often it's right. A cold number that moves with every change you make. Bring your questions, not your data."
+<Home
+  title="Context engineering for actuaries"
+  description="Context engineering means writing down what you know, so an AI agent can use it. A 6-week cohort for hands-on actuaries. Bring your questions, not your data."
 >
-  <!-- 1. Hero: who it is for, the promise, the cohort's format, the Waitlist button; words only, one wide column -->
-  <section class="hero hero--words" data-enter aria-labelledby="hero-h">
-    <div class="wrap">
-      <div class="hero-text grid">
-        <div class="hero__text span-9">
-          <h1 id="hero-h">Maybe don't do your analytics from the chat window.</h1>
-          <p class="hero__lead">Build an analytics agent you can trust and see how often it's right. A cold number that moves with every change you make. Bring your questions, not your data.</p>
-          <p class="hero__fact">For hands-on actuaries: 6 weeks, one 45-minute live call a week, a small founding cohort.</p>
-          <div class="btn-row"><a class="btn btn--primary" href={waitlist}>Send me the start date</a></div>
-        </div>
+  <section class="field band hero">
+    <div class="in two two--middle">
+      <div>
+        <h1>Context engineering for actuaries</h1>
+        <p class="hero__lead">Context engineering means writing down what you know, so an AI agent can use it. Bring your questions, not your data.</p>
+        <a class="btn btn--primary" href={waitlist}>Send me the start date</a>
+        <p class="hero__fact">For hands-on actuaries: 6 weeks, one 45-minute live call a week, a small founding cohort.</p>
+      </div>
+      <section class="context" id="context">
+        <h2>The context you'll engineer</h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M36 14h48v52H36zM46 28h28M46 40h28M46 52h16" /></svg>
+            <b>Rules</b>
+            <p>Standing instructions, sent with every question.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M22 16h76v48H22zM22 32h76M46 16v48M72 32v32" /><path d="M23.5 17.5h73v13h-73z" fill="currentColor" stroke="none" /></svg>
+            <b>Table notes</b>
+            <p>What each table and column really means.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M60 24C52 16 38 15 24 17v44c14-2 28-1 36 6 8-7 22-8 36-6V17c-14-2-28-1-36 7zM60 24v43" /></svg>
+            <b>Business glossary</b>
+            <p>The definitions your team agreed on, written down.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><circle cx="60" cy="27" r="13" /><path d="M32 67c2-17 13-24 28-24s26 7 28 24z" fill="currentColor" /></svg>
+            <b>Expert judgment</b>
+            <p>What your actuaries know that the data doesn't.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M82 24v-8H40l24 24-24 24h42v-8" stroke-width="7" /></svg>
+            <b>Metric layer</b>
+            <p>Each metric defined once, for the dashboard and the agent.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="band" id="intro">
+    <div class="in two two--middle">
+      <div class="stack">
+        <h2>Why I built this cohort</h2>
+        <p>An AI agent starts without your rules, your definitions or your judgment. That's true for any work you give it, and analytics is only one example.</p>
+      </div>
+      <div class="field why__panel">
+        <p class="why__reason">What makes the answers right is the context you engineer, and the cohort is where you learn to engineer it.</p>
       </div>
     </div>
   </section>
 
-  <!-- 2. Why I built this cohort: the claim and the reasons on the left, the context slide on the right -->
-  <section class="section section--fit" id="intro" aria-labelledby="intro-h">
-    <div class="wrap">
-      <div class="grid split why">
-        <div class="span-5 stack-text">
-          <h2 id="intro-h">Why I built this cohort</h2>
-          <p class="t-lead">This year, a quiz from the Casualty Actuarial Society (CAS) on its AI Primer shows that analytics is a top use case for actuaries.</p>
-          <ul class="why__list">
-            <li>A loss ratio drifts, and the dashboard can't say why. Today every new question is a ticket to the actuaries or another dashboard.</li>
-            <li>An off-the-shelf agent writes SQL, but not against your rules: it doesn't know what your tables and your terms really mean.</li>
-          </ul>
-          <p class="why__reason">What makes the answers right is the context you engineer, and the cohort is where you learn to engineer it and measure it.</p>
-        </div>
-        <div class="span-7 start-6">
-          <figure class="why__shot">
-            <Image src={contextPicture} alt="The context you'll engineer: Rules, standing instructions sent with every question. Table notes, what each table and column really means. Business glossary, the definitions your team agreed on, written down. Expert judgment, what your actuaries know that the data doesn't. Metric layer, each metric defined once, for the dashboard and the agent. Measured at every step: Accuracy on questions with known answers." widths={[640, 1280]} sizes="(min-width: 1024px) 760px, 100vw" />
-          </figure>
-        </div>
+  <section class="band rule" id="example">
+    <div class="in two">
+      <h2>One example: an analytics agent</h2>
+      <div class="stack">
+        <p>This year, a quiz from the Casualty Actuarial Society (CAS) on its AI Primer shows that analytics is a top use case for actuaries.</p>
+        <ul class="bullets">
+          <li>A loss ratio drifts, and the dashboard can't say why. Today every new question is a ticket to the actuaries or another dashboard.</li>
+          <li>An off-the-shelf agent writes SQL, but not against your rules: it doesn't know what your tables and your terms really mean.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- 3. The open-source tool, and why: nao, Claire's approved quote and her clip -->
-  <section class="section section--fit ground-surface" id="nao">
-    <div class="wrap">
-      <div class="grid split nao">
-        <div class="span-5 stack-text">
+  <section class="band rule" id="nao">
+    <div class="in">
+      <div class="two two--bottom">
+        <div>
           <a class="nao__logo" href="https://getnao.io/" aria-label="nao, open the nao website"><img src={naoLogo.src} width="108" height="25" alt="nao" /></a>
-          <h2>The open-source tool we'll use: <a href="https://getnao.io/">nao</a></h2>
-          <p class="t-lead">nao gives you the agent ready-made: its instructions, its tools, the descriptions of your tables. You add the context only your team has. Because it is open source, you can read everything the agent reads, and you keep what you build.</p>
-          <figure class="quote">
-            <blockquote><p>"I would recommend having a deterministic way of testing, because eventually we want the numbers to be right."</p></blockquote>
-            <figcaption><strong>Claire Gouze</strong><span class="quote__role">CEO of <a href="https://getnao.io/">nao</a></span></figcaption>
-          </figure>
+          <h2>The open-source tool we'll use: <a class="txt" href="https://getnao.io/">nao</a></h2>
         </div>
-        <div class="span-6 start-7 stack-text">
-          <figure class="clip">
-            <video class="clip__video" controls playsinline preload="metadata" width="1280" height="720" poster="/media/claire-gouze-deterministic-testing.jpg">
-              <source src="/media/claire-gouze-deterministic-testing.mp4" type="video/mp4" />
-              <track kind="captions" src="/media/claire-gouze-deterministic-testing.vtt" srclang="en" label="English" default />
-            </video>
-          </figure>
-          <p class="clip__links">
-            <a class="clip__link" href="/interviews/claire-gouze/">Read the transcript</a>
-            <span class="clip__sep" aria-hidden="true">·</span>
-            <FullInterviewLink />
-          </p>
+        <p>nao gives you the agent ready-made: its instructions, its tools, the descriptions of your tables. You add the context only your team has. Because it is open source, you can read everything the agent reads, and you keep what you build.</p>
+      </div>
+      <div class="two two--middle clip">
+        <video class="clip__video" controls playsinline preload="metadata" width="1280" height="720" poster="/media/claire-gouze-deterministic-testing.jpg">
+          <source src="/media/claire-gouze-deterministic-testing.mp4" type="video/mp4" />
+          <track kind="captions" src="/media/claire-gouze-deterministic-testing.vtt" srclang="en" label="English" default />
+        </video>
+        <div class="stack">
+          <blockquote>"I would recommend having a deterministic way of testing, because eventually we want the numbers to be right."</blockquote>
+          <p><b>Claire Gouze</b><br />CEO of <a class="txt" href="https://getnao.io/">nao</a></p>
+          <p><a class="txt" href="/interviews/claire-gouze/">Read the transcript</a></p>
+          <p><FullInterviewLink /></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. Start today: the Summit talk and the cheat sheets, to get started on your own -->
-  <section class="section section--fit" id="talk">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-7 stack-text">
-          <h2>Start today</h2>
-          <p class="t-lead">I put together a presentation for the Actuarial Technology Summit, with examples to get you started. Watch the 45 minutes to see what it's like to build an analytics agent from scratch, then try it yourself with the cheat sheets. Happy exploring.</p>
-          <div class="btn-row">
-            {settings.talkRecordingUrl
-              ? <a class="btn btn--secondary" href={settings.talkRecordingUrl}>Watch the talk</a>
-              : <p class="talk__soon">Recording coming soon.</p>}
-            <a class="btn btn--secondary" href={settings.cheatSheetsUrl}>See the cheat sheets</a>
-          </div>
-        </div>
+  <section class="band rule" id="talk">
+    <div class="in two">
+      <div class="stack">
+        <h2>Start today</h2>
+        <p>I put together a presentation for the Actuarial Technology Summit, with examples to get you started. Watch the 45 minutes to see what it's like to build an analytics agent from scratch, then try it yourself with the cheat sheets. Happy exploring.</p>
+        <p>{settings.talkRecordingUrl ? <a class="btn btn--secondary" href={settings.talkRecordingUrl}>Watch the talk</a> : "Recording coming soon."}</p>
+        <p><a class="btn btn--secondary" href={settings.cheatSheetsUrl}>See the cheat sheets</a></p>
+      </div>
+      {/* the title and length belong to the recording behind talkRecordingUrl: change them together */}
+      {settings.talkRecordingUrl && (
+        <a class="talk__video" href={settings.talkRecordingUrl}>
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="2.5" /><path d="M23 18l16 10-16 10z" fill="currentColor" /></svg>
+          <b>Give Your AI Analytics Agent the Right Context (nao for Actuaries)</b>
+          <span>47:37</span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="field band" id="cohort">
+    <div class="in two">
+      <h2><span class="cohort__line">Stop trying another analytics tool.</span> <span class="cohort__line">Build one you can measure.</span></h2>
+      <div class="stack">
+        <p>Six weeks, one 45-minute live call a week. Between calls, you build one agent on a synthetic dataset, with questions from your own use case. On each call, we measure whether it works. You leave with a system you can take with you.</p>
+        <p class="strong">The founding price goes to the waitlist first.</p>
+        <a class="btn btn--primary" href={waitlist}>Send me the start date</a>
       </div>
     </div>
   </section>
 
-  <!-- 5. The cohort: the format and the founding price on the left; the limits, said once, and the button on the right -->
-  <section class="section section--fit" id="cohort">
-    <div class="wrap">
-      <div class="grid split split--text">
-        <div class="span-5 stack-text">
-          <h2>Stop trying another analytics tool. Build one you can measure.</h2>
-          <p class="t-lead">Six weeks, one 45-minute live call a week. Between calls, you build one agent on a synthetic dataset, with questions from your own use case. On each call, we measure whether it works. You leave with a system you can take with you.</p>
-          <p>The founding price goes to the waitlist first.</p>
-        </div>
-        <div class="span-6 start-7 stack-text">
-          <div class="before">
-            <h3>Before you join</h3>
-            <ul class="before__list">
-              <li>Not a course in SQL or actuarial basics.</li>
-              <li>Not a vendor comparison: the agent runs on nao, an open-source tool.</li>
-              <li>The demo uses a fictional insurer, and the cohort works on a synthetic dataset. You bring questions from your own use case, not your data.</li>
-              <li>You will work in a terminal, VS Code and Claude Code. You don't need to be a programmer, but you need to be willing to learn the tools.</li>
-            </ul>
-          </div>
-          <div class="btn-row"><a class="btn btn--primary" href={waitlist}>Send me the start date</a></div>
-        </div>
+  <section class="band rule" id="before">
+    <div class="in two">
+      <h2>Before you join</h2>
+      <ul class="before__list">
+        <li>Not a course in SQL or actuarial basics.</li>
+        <li>Not a vendor comparison: the agent runs on nao, an open-source tool.</li>
+        <li>The demo uses a fictional insurer, and the cohort works on a synthetic dataset. You bring questions from your own use case, not your data.</li>
+        <li>You will work in a terminal, VS Code and Claude Code. You don't need to be a programmer, but you need to be willing to learn the tools.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band rule" id="about">
+    <div class="in two">
+      <div>
+        <h2>About {settings.authorName}</h2>
+        <Image class="about__photo" src={headshot} alt={settings.authorName} width={200} height={200} densities={[1, 2]} />
+      </div>
+      <div class="stack">
+        <p>I'm a qualified actuary in San Francisco. I lead actuarial analytics modernization and train actuaries in applied AI.</p>
+        <p>Again and again I saw the same thing: the expert knew exactly what to ask, and the dashboard had no answer, because the product or the customer journey was newer than the reporting.</p>
+        <p>So I built a crash course for actuaries who want to get past the FOMO and the hype and act on knowledge they can rely on every day. We open the engine behind "context engineering", so you own it instead of just hearing about it.</p>
+        <p>Want in? <a class="txt" href={waitlist}>Join the waitlist</a> for the founding cohort and I'll send you the start date.</p>
+        <p class="about__sign">Stéphane</p>
+        <p><a class="btn btn--secondary" href={settings.linkedinUrl}>See my LinkedIn profile</a></p>
       </div>
     </div>
   </section>
 
-  <!-- 6. About: the teacher, in the founder's letter register -->
-  <section class="section section--fit ground-surface" id="about">
-    <div class="wrap">
-      <div class="grid split">
-        <div class="span-6 stack-text letter">
-          <h2>About {settings.authorName}</h2>
-          <p class="t-lead">I'm a qualified actuary in San Francisco. I lead actuarial analytics modernization and train actuaries in applied AI.</p>
-          <p>Again and again I saw the same thing: the expert knew exactly what to ask, and the dashboard had no answer, because the product or the customer journey was newer than the reporting.</p>
-          <p>So I built a crash course for actuaries who want to get past the FOMO and the hype and act on knowledge they can rely on every day. We open the engine behind "context engineering", so you own it instead of just hearing about it.</p>
-          <p>Want in? <a href={waitlist}>Join the waitlist</a> for the founding cohort and I'll send you the start date.</p>
-          <p class="signature">Stéphane</p>
-          <div class="btn-row"><a class="btn btn--secondary" href={settings.linkedinUrl}>See my LinkedIn profile</a></div>
-        </div>
-        <div class="span-6 start-7 about__photo">
-          <Image src={headshot} alt={settings.authorName} width={200} height={200} densities={[1, 2]} />
-        </div>
-      </div>
+  <section class="field band" id="waitlist">
+    <div class="in two close">
+      <WaitlistClose />
     </div>
   </section>
-
-  <!-- 7. The close (footer.closing row 1): the Waitlist button again -->
-  <div class="closing__cta close--type" slot="close">
-    <WaitlistClose size="xl" />
-  </div>
-</Base>
-
-<style>
-  /* Page CSS, inside the visuals and the few places the kit leaves to the page. */
-  .stack-text { display: grid; gap: var(--s-5); align-content: start; }
-  .stack-text > * { margin: 0; }
-  .stack-text p { max-width: 62ch; }
-  .hero__fact { margin: var(--s-5) 0 0; color: var(--ink); font-size: var(--t-body); font-weight: 600; }
-  .hero__fact + .btn-row { margin-top: var(--s-6); }
-
-  .frame--split { --ratio: 80%; border-radius: var(--r-lg); }
-
-  /* the sections that are mostly text (Why, nao with its clip, Start today, the cohort, About) are as tall as their words,
-     not a full screen: a one-screen section with only text leaves a dead band under it (spec #15) */
-  section.section.section--fit { height: auto; min-height: 0; }
-  /* text-only splits: two columns of words, both starting on the section's top */
-  .split--text { align-items: start; }
-  .split--text > h2 { margin: 0; }
-
-
-
-  /* the secondary buttons (block look: an underlined text link) start on the column edge, like the text above */
-  .stack-text .btn-row > .btn--secondary { padding-inline: 0; justify-content: flex-start; }
-  /* "Recording coming soon." stands in the "Watch the talk" button's place until the recording link is set */
-  .talk__soon { display: inline-flex; align-items: center; min-height: 44px; margin: 0; color: var(--muted); }
-
-  .before { display: grid; gap: var(--s-3); }
-  .before > h3 { margin: 0; font-size: var(--t-lead); }
-  .before__list { list-style: none; padding: 0; margin: 0; }
-  .before__list > li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
-
-  .letter p { font-size: var(--t-lead); line-height: 1.6; }
-  /* Claire Gouze's clip: a native player, full column width, 16:9, with the attribution as its caption line */
-  .clip { margin: 0; }
-  .clip__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: var(--p-ink); }
-  .clip figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
-  /* the 44px link boxes centre their text, so pulling the row up by the stack gap leaves about 12px under the caption */
-  .stack-text > .clip + .clip__links { margin-top: calc(-1 * var(--s-5)); }
-  /* the links under the clip: each at least 44px tall to tap [tap-size], underlined under the words (their classes
-     keep the kit's running-text line, drawn at the box's bottom, off them); :global because the interview link
-     comes from FullInterviewLink.astro, which lacks this page's scope */
-  .clip__links { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-2); font-size: var(--t-small); color: var(--muted); }
-  .clip__links > :global(*) { white-space: nowrap; }
-  .clip__links :global(a) { min-height: 44px; display: inline-flex; align-items: center; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-  /* the full interview: the strongest link under the clip, in lead size and bold, with a play mark */
-  .clip__links :global(.full-interview-link) { font-size: var(--t-lead); font-weight: 700; text-decoration-color: var(--p-teal); text-decoration-thickness: 2px; }
-  .clip__links :global(.full-interview-link)::before { content: "\25B6"; margin-right: var(--s-2); font-size: .8em; color: var(--p-teal); }
-  .signature { font: 700 var(--t-lead)/1.3 var(--font-display); }
-  .about__photo :global(img) { display: block; width: 200px; height: 200px; border-radius: var(--r-lg); object-fit: cover; }
-
-  /* the Waitlist close: as tall as its words, then the footer links (no dead band above the footer). From 1024 the
-     heading takes the left column and the line and the big button the right, so no half of the row stands empty. */
-  :global(footer.closing:not(.closing--bare)) { height: auto; min-height: 0; }
-  @media (min-width: 1024px) {
-    :global(.closing__cta.close--type) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; }
-    :global(.closing__cta.close--type > h2) { grid-column: 1 / span 5; grid-row: 1 / span 2; margin: 0; }
-    :global(.closing__cta.close--type > p) { grid-column: 7 / -1; margin: 0; }
-    :global(.closing__cta.close--type > .btn--xl) { grid-column: 7 / -1; width: 100%; }
-  }
-
-  @media (max-width: 1023px) {
-    .split { row-gap: var(--s-7); }
-    .split > [class*="span-"] { grid-column: 1 / -1; }
-  }
-  /* the small laptop: the frames shorten so a split stays one screen */
-  @media (min-width: 1024px) and (max-width: 1279px) { .frame--split { --ratio: 100%; } }
-  @media (min-width: 640px) and (max-width: 1023px) { .frame--split { --ratio: 50%; } }
-  @media (max-width: 639px) {
-    .about__photo :global(img) { width: 160px; height: 160px; }
-    /* the links under the clip: one per line, no separator left hanging at the end of a line */
-    .clip__links { flex-direction: column; align-items: flex-start; }
-    .clip__sep { display: none; }
-    /* the hero's words and button fit the first screen down to 320x568: the heading and line shrink a step on
-       the narrowest phones (back to 40 and 17 at 390) and the gaps tighten; the copy stays the same */
-    .hero h1 { font-size: clamp(35px, 7.143vw + 12.14px, 40px); }
-    .hero .hero__lead { font-size: clamp(16px, 1.429vw + 11.43px, 17px); }
-    .hero .hero__text > * + * { margin-top: var(--s-4); }
-    .hero .hero__text > .btn-row { margin-top: var(--s-5); }
-  }
-
-  /* the words-only hero, the Why split, the nao split, Start today */
-  .why { align-items: center; }
-  .nao { align-items: center; }
-  .nao__logo { display: inline-flex; align-items: center; min-height: 44px; }
-  .nao__logo img { display: block; width: 144px; height: auto; }
-  .nao h2 a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 6px; }
-  .quote figcaption { display: grid; gap: 2px; margin-top: var(--s-4); padding-left: var(--s-5); font-size: var(--t-lead); color: var(--ink); }
-  .quote figcaption strong { font: 700 var(--t-h3)/1.2 var(--font-display); color: var(--ink); }
-  .quote figcaption .quote__role { font-size: var(--t-lead); font-weight: 600; color: var(--ink); }
-  .quote figcaption .quote__role a { color: inherit; }
-  /* Start today and the cohort share the light ground: one gap between them, not two */
-  section.section#talk { padding-bottom: 0; }
-  section.section#cohort { padding-top: var(--s-7); }
-  .why__list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-3); font-size: var(--t-lead); }
-  .why__shot { margin: 0; }
-  /* the reason, not a pain point: out of the list, flush left, highlighted */
-  .why__reason { padding: var(--s-4) var(--s-5); border-left: 4px solid var(--p-teal); background: var(--p-surface);
-    border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: var(--t-lead); font-weight: 700; color: var(--ink); line-height: 1.45; }
-  .why__shot :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
-  .quote blockquote { margin: 0; padding-left: var(--s-5); border-left: 3px solid var(--p-teal); color: var(--ink); font-size: var(--t-lead); }
-  .quote blockquote p { margin: 0; }
-  .stack-text > .quote + .clip__links { margin-top: calc(-1 * var(--s-4)); }
-  @media (min-width: 1024px) { section.hero.hero--words { height: auto; min-height: 0; padding-block: calc(var(--s-8, 64px) + 64px) 0; } }
-  .hero--words .hero__text > * + * { margin-top: var(--s-5); }
-  .hero--words .hero__fact + .btn-row { margin-top: var(--s-6); }
-  .hero--words h1 { font-size: clamp(40px, 4.5vw + 20px, 88px); }
-  .hero--words .hero__lead { max-width: 52ch; }
-</style>
+</Home>
