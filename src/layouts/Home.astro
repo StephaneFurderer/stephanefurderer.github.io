@@ -1,0 +1,49 @@
+---
+// The homepage's own layout: its head, header and footer. Only src/pages/index.astro uses it; every other page uses
+// Base.astro. The homepage has its own look, so it loads src/styles/home.css and Hanken Grotesk (served from the site
+// itself) in place of the taste skill's kit and Nunito.
+import "@fontsource-variable/hanken-grotesk";
+import "../styles/home.css";
+import { settings } from "../lib/settings";
+import { waitlistUrl } from "../lib/waitlist";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = `${title} | ${settings.brandName}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("/share.jpg", settings.siteUrl)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, settings.siteUrl)} />
+  </head>
+  <body>
+    <a class="skip" href="#top">Skip to content</a>
+    <header class="field top">
+      <a class="brand" href="/#top"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="5" /></svg>{settings.brandName}</a>
+      <a class="btn btn--primary" href={waitlistUrl("site")}>Send me the start date</a>
+    </header>
+    <main id="top">
+      <slot />
+    </main>
+    <footer class="foot">
+      <span>© 2026 {settings.authorName}</span>
+      <span>Views are my own</span>
+      <a class="txt" href={settings.linkedinUrl}>LinkedIn</a>
+    </footer>
+  </body>
+</html>

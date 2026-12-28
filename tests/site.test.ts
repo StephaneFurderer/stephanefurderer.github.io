@@ -133,12 +133,14 @@ describe("homepage", () => {
     expect(text).toContain("Six weeks, one 45-minute live call a week. Between calls, you build one agent on a synthetic dataset");
   });
 
-  it("shows no hero picture and no chart: its only pictures are the context slide, the nao logo and the headshot", () => {
+  it("shows no hero picture and no chart: its only pictures are the nao logo and the headshot, and the context slide is real text", () => {
     const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "";
     const alts = [...main.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0].match(/\balt="([^"]*)"/i)?.[1]);
-    expect(alts).toHaveLength(3);
-    expect(alts[0]).toMatch(/^The context you'll engineer: Rules/);
-    expect(alts.slice(1)).toEqual(["nao", "Stéphane Furderer"]);
+    expect(alts).toEqual(["nao", "Stéphane Furderer"]);
+    const context = textOf(sectionById(html, "context"));
+    for (const words of ["Rules", "Table notes", "Business glossary", "Expert judgment", "Metric layer", "Measured at every step"]) {
+      expect(context).toContain(words);
+    }
     expect(main).not.toMatch(/class="[^"]*\bchart\b/);
   });
 
@@ -224,6 +226,49 @@ describe("homepage", () => {
     });
   });
 
+  describe("the Accuracy card", () => {
+    const card = html.match(/<fieldset\b[\s\S]*?<\/fieldset>/i)?.[0] ?? "";
+    const tabs = [...card.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/gi)].map((m) => ({
+      text: textOf(m[1]).trim(),
+      radio: m[1].match(/<input\b[^>]*type="radio"[^>]*>/i)?.[0] ?? "",
+    }));
+
+    it("has one tab per Chapter, as radio buttons in one group, with Chapter 3 open first", () => {
+      expect(tabs.map((t) => t.text)).toEqual(["Chapter 3 Built-in context", "Chapter 4 Rules", "Chapter 5 Metric layer"]);
+      expect(new Set(tabs.map((t) => t.radio.match(/\bname="([^"]+)"/i)?.[1])).size).toBe(1);
+      expect(tabs.map((t) => /\bchecked\b/i.test(t.radio))).toEqual([true, false, false]);
+    });
+
+    it("says in words, not only by the dots, which answers are right and which are wrong", () => {
+      const dots = [...card.matchAll(/<span\b[^>]*class="dot\b[^>]*>/gi)];
+      expect(dots.length).toBeGreaterThan(0);
+      for (const dot of dots) {
+        expect(dot[0]).toMatch(/\brole="img"/);
+        expect(dot[0]).toMatch(/\baria-label="(?:right|wrong)"/);
+      }
+    });
+  });
+
+  it("has only the site name and the Waitlist button in its header, and no way to the articles", () => {
+    const header = html.match(/<header\b[\s\S]*?<\/header>/i)?.[0] ?? "";
+    expect(anchors(header).map((a) => a.text)).toEqual([settings.brandName, "Send me the start date"]);
+    expect(links(html).filter((h) => h.includes("/posts"))).toEqual([]);
+    expect(textOf(html)).not.toMatch(/\bArticles\b/);
+  });
+
+  it("keeps its new font and styles to itself: no other page loads them, and Home loads none of the old ones", () => {
+    const cssOf = (page: string) =>
+      [...read(page).matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/gi)]
+        .map((m) => read((m[0].match(/\bhref="\/([^"]+)"/i)?.[1] ?? "").replace(/\?.*$/, "")))
+        .join("\n") + read(page);
+    expect(cssOf("index.html")).toContain("Hanken Grotesk Variable");
+    expect(cssOf("index.html")).not.toContain("Nunito");
+    for (const page of pages.filter((p) => p !== "index.html")) {
+      expect(cssOf(page), page).toContain("Nunito Variable");
+      expect(cssOf(page), page).not.toContain("Hanken Grotesk");
+    }
+  });
+
   it("shows the sections in the approved copy's order (docs/design/homepage-copy.md)", () => {
     const headings = [...html.matchAll(/<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/gi)].map((m) =>
       m[1].replace(/<[^>]+>/g, "").trim(),
@@ -231,9 +276,11 @@ describe("homepage", () => {
     expect(headings).toEqual([
       "Maybe don't do your analytics from the chat window.",
       "Why I built this cohort",
+      "The context you'll engineer",
       "The open-source tool we'll use: nao",
       "Start today",
       "Stop trying another analytics tool. Build one you can measure.",
+      "Before you join",
       "About Stéphane Furderer",
       "Founding cohort waitlist",
     ]);
