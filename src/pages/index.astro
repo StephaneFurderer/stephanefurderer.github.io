@@ -1,6 +1,6 @@
 ---
-// The homepage. Words: docs/design/homepage-copy.md, unchanged, plus the Accuracy card and the talk's title and length,
-// which come from the approved design. Look: src/styles/home.css, through the Home layout.
+// The homepage. Words: approved by the user. docs/design/homepage-copy.md still has the earlier opening, "Why" and
+// title, from before the page's subject became context engineering. Look: src/styles/home.css, through the Home layout.
 import { Image } from "astro:assets";
 import Home from "../layouts/Home.astro";
 import WaitlistClose from "../components/WaitlistClose.astro";
@@ -11,105 +11,75 @@ import headshot from "../assets/source/headshot.jpg";
 import naoLogo from "../assets/nao-logo.svg";
 
 const waitlist = waitlistUrl("site");
-
-// The Accuracy card: the demo's 4 questions after Chapters 3, 4 and 5, each asked 3 times (docs/design/brief.md, "Facts").
-const chapters = [
-  { name: "Chapter 3", adds: "Built-in context", caption: "A question counts only if the agent gets it right on all 3 runs." },
-  { name: "Chapter 4", adds: "Rules", caption: "Still 50%. Did the Rules do nothing? Look at the answers before deciding." },
-  { name: "Chapter 5", adds: "Metric layer", caption: "A perfect score on them shows the context fixes what we saw, not that it works in general." },
-];
-const questions = [
-  { text: "Bookings sold in 2025", rightFromTheStart: true },
-  { text: "Policies written in 2025", rightFromTheStart: true },
-  { text: "Gross premium for 2026, earned to date", rightFromTheStart: false },
-  { text: "A/E by destination region, 2026", rightFromTheStart: false },
-];
 ---
 
 <Home
-  title="Analytics agent cohort for hands-on actuaries"
-  description="Build an analytics agent you can trust and see how often it's right. A cold number that moves with every change you make. Bring your questions, not your data."
+  title="Context engineering for actuaries"
+  description="Context engineering means writing down what you know, so an AI agent can use it. A 6-week cohort for hands-on actuaries. Bring your questions, not your data."
 >
   <section class="field band hero">
     <div class="in two two--middle">
       <div>
-        <h1>Maybe don't do your analytics from the chat window.</h1>
-        <p class="hero__lead">Build an analytics agent you can trust and see how often it's right. A cold number that moves with every change you make. Bring your questions, not your data.</p>
+        <h1>Context engineering for actuaries</h1>
+        <p class="hero__lead">Context engineering means writing down what you know, so an AI agent can use it. Bring your questions, not your data.</p>
         <a class="btn btn--primary" href={waitlist}>Send me the start date</a>
         <p class="hero__fact">For hands-on actuaries: 6 weeks, one 45-minute live call a week, a small founding cohort.</p>
       </div>
-      <fieldset class="meter">
-        <legend>Accuracy after each Chapter</legend>
-        <div class="tabs">
-          {chapters.map(({ name, adds }, i) => (
-            <label><input type="radio" name="chapter" class={`r${i}`} checked={i === 0} /><span><b>{name}</b>{adds}</span></label>
-          ))}
-        </div>
-        <div class="meter__body">
-          <p class="meter__number"><span class="s0 s1">50%</span><span class="s2">100%</span></p>
-          <ul>
-            {questions.map(({ text, rightFromTheStart }) => (
-              <li>
-                <span>{text}</span>
-                {rightFromTheStart
-                  ? <span class="dot dot--right" role="img" aria-label="right" />
-                  : <><span class="dot s0 s1" role="img" aria-label="wrong" /><span class="dot dot--right s2" role="img" aria-label="right" /></>}
-              </li>
-            ))}
-          </ul>
-          {chapters.map(({ caption }, i) => <p class={`meter__caption s${i}`}>{caption}</p>)}
-        </div>
-      </fieldset>
+      <section class="context" id="context">
+        <h2>The context you'll engineer</h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M36 14h48v52H36zM46 28h28M46 40h28M46 52h16" /></svg>
+            <b>Rules</b>
+            <p>Standing instructions, sent with every question.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M22 16h76v48H22zM22 32h76M46 16v48M72 32v32" /><path d="M23.5 17.5h73v13h-73z" fill="currentColor" stroke="none" /></svg>
+            <b>Table notes</b>
+            <p>What each table and column really means.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M60 24C52 16 38 15 24 17v44c14-2 28-1 36 6 8-7 22-8 36-6V17c-14-2-28-1-36 7zM60 24v43" /></svg>
+            <b>Business glossary</b>
+            <p>The definitions your team agreed on, written down.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><circle cx="60" cy="27" r="13" /><path d="M32 67c2-17 13-24 28-24s26 7 28 24z" fill="currentColor" /></svg>
+            <b>Expert judgment</b>
+            <p>What your actuaries know that the data doesn't.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M82 24v-8H40l24 24-24 24h42v-8" stroke-width="7" /></svg>
+            <b>Metric layer</b>
+            <p>Each metric defined once, for the dashboard and the agent.</p>
+          </li>
+        </ul>
+      </section>
     </div>
   </section>
 
   <section class="band" id="intro">
-    <div class="in two">
+    <div class="in two two--middle">
       <div class="stack">
         <h2>Why I built this cohort</h2>
-        <p>This year, a quiz from the Casualty Actuarial Society (CAS) on its AI Primer shows that analytics is a top use case for actuaries.</p>
-        <ul class="why__list">
-          <li>A loss ratio drifts, and the dashboard can't say why. Today every new question is a ticket to the actuaries or another dashboard.</li>
-          <li>An off-the-shelf agent writes SQL, but not against your rules: it doesn't know what your tables and your terms really mean.</li>
-        </ul>
+        <p>An AI agent starts without your rules, your definitions or your judgment. That's true for any work you give it, and analytics is only one example.</p>
       </div>
       <div class="field why__panel">
-        <p class="why__reason">What makes the answers right is the context you engineer, and the cohort is where you learn to engineer it and measure it.</p>
+        <p class="why__reason">What makes the answers right is the context you engineer, and the cohort is where you learn to engineer it.</p>
       </div>
     </div>
   </section>
 
-  <section class="band rule" id="context">
-    <div class="in">
-      <h2>The context you'll engineer</h2>
-      <ul class="context__list">
-        <li>
-          <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M36 14h48v52H36zM46 28h28M46 40h28M46 52h16" /></svg>
-          <b>Rules</b>
-          <p>Standing instructions, sent with every question.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M22 16h76v48H22zM22 32h76M46 16v48M72 32v32" /><path d="M23.5 17.5h73v13h-73z" fill="currentColor" stroke="none" /></svg>
-          <b>Table notes</b>
-          <p>What each table and column really means.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M60 24C52 16 38 15 24 17v44c14-2 28-1 36 6 8-7 22-8 36-6V17c-14-2-28-1-36 7zM60 24v43" /></svg>
-          <b>Business glossary</b>
-          <p>The definitions your team agreed on, written down.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><circle cx="60" cy="27" r="13" /><path d="M32 67c2-17 13-24 28-24s26 7 28 24z" fill="currentColor" /></svg>
-          <b>Expert judgment</b>
-          <p>What your actuaries know that the data doesn't.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M82 24v-8H40l24 24-24 24h42v-8" stroke-width="7" /></svg>
-          <b>Metric layer</b>
-          <p>Each metric defined once, for the dashboard and the agent.</p>
-        </li>
-      </ul>
-      <div class="context__every"><b>Measured at every step</b><span>Accuracy on questions with known answers.</span></div>
+  <section class="band rule" id="example">
+    <div class="in two">
+      <h2>One example: an analytics agent</h2>
+      <div class="stack">
+        <p>This year, a quiz from the Casualty Actuarial Society (CAS) on its AI Primer shows that analytics is a top use case for actuaries.</p>
+        <ul class="bullets">
+          <li>A loss ratio drifts, and the dashboard can't say why. Today every new question is a ticket to the actuaries or another dashboard.</li>
+          <li>An off-the-shelf agent writes SQL, but not against your rules: it doesn't know what your tables and your terms really mean.</li>
+        </ul>
+      </div>
     </div>
   </section>
 

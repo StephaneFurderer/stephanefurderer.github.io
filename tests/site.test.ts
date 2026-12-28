@@ -140,9 +140,8 @@ describe("homepage", () => {
     expect(main).not.toMatch(/class="[^"]*\bchart\b/);
   });
 
-  it("gives the reason under \"Why I built this cohort\": the CAS claim, then the context you engineer, highlighted", () => {
-    const text = textOf(sectionById(html, "intro"));
-    expect(text).toContain("This year, a quiz from the Casualty Actuarial Society (CAS) on its AI Primer shows that analytics is a top use case for actuaries.");
+  it("gives the reason under \"Why I built this cohort\", the context you engineer, highlighted; the CAS claim opens the example", () => {
+    expect(textOf(sectionById(html, "example"))).toContain("This year, a quiz from the Casualty Actuarial Society (CAS) on its AI Primer shows that analytics is a top use case for actuaries.");
     expect(sectionById(html, "intro")).toMatch(/class="why__reason"[^>]*>\s*What makes the answers right is the context you engineer/);
   });
 
@@ -227,9 +226,10 @@ describe("homepage", () => {
       m[1].replace(/<[^>]+>/g, "").trim(),
     );
     expect(headings).toEqual([
-      "Maybe don't do your analytics from the chat window.",
-      "Why I built this cohort",
+      "Context engineering for actuaries",
       "The context you'll engineer",
+      "Why I built this cohort",
+      "One example: an analytics agent",
       "The open-source tool we'll use: nao",
       "Start today",
       "Stop trying another analytics tool. Build one you can measure.",

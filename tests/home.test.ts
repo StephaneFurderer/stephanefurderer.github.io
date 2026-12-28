@@ -21,38 +21,16 @@ describe("the homepage's header", () => {
   });
 });
 
-describe("the homepage's Accuracy card", () => {
-  const card = html.match(/<fieldset\b[\s\S]*?<\/fieldset>/i)?.[0] ?? "";
-  const tabs = [...card.matchAll(/<label\b[\s\S]*?<\/label>/gi)].map((m) => m[0]);
-
-  it("has a tab for each of Chapters 3, 4 and 5, one group of radio buttons, Chapter 3 open first", () => {
-    expect(tabs.map((tab) => textOf(tab).trim())).toEqual(["Chapter 3 Built-in context", "Chapter 4 Rules", "Chapter 5 Metric layer"]);
-    for (const tab of tabs) expect(tab).toMatch(/<input\b[^>]*type="radio"[^>]*name="chapter"/);
-    expect(tabs.map((tab) => /<input\b[^>]*\bchecked\b/.test(tab))).toEqual([true, false, false]);
-  });
-
-  // What a tab shows: the parts marked with its class (s0, s1 or s2). What carries no mark shows on every tab.
-  it.each([
-    ["Chapter 3", "s0", "50%", ["right", "right", "wrong", "wrong"], "A question counts only"],
-    ["Chapter 4", "s1", "50%", ["right", "right", "wrong", "wrong"], "Still 50%."],
-    ["Chapter 5", "s2", "100%", ["right", "right", "right", "right"], "A perfect score"],
-  ])("shows %s's Accuracy, which of the 4 questions are right, and its caption", (_, mark, number, answers, caption) => {
-    const shown = (tag: string) => {
-      const classes = tag.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/) ?? [];
-      return classes.includes(mark) || !classes.some((c) => /^s\d$/.test(c));
-    };
-    const texts = (pattern: RegExp) => [...card.matchAll(pattern)].filter((m) => shown(m[1])).map((m) => m[2]);
-    const numbers = card.match(/<p class="meter__number"[\s\S]*?<\/p>/)?.[0] ?? "";
-    expect([...numbers.matchAll(/(<span[^>]*>)([^<]*)/g)].filter((m) => shown(m[1])).map((m) => m[2])).toEqual([number]);
-    expect(texts(/(<span[^>]*\brole="img"[^>]*\baria-label="([^"]*)"[^>]*>)/g)).toEqual(answers);
-    const captions = texts(/(<p class="meter__caption[^>]*>)([^<]*)/g);
-    expect(captions).toHaveLength(1);
-    expect(captions[0]).toContain(caption);
+describe("the homepage's subject", () => {
+  it("is context engineering, with no score and no Chapter: the analytics agent is one example", () => {
+    const main = textOf(html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "");
+    expect(main).toContain("Context engineering means writing down what you know, so an AI agent can use it.");
+    expect(main).not.toMatch(/\d\s?%|\bChapter \d/);
   });
 });
 
 describe("\"The context you'll engineer\" on the homepage", () => {
-  it("is text, not a picture of text: the five kinds of context, then how they are measured", () => {
+  it("is text, not a picture of text: the five kinds of context", () => {
     const section = sectionById(html, "context");
     const text = textOf(section);
     for (const words of [
@@ -61,7 +39,6 @@ describe("\"The context you'll engineer\" on the homepage", () => {
       "Business glossary The definitions your team agreed on, written down.",
       "Expert judgment What your actuaries know that the data doesn't.",
       "Metric layer Each metric defined once, for the dashboard and the agent.",
-      "Measured at every step Accuracy on questions with known answers.",
     ]) expect(text).toContain(words);
     expect(section).not.toMatch(/<img\b/i);
   });
